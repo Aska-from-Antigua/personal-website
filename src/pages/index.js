@@ -29,7 +29,7 @@ const IndexPage = () => {
         <div className={heroOverlay}></div>
         <div className={heroText}>
           <h1>Jerry Aska</h1>
-          <p>Computer Engineer • Lifelong Learner • Proud Antiguan</p>
+          <p>Backend Engineer • Reliability Mindset • Proud Antiguan</p>
           <div className={scrollIndicator}>
             <span>↓</span>
           </div>
@@ -39,13 +39,21 @@ const IndexPage = () => {
       <section className={introSection}>
         <h2>Welcome</h2>
         <p>
-          I'm a Software Development Engineer at Amazon Web Services, where I work on distributed systems, secure messaging infrastructure, and Kubernetes-based backend services. I care about building reliable systems, writing clean abstractions, and creating tools that make teams more effective.
+          I'm a backend engineer focused on building reliable production services and
+          improving how systems behave under real-world conditions. I care about clean
+          abstractions, well-defined service boundaries, and tooling that makes teams
+          more effective.
         </p>
         <p>
-          I was born and raised in Antigua, where I taught students and mentored kids before moving into engineering. That background shaped how I think about leadership, clarity, and community — qualities I bring into every team I join.
+          In recent work, I've led backend efforts around region-aware routing and
+          reliability improvements — defining API contracts, refining request flows,
+          strengthening monitoring and escalation paths, and supporting production
+          systems through on-call rotations.
         </p>
         <p>
-          I split my time between building software, supporting the next generation of Antiguan students, and exploring big ideas through long-term projects.
+          I was born and raised in Antigua, where I taught and mentored students before
+          moving into engineering full-time. Outside of work, I invest in education and
+          community initiatives back home, and I enjoy chess as a long-running hobby.
         </p>
       </section>
 
@@ -55,14 +63,30 @@ const IndexPage = () => {
           <FlipCard
             icon="💼"
             title="Career"
-            subtitle="Building the future"
+            subtitle="Building reliable services"
             backContent={
               <>
-                <h4>Software Development Engineer II</h4>
+                <h4>Backend Engineering</h4>
                 <p><strong>Amazon Web Services • 2023 - Present</strong></p>
-                <p>I work on backend systems powering Wickr's secure messaging platform, including Kubernetes infrastructure, API services, and distributed storage components.</p>
-                <p>I also drive cultural impact — organizing social events, supporting onboarding, and contributing to a stronger Wickr NYC team culture.</p>
-                <p><Link to="/resume" onClick={(e) => e.stopPropagation()} style={{color: '#6366f1', textDecoration: 'underline', fontWeight: '600'}}>→ View Full Resume</Link></p>
+                <p>
+                  I've led backend design and implementation of multi-region routing for a
+                  previously single-region service, defining API contracts and request
+                  flows to support region-aware traffic.
+                </p>
+                <p>
+                  I strengthened reliability via canaries and escalation workflows,
+                  reduced region expansion time through deployment improvements, and
+                  supported production systems through on-call rotations.
+                </p>
+                <p>
+                  <Link
+                    to="/resume"
+                    onClick={(e) => e.stopPropagation()}
+                    style={{ color: '#6366f1', textDecoration: 'underline', fontWeight: '600' }}
+                  >
+                    → View Professional Experience
+                  </Link>
+                </p>
               </>
             }
           />
@@ -75,7 +99,12 @@ const IndexPage = () => {
               <>
                 <h4>New York University</h4>
                 <p><strong>BS Computer Engineering, Minor in Psychology</strong></p>
-                <p>I graduated from NYU Tandon in 2023. During my time there, I was Lead TA for Computer Architecture, helping 160 students while coordinating 7 other TAs. Before NYU, I was valedictorian at St. Anthony's Secondary School in Antigua, where I earned my AS in Mathematics.</p>
+                <p>
+                  I graduated from NYU Tandon in 2023. During school, I served as Lead TA
+                  for Computer Architecture, supporting 160 students while coordinating a
+                  team of TAs. Before NYU, I was valedictorian at St. Anthony's
+                  Secondary School in Antigua and earned an AS in Mathematics.
+                </p>
               </>
             }
           />
@@ -87,8 +116,23 @@ const IndexPage = () => {
             backContent={
               <>
                 <h4>National Champion</h4>
-                <p><strong>Antigua and Barbuda, 2018</strong></p>
-                <p>I learned chess when I was 12 and became the national champion of Antigua and Barbuda in 2018. I represented my country at the Batumi World Chess Olympiad that same year as the top performing team member. These days I play casually online—you can find me on <a href="https://www.chess.com/member/krisaska1412" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} style={{color: '#6366f1', textDecoration: 'underline'}}>chess.com as KrisAska1412</a>.</p>
+                <p><strong>Antigua and Barbuda • 2018</strong></p>
+                <p>
+                  I learned chess at 12 and became the national champion of Antigua and
+                  Barbuda in 2018. I represented my country at the Batumi World Chess
+                  Olympiad that year as a top-performing team member. These days I play
+                  casually online — you can find me on{' '}
+                  <a
+                    href="https://www.chess.com/member/krisaska1412"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    style={{ color: '#6366f1', textDecoration: 'underline' }}
+                  >
+                    chess.com as KrisAska1412
+                  </a>
+                  .
+                </p>
               </>
             }
           />
@@ -100,8 +144,14 @@ const IndexPage = () => {
             backContent={
               <>
                 <h4>Annual Aska Award</h4>
-                <p><strong>Villa Primary School | Established 2024</strong></p>
-                <p>I established a $1,000 annual scholarship at Villa Primary School in Antigua in 2024. It's the same school where I volunteered from 2016-2018, teaching and mentoring students. Giving back to the community that shaped me is important—it's my way of keeping the door open for the next generation.</p>
+                <p><strong>Villa Primary School • Established 2024</strong></p>
+                <p>
+                  I established a $1,000 annual scholarship at Villa Primary School in
+                  Antigua. It's the same school where I previously volunteered as a TA,
+                  teaching and mentoring students. Giving back to the community that
+                  shaped me is important — it's one way I try to keep doors open for the
+                  next generation.
+                </p>
               </>
             }
           />

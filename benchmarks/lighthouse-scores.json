@@ -1,13 +1,13 @@
 {
-  "timestamp": "2025-11-21T03:37:00.211Z",
+  "timestamp": "2026-02-18T02:41:21.575Z",
   "desktop": {
-    "performance": 76,
+    "performance": 73,
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100
   },
   "mobile": {
-    "performance": 93,
+    "performance": 94,
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100
