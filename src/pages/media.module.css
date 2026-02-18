@@ -109,36 +109,3 @@
     gap: 1.5rem;
   }
 }
-
-:global(.lightMode) .mediaContainer h1 {
-  color: #0a0e27 !important;
-  background: none !important;
-  -webkit-text-fill-color: #0a0e27 !important;
-}
-
-:global(.lightMode) .mediaContainer > p {
-  color: #4a5568 !important;
-}
-
-:global(.lightMode) .mediaCard {
-  background: #ffffff !important;
-  backdrop-filter: none !important;
-  border: 1px solid rgba(99, 102, 241, 0.15) !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
-}
-
-:global(.lightMode) .mediaCard:hover {
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2) !important;
-}
-
-:global(.lightMode) .mediaSiteName {
-  color: #6366f1 !important;
-}
-
-:global(.lightMode) .mediaTitle {
-  color: #0a0e27 !important;
-}
-
-:global(.lightMode) .mediaDescription {
-  color: #4a5568 !important;
-}

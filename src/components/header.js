@@ -6,10 +6,9 @@ import {
   navLinkItem,
   navLinkText,
   siteTitle,
-  themeToggle,
 } from './layout.module.css'
 
-const Header = ({ isDark, toggleTheme, isHidden }) => {
+const Header = ({ isHidden }) => {
   const data = useStaticQuery(graphql`
     query {
       site {
@@ -36,15 +35,6 @@ const Header = ({ isDark, toggleTheme, isHidden }) => {
           </li>
           <li className={navLinkItem}>
             <Link to="/media" className={navLinkText}>Media</Link>
-          </li>
-          <li className={navLinkItem}>
-            <button
-              onClick={toggleTheme}
-              className={themeToggle}
-              aria-label="Toggle theme"
-            >
-              {isDark ? '☀️' : '🌙'}
-            </button>
           </li>
         </ul>
       </nav>

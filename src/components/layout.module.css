@@ -187,10 +187,6 @@ a.footerLink:hover {
     font-size: 0.9rem;
   }
 
-  .themeToggle {
-    font-size: 1.3rem;
-  }
-
   .footer {
     padding: 1rem;
   }
@@ -219,39 +215,4 @@ a.footerLink:hover {
   .footerContent > p:last-child {
     font-size: 0.7rem;
   }
-}
-
-.themeToggle {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  padding: var(--spacing-xs);
-  transition: transform var(--transition-normal);
-  line-height: 1;
-}
-
-.themeToggle:hover {
-  transform: scale(1.2);
-}
-
-/* Light mode overrides */
-:global(.lightMode) {
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%) !important;
-}
-
-:global(.lightMode) body {
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
-  color: var(--text-primary);
-}
-
-/* Light mode uses CSS variables automatically - minimal overrides needed */
-:global(.lightMode) .header {
-  background: var(--bg-secondary) !important;
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: none !important;
-}
-
-:global(.lightMode) .footer {
-  backdrop-filter: none !important;
 }

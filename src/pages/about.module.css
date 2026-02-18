@@ -54,11 +54,6 @@
   }
 }
 
-/* Light mode uses CSS variables automatically */
-:global(.lightMode) .aboutContainer {
-  backdrop-filter: none !important;
-}
-
 .divider {
   width: 60px;
   height: 3px;
@@ -92,5 +87,4 @@
     margin: 2rem 0;
   }
 }
-
 

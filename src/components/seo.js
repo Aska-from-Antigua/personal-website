@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
 
 const Seo = ({ title, description, image, pathname }) => {
-  const [themeColor, setThemeColor] = React.useState('#0a0e27')
+  const themeColor = '#0a0e27'
 
   const data = useStaticQuery(graphql`
     query {
@@ -15,25 +15,6 @@ const Seo = ({ title, description, image, pathname }) => {
     }
   `)
 
-  // Update theme color based on user's toggle
-  React.useEffect(() => {
-    const updateThemeColor = () => {
-      const savedTheme = localStorage.getItem('theme')
-      const isDark = savedTheme === 'dark' || !savedTheme
-      setThemeColor(isDark ? '#0a0e27' : '#f5e6e6')
-    }
-
-    updateThemeColor()
-
-    // Listen for theme changes
-    const handleThemeChange = (e) => {
-      setThemeColor(e.detail.isDark ? '#0a0e27' : '#f5e6e6')
-    }
-    window.addEventListener('themeChange', handleThemeChange)
-
-    return () => window.removeEventListener('themeChange', handleThemeChange)
-  }, [])
-
   const siteTitle = data.site.siteMetadata.title
   const siteUrl = data.site.siteMetadata.siteUrl
 
@@ -44,7 +25,7 @@ const Seo = ({ title, description, image, pathname }) => {
   const metaImage = image || defaultImage
   // Construct full URL from siteUrl + pathname (defaults to homepage)
   const metaUrl = pathname ? `${siteUrl}${pathname}` : siteUrl
-  const pageTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} – Software Development Engineer @ AWS`
+  const pageTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} - Software Development Engineer @ AWS`
 
   return (
     <>
@@ -52,6 +33,7 @@ const Seo = ({ title, description, image, pathname }) => {
       <title>{pageTitle}</title>
       <meta name="description" content={metaDescription} />
       <meta name="theme-color" content={themeColor} />
+      <meta name="mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
