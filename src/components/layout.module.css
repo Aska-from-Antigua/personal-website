@@ -160,6 +160,19 @@ a.footerLink:hover {
   color: var(--text-primary);
 }
 
+.footerIconLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+}
+
+.footerIcon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
 .footerContent > p:last-child {
   font-size: 0.85rem;
   color: var(--text-tertiary);

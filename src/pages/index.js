@@ -29,7 +29,7 @@ const IndexPage = () => {
         <div className={heroOverlay}></div>
         <div className={heroText}>
           <h1>Jerry Aska</h1>
-          <p>Backend Engineer • Reliability Mindset • Proud Antiguan</p>
+          <p>Backend Engineer • Reliability • Proud Antiguan</p>
           <div className={scrollIndicator}>
             <span>↓</span>
           </div>
