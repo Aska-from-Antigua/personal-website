@@ -8,6 +8,7 @@ import {
   footerLink,
   footerIconLink,
   footerIcon,
+  footerBadge,
 } from './layout.module.css'
 
 const Footer = ({ isHidden }) => {
@@ -29,7 +30,19 @@ const Footer = ({ isHidden }) => {
             <MdLocationOn aria-hidden="true" className={footerIcon} />
           </a>
         </div>
-        <p><a href="https://github.com/Aska-from-Antigua/personal-website" target="_blank" rel="noopener noreferrer" style={{color: '#9fa8da', textDecoration: 'underline'}}>View Source</a></p>
+        {/* Required on the Simple Analytics free plan. They detect the badge by this link, so keep the href as is */}
+        {/* eslint-disable-next-line react/jsx-no-target-blank -- noreferrer would override referrerPolicy="origin" */}
+        <a href="https://www.simpleanalytics.com?utm_source=jerryaska.com&utm_content=badge" referrerPolicy="origin" target="_blank" rel="noopener" className={footerBadge}>
+          <img
+            src="https://simpleanalyticsbadges.com/jerryaska.com?background=0a0e27&text=9fa8da&logo=ff4f64&radius=3&counter=false"
+            width="210"
+            height="50"
+            alt="Simple Analytics"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            crossOrigin="anonymous"
+          />
+        </a>
       </div>
     </footer>
   )

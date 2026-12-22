@@ -25,6 +25,8 @@ function normalizeHTML(html) {
   return html
     // Remove webpack hashes from script/style filenames
     .replace(/\/([\w-]+)-[a-f0-9]{20}\.(js|css)/g, '/$1-HASH.$2')
+    // Remove webpack compilation hash (differs between clean and cached builds of the same source)
+    .replace(/___webpackCompilationHash="[a-f0-9]+"/g, '___webpackCompilationHash="HASH"')
     // Remove timestamps
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g, 'TIMESTAMP')
     // Remove build-specific IDs
