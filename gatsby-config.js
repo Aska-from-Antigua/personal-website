@@ -2,7 +2,7 @@ module.exports = {
   siteMetadata: {
     title: 'Jerry Aska',
     siteUrl: 'https://jerryaska.com',
-    description: 'Backend & infrastructure engineer focused on distributed systems, secure messaging, and reliability. Proud Antiguan. Based in New York.',
+    description: 'Backend & infrastructure engineer focused on distributed systems, secure messaging, and reliability. Proud Antiguan. Based in Boston.',
   },
   plugins: [
     'gatsby-plugin-image',

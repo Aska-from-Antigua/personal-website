@@ -65,7 +65,7 @@ describe('HTML Snapshots', () => {
   test('index.html contains hero section', () => {
     const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8')
     expect(html).toContain('Jerry Aska')
-    expect(html).toContain('Software Development Engineer')
+    expect(html).toContain('Engineer at Air Space Intelligence')
   })
 
   test('about page contains content', () => {

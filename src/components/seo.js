@@ -18,14 +18,14 @@ const Seo = ({ title, description, image, pathname }) => {
   const siteTitle = data.site.siteMetadata.title
   const siteUrl = data.site.siteMetadata.siteUrl
 
-  const defaultDescription = "Jerry Aska is a Software Development Engineer at Amazon Web Services, a proud Antiguan focused on secure messaging, distributed systems, and community impact through education and philanthropy."
+  const defaultDescription = "Jerry Aska is an engineer at Air Space Intelligence in Boston and a proud Antiguan focused on reliable systems, education, and community impact."
   const defaultImage = `${siteUrl}/og-image.jpg`
 
   const metaDescription = description || defaultDescription
   const metaImage = image || defaultImage
   // Construct full URL from siteUrl + pathname (defaults to homepage)
   const metaUrl = pathname ? `${siteUrl}${pathname}` : siteUrl
-  const pageTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} - Software Development Engineer @ AWS`
+  const pageTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} - Engineer at Air Space Intelligence in Boston`
 
   return (
     <>
