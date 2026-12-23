@@ -53,8 +53,9 @@ const Seo = ({ title, description, image, pathname }) => {
       <link rel="canonical" href={metaUrl} />
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-      {/* Preload critical font for faster rendering */}
-      <link rel="preload" href="/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      {/* Preload the body and title weights of Rubik for faster rendering */}
+      <link rel="preload" href="/fonts/rubik-500.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/rubik-900.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
       {/* Simple Analytics - 100% privacy-first analytics */}
       <script defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>

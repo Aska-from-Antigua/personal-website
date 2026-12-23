@@ -2,52 +2,32 @@ import * as React from 'react'
 import { graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
-import {
-  mediaContainer,
-  mediaGrid,
-  mediaCard,
-  mediaImage,
-  mediaContent,
-  mediaTitle,
-  mediaDescription,
-  mediaSiteName,
-} from './media.module.css'
+import { pageTitle, lead, card } from '../components/layout.module.css'
+import { grid, mediaCard, image, content, siteName, title, description } from './media.module.css'
 
-const MediaPage = ({ data }) => {
-  return (
-    <Layout>
-      <div className={mediaContainer}>
-        <h1>Media & Features</h1>
-        <p>Articles, posts, and mentions from around the web.</p>
+const MediaPage = ({ data }) => (
+  <Layout side="fun">
+    <h1 className={pageTitle}>Media</h1>
+    <p className={lead}>Articles, posts, and mentions from around the web.</p>
 
-        <div className={mediaGrid}>
-          {data.allMediaLink.nodes.map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={mediaCard}
-            >
-              {link.image && (
-                <div className={mediaImage}>
-                  <img src={link.image} alt={link.title} />
-                </div>
-              )}
-              <div className={mediaContent}>
-                {link.siteName && <p className={mediaSiteName}>{link.siteName}</p>}
-                <h3 className={mediaTitle}>{link.title}</h3>
-                {link.description && (
-                  <p className={mediaDescription}>{link.description}</p>
-                )}
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </Layout>
-  )
-}
+    <div className={grid}>
+      {data.allMediaLink.nodes.map((link) => (
+        <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={`${card} ${mediaCard}`}>
+          {link.image && (
+            <div className={image}>
+              <img src={link.image} alt="" loading="lazy" />
+            </div>
+          )}
+          <div className={content}>
+            {link.siteName && <p className={siteName}>{link.siteName}</p>}
+            <h2 className={title}>{link.title}</h2>
+            {link.description && <p className={description}>{link.description}</p>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </Layout>
+)
 
 export const query = graphql`
   query {

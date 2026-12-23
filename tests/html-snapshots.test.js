@@ -16,6 +16,8 @@ const PAGES = [
   'about/index.html',
   'resume/index.html',
   'media/index.html',
+  'journey/index.html',
+  'experience/index.html',
 ]
 
 /**
