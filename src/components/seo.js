@@ -1,7 +1,8 @@
 import * as React from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
 
-const Seo = ({ title, description, image, pathname }) => {
+// side picks the link preview image: the work photo on blue sky, or the fun one on pink.
+const Seo = ({ title, description, side = 'work', pathname }) => {
   const themeColor = '#0a0e27'
 
   const data = useStaticQuery(graphql`
@@ -24,10 +25,8 @@ const Seo = ({ title, description, image, pathname }) => {
   const { name: siteTitle, tagline } = data.contentProfile
   const siteUrl = data.site.siteMetadata.siteUrl
 
-  const defaultImage = `${siteUrl}/og-image.jpg`
-
   const metaDescription = description || data.contentPage?.seoDescription
-  const metaImage = image || defaultImage
+  const metaImage = `${siteUrl}/${side === 'fun' ? 'og-image-fun' : 'og-image'}.jpg`
   // Construct full URL from siteUrl + pathname (defaults to homepage)
   const metaUrl = pathname ? `${siteUrl}${pathname}` : siteUrl
   const pageTitle = title ? `${title} | ${siteTitle}` : [siteTitle, tagline].filter(Boolean).join(' - ')
@@ -48,6 +47,9 @@ const Seo = ({ title, description, image, pathname }) => {
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={metaUrl} />
       <meta property="og:image" content={metaImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`Photo of ${siteTitle}`} />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />

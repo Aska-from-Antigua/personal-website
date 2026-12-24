@@ -29,7 +29,7 @@ export const query = graphql`
 `
 
 export const Head = ({ data }) => (
-  <Seo title={data.contentPage?.seoTitle || 'Poems'} description={data.contentPage?.seoDescription} pathname="/poems/" />
+  <Seo title={data.contentPage?.seoTitle || 'Poems'} description={data.contentPage?.seoDescription} pathname="/poems/" side="fun" />
 )
 
 export default PoemsPage
