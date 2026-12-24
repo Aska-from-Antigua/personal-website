@@ -10,6 +10,7 @@ const Seo = ({ title, description, side = 'work', pathname }) => {
       site {
         siteMetadata {
           siteUrl
+          imageUrl
         }
       }
       contentProfile {
@@ -23,10 +24,10 @@ const Seo = ({ title, description, side = 'work', pathname }) => {
   `)
 
   const { name: siteTitle, tagline } = data.contentProfile
-  const siteUrl = data.site.siteMetadata.siteUrl
+  const { siteUrl, imageUrl } = data.site.siteMetadata
 
   const metaDescription = description || data.contentPage?.seoDescription
-  const metaImage = `${siteUrl}/${side === 'fun' ? 'og-image-fun' : 'og-image'}.jpg`
+  const metaImage = `${imageUrl}/${side === 'fun' ? 'og-image-fun' : 'og-image-work'}.jpg`
   // Construct full URL from siteUrl + pathname (defaults to homepage)
   const metaUrl = pathname ? `${siteUrl}${pathname}` : siteUrl
   const pageTitle = title ? `${title} | ${siteTitle}` : [siteTitle, tagline].filter(Boolean).join(' - ')
