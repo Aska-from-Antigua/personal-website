@@ -1,0 +1,23 @@
+{
+  "name": "personal-website-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sanity Studio for the personal website",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "validate": "sanity schemas validate",
+    "seed": "node --env-file=.env scripts/seed.js"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.18.0",
+    "@sanity/ui": "^4.4.17",
+    "@sanity/vision": "^7.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  }
+}
