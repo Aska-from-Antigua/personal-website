@@ -1,38 +1,174 @@
 import * as React from 'react'
-import { Link, navigate } from 'gatsby'
+import { graphql, navigate } from 'gatsby'
 import Seo from '../components/seo'
-import AnalyticsBadge from '../components/analyticsBadge'
-import { SIDE_DATA } from '../data/sides'
+import Icon from '../components/icon'
+import { Footer, Header } from '../components/layout'
+import { ICONS } from '../data/icons'
 import * as styles from './index.module.css'
 
 const SPIN = { keyframes: [0, 360].map((r) => ({ transform: `perspective(500px) rotateY(${r}deg)` })), duration: 800 }
 const JIG = { keyframes: [0, -10, 8, -5, 0].map((r) => ({ transform: `rotate(${r}deg)` })), duration: 600 }
 const BEAT = { keyframes: [1, 1.22, 1, 1.16, 1].map((scale) => ({ transform: `scale(${scale})` })), duration: 900 }
-const TRICKS = { asi: SPIN, knight: SPIN, pokeball: SPIN, aws: JIG, nyu: JIG, sass: JIG, hat: JIG, vps: JIG, suitcase: JIG, note: BEAT }
 
-// The caption always starts with the icon it belongs to, so a tap visibly lands there.
-// A caption with somewhere to go is one big link, ending in an arrow.
-const captionHtml = (toy) => {
-  const icon = `<i class="${styles.captionIcon}" aria-hidden="true"><svg viewBox="0 0 120 120">${toy.svg}</svg></i>`
-  if (!toy.href) return icon + toy.html
-  const cta = toy.cta ? `<b class="${styles.cta}">${toy.cta}<em aria-hidden="true">→</em></b>` : '<em class="' + styles.arrow + '" aria-hidden="true">→</em>'
-  return `<a class="${styles.captionLink}" href="${toy.href}">${icon}${toy.html}${cta}</a>`
+// The torch catches: a warm glow that flickers out.
+const FLARE = {
+  keyframes: [[1, 0, 1], [1.35, 16, 1.1], [1.1, 7, 1.04], [1.45, 22, 1.13], [1.15, 9, 1.05], [1, 0, 1]].map(([brightness, glow, scale]) => ({
+    filter: `brightness(${brightness}) drop-shadow(0 0 ${glow}px #ffc46b)`,
+    transform: `scale(${scale})`,
+  })),
+  duration: 1200,
 }
 
-const ToyGroup = ({ side }) => (
+// Throws small pieces out from behind the icon's middle, taking turns if html is a list. path gives each one's keyframes.
+// Returns a function that clears them early.
+const burst = (count, html, path) => (element) => {
+  const pieces = [...Array(count)].map((_, index) => {
+    const piece = document.createElement('i')
+    piece.className = styles.piece
+    piece.innerHTML = [].concat(html)[index % [].concat(html).length]
+    element.append(piece)
+    piece.animate(path(index, count), { duration: 1000 + index % 3 * 120, easing: 'ease-out', fill: 'forwards' })
+      .finished.catch(() => {}).then(() => piece.remove())
+    return piece
+  })
+  return () => pieces.forEach((piece) => piece.remove())
+}
+
+const around = (index, count, distance) => {
+  const angle = index / count * 2 * Math.PI - Math.PI / 2
+  return [Math.cos(angle) * distance, Math.sin(angle) * distance, index / count * 360]
+}
+
+// A ring of gold stars.
+const STARS = burst(9, '★', (index, count) => {
+  const [x, y] = around(index, count, 85)
+  return [
+    { transform: 'scale(.2)', opacity: 0 },
+    { transform: `translate(${x * 0.8}px, ${y * 0.8}px) rotate(120deg) scale(1.2)`, opacity: 1, offset: 0.45 },
+    { transform: `translate(${x}px, ${y + 26}px) rotate(200deg) scale(.6)`, opacity: 0 },
+  ]
+})
+
+// Little planes heading out in every direction, each pointing the way it flies.
+const PLANES = burst(
+  6,
+  '<svg viewBox="0 0 24 24"><path d="M12 1c1.2 0 1.8 1.6 1.8 3.4v4.4L22 14v2.2l-8.2-2.4v4.4l2.7 2V22L12 20.8 7.5 22v-1.800l2.7-2v-4.4L2 16.200V14l8.2-5.200V4.4C10.200 2.600 10.800 1 12 1z" fill="#fff" stroke="#123c70"/></svg>',
+  (index, count) => {
+    const [x, y, turn] = around(index + 0.5, count, 125)
+    return [
+      { transform: `rotate(${turn}deg) scale(.5)`, opacity: 0 },
+      { transform: `translate(${x * 0.7}px, ${y * 0.7}px) rotate(${turn}deg) scale(1.7)`, opacity: 1, offset: 0.4 },
+      { transform: `translate(${x}px, ${y}px) rotate(${turn}deg) scale(1.4)`, opacity: 0 },
+    ]
+  },
+)
+
+// Thrown up, falling back down.
+const toss = (index, count) => {
+  const side = index - (count - 1) / 2
+  const height = 118 - Math.abs(side) * 14
+  return [
+    { transform: 'scale(.3)', opacity: 0 },
+    { transform: `translate(${side * 34}px, ${-height}px) rotate(${side * 18}deg) scale(1.8)`, opacity: 1, offset: 0.5 },
+    { transform: `translate(${side * 46}px, ${-height + 70}px) rotate(${side * 45}deg) scale(1.5)`, opacity: 0, easing: 'ease-in' },
+  ]
+}
+
+const drawing = (paths) => `<svg viewBox="0 0 24 24">${paths}</svg>`
+
+const chessPiece = (paths) => drawing(`<g fill="#1b1119" stroke="#e9b949" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">${paths}<path d="M6 18.500h12V22H6z"/></g>`)
+
+const CHESS_PIECES = burst(5, [
+  '<path d="M10 10h4l1.500 8.500h-7z"/><circle cx="12" cy="7.500" r="3.500"/>',
+  '<path d="M7 4h2.500v2H11V4h2v2h1.500V4H17v5h-1.500l.8 9.500H7.700L8.500 9H7z"/>',
+  '<path d="M5 6l3.200 4L9.500 3.500 12 9l2.500-5.500L15.800 10 19 6l-2.300 12.500H7.300z"/>',
+  '<path d="M12 2.500c3 2.500 4 5.500 2.300 8.500l1.700 7.500H8L9.700 11C8 8 9 5 12 2.500zM12.500 8.500l2-2.500"/>',
+  '<path d="M12 1.500v6M9.800 3.500h4.400M7.500 8c2-1.500 7-1.500 9 0l-1.700 10.500H9.200z"/>',
+].map(chessPiece), toss)
+
+// For the line dancing: boots and fans.
+const BOOTS_AND_FANS = burst(5, [
+  drawing('<path d="M6.500 2h8v10.500c0 1.300 1 1.800 3 2.500 2.500.9 4 2 4 4.500V21H12l-1.500-2v2h-4z" fill="#8a4a22" stroke="#ffd76a" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.500 5c1.500 1.500 2.500 1.500 4 0M8.500 8c1.500 1.500 2.500 1.500 4 0" fill="none" stroke="#ffd76a"/>'),
+  drawing('<path d="M12 21 1.500 10.500a14.800 14.800 0 0 1 21 0z" fill="#c81e4a" stroke="#ffd76a" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 21 6 7.500M12 21V6.200M12 21l6-13.500" fill="none" stroke="#ffd76a"/>'),
+], toss)
+
+const TORCHES = burst(5, drawing('<g stroke="#fff" stroke-linejoin="round"><path d="M12.500 1c3 3 4 5 4 7.200a4.500 4.500 0 0 1-9 0c0-2 1-3 1.700-4.200 1 1.300 2.800.3 3.300-3z" fill="#a24be0"/><path d="M6.500 12.500h11L15.500 16h-7z" fill="#57068c"/><path d="M10 16h4l-1 7h-2z" fill="#57068c"/></g>'), toss)
+
+// Graduation caps.
+const CAPS = burst(
+  5,
+  '<svg viewBox="0 0 24 24"><path d="M6 11v5c3 2.5 9 2.5 12 0v-5" fill="#111" stroke="#f6e08a"/><path d="M12 5 23 10 12 15 1 10z" fill="#111" stroke="#f6e08a" stroke-linejoin="round"/><path d="M12 10l8 2v5" fill="none" stroke="#f6e08a" stroke-width="1.5"/></svg>',
+  toss,
+)
+
+// What an icon does when it's tapped. extra runs alongside the keyframes and returns a function that ends it.
+const TRICKS = {
+  asi: { ...BEAT, extra: PLANES },
+  aws: SPIN,
+  vps: { ...BEAT, extra: STARS },
+  sass: { ...BEAT, extra: CAPS },
+  nyu: { ...FLARE, extra: TORCHES },
+  knight: { ...BEAT, extra: CHESS_PIECES },
+  pokeball: SPIN,
+  hat: { ...JIG, extra: BOOTS_AND_FANS },
+  suitcase: JIG,
+  star: { ...BEAT, extra: STARS },
+  note: BEAT,
+}
+
+// The angle of the first icon on the ring, in degrees: straight up.
+const RING_START = -90
+const FLIP_LABELS = { work: 'Clock out', fun: 'Clock in' }
+const COPY_LABEL = 'Copy'
+const LINK_LABEL = 'Read more'
+
+const toToy = ({ contentId, ...caption }) => ({
+  ...caption,
+  id: contentId.replace(/^caption-/, ''),
+  label: caption.label || caption.text,
+  rotation: ICONS[caption.icon.builtIn]?.rotation || 0,
+})
+
+const escapeHtml = (text) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`)
+
+// Uploaded icons stay an <img>, as in the Icon component, so an uploaded SVG can't run scripts.
+const iconHtml = ({ builtIn, src }) => (
+  src ? `<img src="${escapeHtml(src)}" alt="">` : `<svg viewBox="0 0 120 120">${ICONS[builtIn]?.svg || ''}</svg>`
+)
+
+// The caption always starts with the icon it belongs to, so a tap visibly lands there.
+// A caption with somewhere to go is one big link, saying what a click does.
+const captionHtml = (toy) => {
+  if (!toy) return ''
+  const icon = `<i class="${styles.captionIcon}" aria-hidden="true">${iconHtml(toy.icon)}</i>`
+  const text = `<span>${escapeHtml(toy.text)}</span>`
+  if (toy.copyValue) return `${icon}${text}<button type="button" data-copy-code>${escapeHtml(toy.ctaLabel || COPY_LABEL)}</button>`
+  if (!toy.link) return icon + text
+  const cta = `<b class="${styles.cta}">${escapeHtml(toy.ctaLabel || LINK_LABEL)}<em aria-hidden="true">→</em></b>`
+  return `<a class="${styles.captionLink}" href="${escapeHtml(toy.link)}">${icon}${text}${cta}</a>`
+}
+
+const ToyGroup = ({ side, toys }) => (
   <div data-side-content={side} data-toy-group={side} hidden={side === 'fun'}>
-    {SIDE_DATA[side].toys.map((toy) => (
+    {toys.map((toy) => (
       <button type="button" className={styles.toy} data-toy-id={toy.id} aria-label={toy.label} key={toy.id}>
         <span>
-          <svg viewBox="0 0 120 120" aria-hidden="true" dangerouslySetInnerHTML={{ __html: toy.svg }} />
+          <Icon icon={toy.icon} />
         </span>
       </button>
     ))}
   </div>
 )
 
-
-const IndexPage = () => {
+const IndexPage = ({ data }) => {
+  const { name, workPhoto, funPhoto } = data.contentProfile
+  const sides = React.useMemo(() => {
+    const toys = data.allContentCaption.nodes.map(toToy)
+    return {
+      work: { photo: data.contentProfile.workPhoto?.src, toys: toys.filter((toy) => toy.side === 'work') },
+      fun: { photo: data.contentProfile.funPhoto?.src, toys: toys.filter((toy) => toy.side === 'fun') },
+    }
+  }, [data])
   const pageRef = React.useRef(null)
   const canvasRef = React.useRef(null)
   const marksRef = React.useRef(null)
@@ -71,6 +207,7 @@ const IndexPage = () => {
     let lastActive = 0
     let lastHint = 0
     let flippedOnce = false
+    let stopTrick = null
 
     const listen = (target, event, handler, options) => {
       target.addEventListener(event, handler, options)
@@ -81,12 +218,13 @@ const IndexPage = () => {
     const fly = (toy) => {
       const target = caption.querySelector(`.${styles.captionIcon}`)
       if (calm.matches || !target || !toy.element.animate) return
+      page.querySelectorAll(`.${styles.ghost}`).forEach((earlier) => earlier.remove())
       const from = toy.element.getBoundingClientRect()
       const to = target.getBoundingClientRect()
       const ghost = document.createElement('i')
       ghost.className = styles.ghost
       ghost.setAttribute('aria-hidden', 'true')
-      ghost.innerHTML = `<svg viewBox="0 0 120 120">${toy.svg}</svg>`
+      ghost.innerHTML = iconHtml(toy.icon)
       ghost.style.left = `${from.left}px`
       ghost.style.top = `${from.top}px`
       ghost.style.width = `${from.width}px`
@@ -127,33 +265,24 @@ const IndexPage = () => {
       })
     }
 
-    const rest = () => {
-      if (live !== toys[0]) {
-        pick(toys[0])
-        say(toys[0])
-      }
-    }
-
     const tap = (toy) => {
-      if (live === toy && toy !== toys[0]) {
-        rest()
-        return
-      }
-      if (live !== toy) say(toy)
+      // Tapping the same icon again replays all of it.
+      say(toy)
       pick(toy)
-      const trick = TRICKS[toy.id]
+      const trick = TRICKS[toy.icon.builtIn] || JIG
       if (!calm.matches && toy.element.firstElementChild?.animate) {
+        stopTrick?.()
         toy.element.firstElementChild.animate(trick.keyframes, { duration: trick.duration, easing: 'ease-in-out' })
+        stopTrick = trick.extra?.(toy.element)
       }
     }
 
     const layout = () => {
-      if (!toys.length) return
-      const toySize = toys[0].element.offsetWidth
+      const toySize = toys[0]?.element.offsetWidth || 0
       const width = page.clientWidth
       const height = stage.offsetHeight
       originX = width / 2
-      originY = height / 2
+      originY = stage.offsetTop + height / 2
       radiusY = Math.max(0, height / 2 - toySize / 2 - 10)
       radiusX = Math.max(0, Math.min(width / 2 - toySize / 2 - 10, radiusY * 1.75))
       const portraitSize = Math.max(96, Math.min(
@@ -165,7 +294,7 @@ const IndexPage = () => {
     }
 
     const home = (toy) => {
-      const angle = ring + toy.index * 2 * Math.PI / toys.length + SIDE_DATA[side].start * Math.PI / 180
+      const angle = ring + toy.index * 2 * Math.PI / toys.length + RING_START * Math.PI / 180
       return [
         originX + Math.cos(angle) * radiusX,
         originY + Math.sin(angle) * radiusY,
@@ -228,12 +357,12 @@ const IndexPage = () => {
 
     const show = (nextSide) => {
       side = nextSide
-      const data = SIDE_DATA[nextSide]
+      const flipLabel = FLIP_LABELS[nextSide]
       overToy = false
       ring = 0
       page.dataset.side = nextSide
-      face.setAttribute('aria-label', data.flipLabel)
-      face.title = data.flipLabel
+      face.setAttribute('aria-label', flipLabel)
+      face.title = flipLabel
       marks.replaceChildren()
       page.querySelectorAll('[data-side-content]').forEach((element) => {
         const visible = element.dataset.sideContent === nextSide
@@ -242,14 +371,16 @@ const IndexPage = () => {
       })
 
       const group = page.querySelector(`[data-toy-group="${nextSide}"]`)
-      toys = data.toys.map((definition) => ({
+      toys = sides[nextSide].toys.map((definition) => ({
         ...definition,
         element: group.querySelector(`[data-toy-id="${definition.id}"]`),
       }))
       toys.forEach(wire)
       pick(toys[0])
       caption.innerHTML = captionHtml(toys[0])
-      peek.src = SIDE_DATA[nextSide === 'fun' ? 'work' : 'fun'].photo
+      const peekPhoto = sides[nextSide === 'fun' ? 'work' : 'fun'].photo
+      peek.hidden = !peekPhoto
+      if (peekPhoto) peek.src = peekPhoto
       layout()
       toys.forEach((toy) => {
         const [x, y] = home(toy)
@@ -262,6 +393,7 @@ const IndexPage = () => {
     const flip = async (nextSide) => {
       if (busy || nextSide === side) return
       busy = true
+      flippedOnce = true
       const options = { duration: 330, fill: 'forwards' }
       if (!calm.matches) {
         await page.animate(
@@ -313,16 +445,15 @@ const IndexPage = () => {
     const handleMarkDown = (event) => {
       if (event.button || busy) return
       drop()
-      rest()
       marks.setPointerCapture(event.pointerId)
       const isFun = side === 'fun'
       const mark = document.createElement('i')
-      const nameTop = page.querySelector(`.${styles.name}`).getBoundingClientRect().top
+      const captionTop = caption.getBoundingClientRect().top
       mark.className = isFun ? styles.star : styles.cloud
       mark.innerHTML = isFun ? createStar() : createCloud()
       mark.style.left = `${event.clientX}px`
       mark.style.top = `${event.clientY}px`
-      if (event.clientY > nameTop - 60) mark.style.opacity = isFun ? 0.5 : 0.25
+      if (event.clientY > captionTop - 60) mark.style.opacity = isFun ? 0.5 : 0.25
       marks.append(mark)
       if (marks.children.length > (isFun ? 60 : 14)) marks.firstElementChild.remove()
       growth = {
@@ -345,7 +476,6 @@ const IndexPage = () => {
     listen(window, 'resize', layout)
     listen(window, 'hashchange', () => flip(window.location.hash === '#fun' ? 'fun' : 'work'))
     listen(face, 'click', () => {
-      flippedOnce = true
       if (!busy) window.location.hash = side === 'fun' ? 'work' : 'fun'
     })
     listen(caption, 'click', async (event) => {
@@ -356,16 +486,17 @@ const IndexPage = () => {
         return
       }
       const button = event.target.closest('[data-copy-code]')
-      if (!button) return
+      const copied = live
+      if (!button || !copied?.copyValue) return
       try {
-        await navigator.clipboard.writeText('759599715182')
+        await navigator.clipboard.writeText(copied.copyValue)
         button.textContent = 'Copied'
       } catch {
         button.textContent = 'Could not copy'
       }
       window.clearTimeout(copyResetTimer)
       copyResetTimer = window.setTimeout(() => {
-        if (button.isConnected) button.textContent = 'Copy trainer code'
+        if (button.isConnected) button.textContent = copied.ctaLabel || COPY_LABEL
       }, 1500)
     })
     listen(marks, 'pointerdown', handleMarkDown)
@@ -521,6 +652,7 @@ gl_FragColor=vec4(c,1.);}`
 
     return () => {
       destroyed = true
+      stopTrick?.()
       drop()
       window.cancelAnimationFrame(animationFrame)
       window.clearTimeout(copyResetTimer)
@@ -530,7 +662,7 @@ gl_FragColor=vec4(c,1.);}`
         element.getAnimations().forEach((animation) => animation.cancel())
       })
     }
-  }, [])
+  }, [sides])
 
   return (
     <div className={styles.page} data-side="work" ref={pageRef}>
@@ -546,37 +678,57 @@ gl_FragColor=vec4(c,1.);}`
       <canvas className={styles.sky} aria-hidden="true" ref={canvasRef} />
       <div className={styles.marks} aria-hidden="true" ref={marksRef} />
 
-      <main className={styles.main}>
-        <div className={styles.stage} ref={stageRef}>
-          <button type="button" className={styles.face} aria-label="Flip to the fun side" title="Flip to the fun side" ref={faceRef}>
-            <img className={styles.peek} src={SIDE_DATA.fun.photo} alt="" draggable="false" ref={peekRef} />
-            <img src="/images/homepage/back.jpg" alt="Jerry in a blue polo, professional portrait" data-side-content="work" draggable="false" />
-            <img src="/images/homepage/hat.jpg" alt="Jerry laughing in a black cap with a gold 3 and an Acid Rap hoodie" data-side-content="fun" draggable="false" hidden />
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={styles.flipIcon} aria-hidden="true">
-              <path d="M20 11a8 8 0 0 0-14-4l-3 3M3 4v6h6M4 13a8 8 0 0 0 14 4l3-3M21 20v-6h-6" />
-            </svg>
-          </button>
-        </div>
+      <div className={styles.frame}>
+        <Header side="work" switchTo="#fun" data-side-content="work" />
+        <Header side="fun" switchTo="#work" data-side-content="fun" hidden />
+        <main className={styles.main}>
+          <div className={styles.stage} ref={stageRef}>
+            <button type="button" className={styles.face} aria-label={FLIP_LABELS.work} title={FLIP_LABELS.work} ref={faceRef}>
+              <img className={styles.peek} src={funPhoto?.src} hidden={!funPhoto} alt="" draggable="false" ref={peekRef} />
+              {workPhoto && <img src={workPhoto.src} alt={workPhoto.alt || ''} data-side-content="work" draggable="false" />}
+              {funPhoto && <img src={funPhoto.src} alt={funPhoto.alt || ''} data-side-content="fun" draggable="false" hidden />}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={styles.flipIcon} aria-hidden="true">
+                <path d="M20 11a8 8 0 0 0-14-4l-3 3M3 4v6h6M4 13a8 8 0 0 0 14 4l3-3M21 20v-6h-6" />
+              </svg>
+            </button>
+          </div>
 
-        <div className={styles.details}>
-          <h1 className={styles.name}>Jerry Aska</h1>
-          <div className={styles.caption} aria-live="polite" ref={captionRef} dangerouslySetInnerHTML={{ __html: captionHtml(SIDE_DATA.work.toys[0]) }} />
-          <footer className={styles.homeFooter}>
-            <div className={styles.footerGroup} data-side-content="work">
-              <Link to="/about/">About</Link><Link to="/resume/">Resume</Link><a href="https://www.linkedin.com/in/jerry-aska/">LinkedIn</a><a href="https://github.com/Aska-from-Antigua/">GitHub</a><AnalyticsBadge side="work" />
-            </div>
-            <div className={styles.footerGroup} data-side-content="fun" hidden>
-              <Link to="/about/">About</Link><Link to="/media/">Media</Link><a href="https://www.instagram.com/challen_jerr">Instagram</a><AnalyticsBadge side="fun" />
-            </div>
-          </footer>
-        </div>
-      </main>
+          <div className={styles.details}>
+            <h1 className={styles.name}>{name}</h1>
+            <div className={styles.caption} aria-live="polite" ref={captionRef} dangerouslySetInnerHTML={{ __html: captionHtml(sides.work.toys[0]) }} />
+          </div>
+        </main>
+        <Footer side="work" data-side-content="work" />
+        <Footer side="fun" data-side-content="fun" hidden />
+      </div>
 
-      <ToyGroup side="work" />
-      <ToyGroup side="fun" />
+      <ToyGroup side="work" toys={sides.work.toys} />
+      <ToyGroup side="fun" toys={sides.fun.toys} />
     </div>
   )
 }
+
+export const query = graphql`
+  query {
+    contentProfile {
+      name
+      workPhoto { src alt }
+      funPhoto { src alt }
+    }
+    allContentCaption(sort: { position: ASC }) {
+      nodes {
+        contentId
+        side
+        icon { builtIn src }
+        text
+        label
+        link
+        ctaLabel
+        copyValue
+      }
+    }
+  }
+`
 
 export const Head = () => (
   <>

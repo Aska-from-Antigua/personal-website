@@ -1,62 +1,135 @@
-const axios = require('axios')
-const { parse } = require('node-html-parser')
-const mediaLinks = require('./src/data/mediaLinks')
+require('dotenv').config({ quiet: true })
 
-async function fetchMetadata(url) {
-  try {
-    const { data } = await axios.get(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
-      },
-      timeout: 10000
-    })
+const path = require('path')
+const { loadContent, usesSanity, writeAssets } = require('./src/data/content')
 
-    const root = parse(data)
+// Every field that can be empty in Sanity is nullable here, so queries still work when nothing has been filled in.
+exports.createSchemaCustomization = ({ actions }) => {
+  actions.createTypes(`
+    type ContentImage { src: String!, alt: String }
+    type ContentPhoto { _key: String!, src: String!, alt: String }
+    type ContentIcon { builtIn: String, src: String }
+    type ContentSocialLink { label: String!, url: String!, side: String }
+    type ContentMoment { _key: String!, label: String, body: JSON, list: [String!] }
+    type ContentPreview { title: String, description: String, image: String, siteName: String }
 
-    const getMetaContent = (property, name) => {
-      const metaProperty = root.querySelector(`meta[property="${property}"]`)
-      const metaName = root.querySelector(`meta[name="${name}"]`)
-      return metaProperty?.getAttribute('content') || metaName?.getAttribute('content') || ''
+    type ContentProfile implements Node @dontInfer {
+      name: String!
+      tagline: String
+      workPhoto: ContentImage
+      funPhoto: ContentImage
+      socialLinks: [ContentSocialLink!]
+      resume: ContentImage
     }
-
-    return {
-      title: getMetaContent('og:title', 'twitter:title') ||
-             root.querySelector('title')?.text ||
-             'No title',
-      description: getMetaContent('og:description', 'twitter:description') ||
-                   getMetaContent('description', 'description') ||
-                   '',
-      image: getMetaContent('og:image', 'twitter:image') || '',
-      siteName: getMetaContent('og:site_name', 'og:site_name') ||
-                new URL(url).hostname ||
-                '',
+    type ContentPage implements Node @dontInfer {
+      contentId: String!
+      heading: String
+      lead: String
+      seoTitle: String
+      seoDescription: String
     }
-  } catch (error) {
-    console.error(`Error fetching metadata for ${url}:`, error.message)
-    return null
-  }
+    type ContentCaption implements Node @dontInfer {
+      contentId: String!
+      position: Int!
+      side: String!
+      icon: ContentIcon!
+      text: String!
+      label: String
+      link: String
+      ctaLabel: String
+      copyValue: String
+    }
+    type ContentExperience implements Node @dontInfer {
+      contentId: String!
+      position: Int!
+      anchor: String!
+      icon: ContentIcon
+      navLabel: String
+      title: String
+      dateRange: String
+      moments: [ContentMoment!]
+    }
+    type ContentMedia implements Node @dontInfer {
+      contentId: String!
+      position: Int!
+      chapter: String!
+      url: String!
+      title: String
+      thumbnail: ContentImage
+      publication: String
+      preview: ContentPreview
+    }
+    type ContentPoem implements Node @dontInfer {
+      contentId: String!
+      position: Int!
+      title: String!
+      note: String
+      text: String!
+      shape: String
+      photos: [ContentPhoto!]
+      widePhotos: Boolean
+      credit: String
+    }
+    type ContentFavorite implements Node @dontInfer {
+      contentId: String!
+      position: Int!
+      title: String!
+      category: String!
+      cover: ContentImage
+      comment: String
+      link: String
+    }
+    type ContentQuestion implements Node @dontInfer {
+      contentId: String!
+      position: Int!
+      question: String!
+      answer: JSON!
+    }
+    type ContentAbout implements Node @dontInfer {
+      heading: String
+      story: JSON
+      closing: String
+      seoTitle: String
+      seoDescription: String
+    }
+  `)
 }
 
-exports.sourceNodes = async ({ actions, createNodeId, createContentDigest }) => {
-  const { createNode } = actions
+exports.sourceNodes = async ({ actions, createNodeId, createContentDigest, reporter }) => {
+  if (usesSanity()) reporter.info('Reading content from Sanity')
+  else if (process.env.NETLIFY && process.env.CONTENT_SOURCE !== 'saved') reporter.warn('No Sanity token is set, so this deploy uses the saved content in tests/fixtures')
+  else reporter.info('Reading the saved content in tests/fixtures')
 
-  for (const url of mediaLinks) {
-    const metadata = await fetchMetadata(url)
+  const { content, assets } = await loadContent()
+  await writeAssets(assets, path.join(__dirname, 'public'))
 
-    if (metadata) {
-      const nodeData = {
-        url,
-        ...metadata,
-      }
+  const createNodes = (type, items) => items.forEach(({ id: contentId = type, ...item }, position) => {
+    const fields = { ...item, contentId, position }
+    actions.createNode({
+      ...fields,
+      id: createNodeId(`${type}-${contentId}`),
+      internal: { type, contentDigest: createContentDigest(fields) },
+    })
+  })
 
-      createNode({
-        ...nodeData,
-        id: createNodeId(`media-link-${url}`),
-        internal: {
-          type: 'MediaLink',
-          contentDigest: createContentDigest(nodeData),
-        },
-      })
-    }
-  }
+  createNodes('ContentProfile', [content.profile])
+  createNodes('ContentPage', content.pages)
+  createNodes('ContentCaption', content.captions)
+  createNodes('ContentExperience', content.experience)
+  // An item needs a title to be worth a card: its own, or the one its page advertises.
+  createNodes('ContentMedia', content.media.filter((item) => item.title || item.preview))
+  createNodes('ContentPoem', content.poems)
+  createNodes('ContentFavorite', content.favorites)
+  createNodes('ContentQuestion', content.questions)
+  if (content.about) createNodes('ContentAbout', [content.about])
+}
+
+// Pages that became part of another one. This covers links followed inside the site; netlify.toml covers the rest.
+exports.createPages = ({ actions }) => {
+  const moved = { '/journey': '/about/#my-story', '/media': '/experience/' }
+  Object.entries(moved).forEach(([from, toPath]) => {
+    [from, `${from}/`].forEach((fromPath) => {
+      actions.createRedirect({ fromPath, toPath, isPermanent: true, redirectInBrowser: true })
+    })
+  })
 }

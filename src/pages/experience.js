@@ -1,16 +1,18 @@
 import * as React from 'react'
+import { graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
 import Icon from '../components/icon'
-import { CHAPTERS } from '../data/experience'
-import { pageTitle, lead, card, cardIcon } from '../components/layout.module.css'
+import MediaLinks, { mediaByChapter } from '../components/mediaLinks'
+import RichText from '../components/richText'
+import { pageTitle, card, cardIcon } from '../components/layout.module.css'
 import * as styles from '../components/story.module.css'
 
 const Moment = ({ moment }) => (
   <li className={styles.moment}>
-    <p className={styles.when}>{moment.when}</p>
-    {moment.text.map((text) => <p key={text}>{text}</p>)}
-    {moment.list && (
+    {moment.label && <p className={styles.when}>{moment.label}</p>}
+    <RichText value={moment.body} />
+    {moment.list?.length > 0 && (
       <ul className={styles.list}>
         {moment.list.map((text) => <li key={text}>{text}</li>)}
       </ul>
@@ -18,45 +20,69 @@ const Moment = ({ moment }) => (
   </li>
 )
 
-const ExperiencePage = () => (
-  <Layout side="work">
-    <h1 className={pageTitle}>Experience</h1>
-    <p className={lead}>From teaching at my old high school in Antigua to engineering in Boston, in order.</p>
+const ExperiencePage = ({ data }) => {
+  const page = data.contentPage
+  const chapters = data.allContentExperience.nodes
+  const media = mediaByChapter(data.allContentMedia.nodes)
 
-    <nav className={styles.chapterNav} aria-label="Chapters">
-      {CHAPTERS.map((chapter) => (
-        <a href={`#${chapter.id}`} key={chapter.id}>
-          <Icon id={chapter.icon} />
-          <span>{chapter.label}</span>
-        </a>
-      ))}
-    </nav>
+  return (
+    <Layout side="work">
+      {page?.heading && <h1 className={pageTitle}>{page.heading}</h1>}
 
-    <div className={styles.chapters}>
-      {CHAPTERS.map((chapter) => (
-        <section id={chapter.id} className={`${card} ${styles.chapter}`} aria-labelledby={`${chapter.id}-title`} key={chapter.id}>
-          <header className={styles.chapterHead}>
-            <Icon id={chapter.icon} className={cardIcon} />
-            <div>
-              <p className={styles.when}>{chapter.when}</p>
-              <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
-            </div>
-          </header>
-          <ol className={styles.moments}>
-            {chapter.moments.map((moment) => <Moment moment={moment} key={moment.when} />)}
-          </ol>
-        </section>
-      ))}
-    </div>
-  </Layout>
-)
+      {chapters.length > 0 && (
+        <nav className={styles.chapterNav} aria-label="Chapters">
+          {chapters.map((chapter) => (
+            <a href={`#${chapter.anchor}`} key={chapter.anchor}>
+              <Icon icon={chapter.icon} />
+              <span>{chapter.navLabel || chapter.title}</span>
+            </a>
+          ))}
+        </nav>
+      )}
 
-export const Head = () => (
-  <Seo
-    title="Experience"
-    description="Jerry Aska's story so far: St. Anthony's Secondary School in Antigua, NYU, AWS Wickr, Air Space Intelligence in Boston, and the Aska Awards."
-    pathname="/experience/"
-  />
+      <div className={styles.chapters}>
+        {chapters.map((chapter) => (
+          <section id={chapter.anchor} className={`${card} ${styles.chapter}`} aria-labelledby={`${chapter.anchor}-title`} key={chapter.anchor}>
+            <header className={styles.chapterHead}>
+              <Icon icon={chapter.icon} className={cardIcon} />
+              <div>
+                {chapter.dateRange && <p className={styles.when}>{chapter.dateRange}</p>}
+                <h2 id={`${chapter.anchor}-title`}>{chapter.title}</h2>
+              </div>
+            </header>
+            {chapter.moments?.length > 0 && (
+              <ol className={styles.moments}>
+                {chapter.moments.map((moment) => <Moment moment={moment} key={moment._key} />)}
+              </ol>
+            )}
+            <MediaLinks items={media.get(chapter.contentId)} />
+          </section>
+        ))}
+      </div>
+    </Layout>
+  )
+}
+
+export const query = graphql`
+  query {
+    contentPage(contentId: { eq: "page-experience" }) { heading seoTitle seoDescription }
+    allContentExperience(sort: { position: ASC }) {
+      nodes {
+        contentId
+        anchor
+        icon { builtIn src }
+        navLabel
+        title
+        dateRange
+        moments { _key label body list }
+      }
+    }
+    allContentMedia(sort: { position: ASC }) { nodes { ...MediaLink } }
+  }
+`
+
+export const Head = ({ data }) => (
+  <Seo title={data.contentPage?.seoTitle || 'Experience'} description={data.contentPage?.seoDescription} pathname="/experience/" />
 )
 
 export default ExperiencePage

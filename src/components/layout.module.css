@@ -82,8 +82,7 @@
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  justify-content: space-between;
+  gap: 12px 28px;
   margin: 0 auto;
   max-width: 1100px;
   padding: 24px 24px 0;
@@ -97,6 +96,7 @@
   font-weight: 900;
   gap: 12px;
   letter-spacing: -0.02em;
+  margin-right: auto;
   text-decoration: none;
 }
 
@@ -136,6 +136,47 @@
   text-decoration-thickness: 3px;
 }
 
+/* Crosses to the other side of the site, whose photo and colors it shows. */
+.sideSwitch {
+  align-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  display: flex;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 6px;
+  text-decoration: none;
+  transition: filter 0.2s;
+  white-space: nowrap;
+}
+
+.sideSwitch[data-from='work'] {
+  background: linear-gradient(120deg, #cf3a50, #852253);
+}
+
+.sideSwitch[data-from='fun'] {
+  background: linear-gradient(120deg, #2362ab, #123c70);
+}
+
+.sideSwitch:hover {
+  filter: brightness(1.15);
+}
+
+.sideSwitch img {
+  border-radius: 50%;
+  display: block;
+  height: 30px;
+  object-fit: cover;
+  transition: transform 0.4s;
+  width: 30px;
+}
+
+.sideSwitch:hover img {
+  transform: rotateY(180deg);
+}
+
 .main {
   flex: 1;
   margin: 0 auto;
@@ -144,13 +185,13 @@
   width: 100%;
 }
 
+/* Copyright on the left, links in the middle, badge on the right. */
 .footer {
   align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 0 24px 28px;
-  text-align: center;
+  display: grid;
+  gap: 4px 24px;
+  grid-template-columns: 1fr auto 1fr;
+  padding: 0 24px 16px;
 }
 
 .footerLinks {
@@ -170,6 +211,10 @@
 
 .footerLinks a:hover {
   text-decoration: underline;
+}
+
+.badge {
+  justify-self: end;
 }
 
 .badge img {
@@ -235,8 +280,7 @@
   75% { transform: rotate(-5deg); }
 }
 
-.button,
-.buttonGhost {
+.button {
   align-items: center;
   border: 2.5px solid var(--accent);
   border-radius: 999px;
@@ -253,15 +297,36 @@
   color: var(--accent-ink) !important;
 }
 
-.button:hover,
-.buttonGhost:hover {
+.button:hover {
   transform: translateY(-2px);
+}
+
+@media (max-width: 860px) {
+  .footer {
+    grid-template-columns: 1fr auto;
+    padding-inline: 16px;
+  }
+
+  .footerLinks {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
 }
 
 @media (max-width: 600px) {
   .header {
+    gap: 4px 12px;
+    padding: 18px 16px 0;
+  }
+
+  .header nav {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .nav {
     justify-content: center;
-    padding-top: 18px;
   }
 
   .main {
@@ -278,5 +343,22 @@
   .shell *::before {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Keeps the name and the side button on one row on small phones. */
+@media (max-width: 400px) {
+  .header {
+    column-gap: 10px;
+  }
+
+  .brand {
+    font-size: 22px;
+    gap: 8px;
+  }
+
+  .sideSwitch {
+    font-size: 15px;
+    padding-right: 12px;
   }
 }

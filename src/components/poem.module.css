@@ -1,0 +1,205 @@
+.poems {
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+.poem {
+  container-type: inline-size;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.poem:hover {
+  transform: none;
+}
+
+.poem + .poem {
+  margin-top: 16px;
+}
+
+.poem > summary {
+  cursor: pointer;
+  display: block;
+  list-style: none;
+  padding-right: 40px;
+  position: relative;
+}
+
+.poem > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a minus. */
+.poem > summary::before,
+.poem > summary::after {
+  background: var(--accent);
+  border-radius: 2px;
+  content: '';
+  height: 3px;
+  position: absolute;
+  right: 4px;
+  top: 16px;
+  transition: transform 0.2s;
+  width: 20px;
+}
+
+.poem:not([open]) > summary::after {
+  transform: rotate(90deg);
+}
+
+.poem h2 {
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.note {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 16px;
+  margin-top: 28px;
+}
+
+.note summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 14px 0 0;
+}
+
+.note p {
+  margin: 10px 0 0;
+  max-width: 680px;
+  white-space: pre-line;
+}
+
+.stanza {
+  margin: 20px 0 0;
+  white-space: pre-line;
+}
+
+.shirt {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 28px 0 8px;
+  text-align: center;
+  white-space: pre;
+}
+
+/*
+ * Photos run down the side of the poem, in two columns when there are four or more. Wide ones go under
+ * the poem at full width, and so do the rest when there's no room beside it.
+ */
+
+.body {
+  display: flex;
+  gap: 32px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.photos {
+  align-content: start;
+  display: grid;
+  flex: none;
+  gap: 16px;
+  margin-top: 24px;
+  width: 200px;
+}
+
+.photos img {
+  border-radius: 14px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.credit {
+  color: var(--soft);
+  font-size: 14px;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.body[data-photos='wide'] {
+  display: block;
+}
+
+.body[data-photos='wide'] .photos {
+  width: auto;
+}
+
+.body[data-photos='1'] .photos {
+  width: 240px;
+}
+
+.body[data-photos='4'] .photos {
+  grid-template-columns: 1fr 1fr;
+  width: 440px;
+}
+
+@container (max-width: 760px) {
+  .body {
+    display: block;
+  }
+
+  .body .photos,
+  .body[data-photos='1'] .photos,
+  .body[data-photos='4'] .photos {
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    width: auto;
+  }
+
+  .body[data-photos='1'] .photos,
+  .body[data-photos='wide'] .photos {
+    grid-template-columns: 1fr;
+  }
+
+  .body[data-photos='1'] .photos {
+    max-width: 260px;
+  }
+}
+
+/* Sized in em, so the words break in the same places on every phone. */
+@container (max-width: 720px) {
+  .shirt {
+    font-size: min(17px, calc(100cqw / 24));
+    line-height: 1.4;
+    margin-inline: auto;
+    white-space: normal;
+    width: 24em;
+  }
+
+  .split {
+    display: none;
+  }
+
+  .left,
+  .right {
+    height: 44em;
+    width: 50%;
+  }
+
+  .left {
+    float: left;
+    shape-outside: polygon(0 0, 44% 0, 0 21%, 18% 29%, 34% 25%, 34% 100%, 0 100%);
+  }
+
+  .right {
+    float: right;
+    shape-outside: polygon(100% 0, 56% 0, 100% 21%, 82% 29%, 66% 25%, 66% 100%, 100% 100%);
+  }
+}
+
+/* Small enough for most lines to fit on a phone. */
+@container (max-width: 400px) {
+  .stanza {
+    font-size: 15.5px;
+  }
+}

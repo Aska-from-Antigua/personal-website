@@ -1,78 +1,109 @@
 import * as React from 'react'
-import { Link } from 'gatsby'
+import { Link, graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
-import Icon from '../components/icon'
-import { pageTitle, lead, card, cardIcon } from '../components/layout.module.css'
-import { chapters, chapter, chapterBody, more, closing } from './about.module.css'
+import ContentLink from '../components/contentLink'
+import RichText from '../components/richText'
+import { pageTitle, card } from '../components/layout.module.css'
+import * as styles from './about.module.css'
 
-const CHAPTERS = [
-  {
-    icon: 'suitcase',
-    to: '/journey/',
-    title: 'Where it started',
-    body: [
-      'My story starts in Point Antigua, where I taught students, mentored kids, and spent afternoons helping people understand math, computers, or whatever they were struggling with. Those early moments shaped how I communicate, how I lead, and how I view responsibility.',
-    ],
-  },
-  {
-    icon: 'nyu',
-    to: '/experience/#nyu',
-    title: 'Brooklyn and NYU',
-    body: [
-      'When I moved to New York to study Computer Engineering at NYU, that mindset came with me. I eventually served as Lead TA for Computer Architecture, guiding 160 students while coordinating a team of TAs.',
-    ],
-  },
-  {
-    icon: 'asi',
-    to: '/experience/#asi',
-    title: 'Engineering now',
-    body: [
-      "Now I'm a software engineer at Air Space Intelligence in Boston, working on backend and infrastructure problems. I like systems that require clarity, reliability, and long-term thinking, whether that's distributed services or the tools that keep teams aligned.",
-    ],
-  },
-  {
-    icon: 'vps',
-    to: '/experience/#aska-awards',
-    title: 'Giving back',
-    body: [
-      'In 2023, I started the Aska Awards for the top student in each subject at Villa Primary School, where I first volunteered as a student in 2016. Other people have since joined in, and the awards now have individual and corporate sponsors.',
-    ],
-  },
-  {
-    icon: 'knight',
-    to: '/experience/#st-anthonys',
-    title: 'Chess',
-    body: [
-      'In 2018 I became the national chess champion of Antigua and Barbuda and represented my country at the Batumi World Chess Olympiad.',
-    ],
-  },
-]
+/** Splits items into [key, items] groups, in the order each key first appears. */
+const groupBy = (items, key) => [...items.reduce((groups, item) => (
+  groups.set(item[key], [...(groups.get(item[key]) || []), item])
+), new Map())]
 
-const AboutPage = () => (
-  <Layout side="work">
-    <h1 className={pageTitle}>About me</h1>
-    <p className={lead}>Engineer, chess player, teacher, line dancer, and proud Antiguan.</p>
-
-    <div className={chapters}>
-      {CHAPTERS.map((item) => (
-        <section className={`${card} ${chapter}`} key={item.title}>
-          <Icon id={item.icon} className={cardIcon} />
-          <div className={chapterBody}>
-            <h2>{item.title}</h2>
-            {item.body.map((text) => <p key={text}>{text}</p>)}
-            <Link to={item.to} className={more}>Read more</Link>
-          </div>
-        </section>
-      ))}
-    </div>
-
-    <p className={closing}>
-      I'm building a career and a future that stay true to where I'm from, mixing engineering, community, and long-term thinking in everything I do.
-    </p>
-  </Layout>
+const Section = ({ id, title, children }) => (
+  <section id={id} className={styles.section} aria-labelledby={`${id}-title`}>
+    <h2 id={`${id}-title`} className={styles.sectionTitle}>{title}</h2>
+    {children}
+  </section>
 )
 
-export const Head = () => <Seo title="About" description="Learn about Jerry Aska's journey from teaching in Antigua to engineering at Air Space Intelligence in Boston, including his passion for education, chess, and community impact." pathname="/about/" />
+const Favorite = ({ item }) => {
+  const content = (
+    <>
+      {item.cover
+        ? <img className={styles.cover} src={item.cover.src} alt="" loading="lazy" />
+        : <span className={`${styles.cover} ${styles.noCover}`} aria-hidden="true">{item.title}</span>}
+      <strong>{item.title}</strong>
+      {item.comment && <span className={styles.comment}>{item.comment}</span>}
+    </>
+  )
+  return (
+    <li className={styles.favorite}>
+      {item.link ? <ContentLink to={item.link}>{content}</ContentLink> : content}
+    </li>
+  )
+}
+
+const AboutPage = ({ data }) => {
+  const about = data.contentAbout
+  const favorites = data.allContentFavorite.nodes
+  const questions = data.allContentQuestion.nodes
+
+  return (
+    <Layout side="fun">
+      <h1 className={pageTitle}>{about?.heading || 'About'}</h1>
+
+      {about?.story?.length > 0 && (
+        <article id="my-story" className={`${card} ${styles.story}`}>
+          <RichText value={about.story} />
+        </article>
+      )}
+
+      {favorites.length > 0 && (
+        <Section id="favorites" title="A Few of My Favorite Things">
+          {groupBy(favorites, 'category').map(([category, items]) => (
+            <div className={styles.row} key={category}>
+              <h3>{category}</h3>
+              {/* Focusable, so the row can be scrolled with the keyboard. */}
+              <div className={styles.scroller} role="region" aria-label={category} tabIndex={0}>
+                <ul>
+                  {items.map((item) => <Favorite item={item} key={item.contentId} />)}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </Section>
+      )}
+
+      {questions.length > 0 && (
+        <Section id="rapid-fire" title="Rapid Fire">
+          <dl className={`${card} ${styles.interview}`}>
+            {questions.map((item) => (
+              <div key={item.contentId}>
+                <dt>{item.question}</dt>
+                <dd><RichText value={item.answer} /></dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      )}
+
+      {data.allContentPoem.totalCount > 0 && (
+        <p className={styles.closing}><Link to="/poems/">Sometimes I write poems <span aria-hidden="true">→</span></Link></p>
+      )}
+
+      {about?.closing && <p className={styles.closing}>{about.closing}</p>}
+    </Layout>
+  )
+}
+
+export const query = graphql`
+  query {
+    contentAbout { heading story closing seoTitle seoDescription }
+    allContentPoem { totalCount }
+    allContentFavorite(sort: { position: ASC }) {
+      nodes { contentId title category cover { src } comment link }
+    }
+    allContentQuestion(sort: { position: ASC }) {
+      nodes { contentId question answer }
+    }
+  }
+`
+
+export const Head = ({ data }) => (
+  <Seo title={data.contentAbout?.seoTitle || 'About'} description={data.contentAbout?.seoDescription} pathname="/about/" />
+)
 
 export default AboutPage

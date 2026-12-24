@@ -1,10 +1,28 @@
 # Netlify configuration
 
+# Pages that became part of another one
+[[redirects]]
+  from = "/journey/*"
+  to = "/about/#my-story"
+  status = 301
+
+[[redirects]]
+  from = "/media/*"
+  to = "/experience/"
+  status = 301
+
 # Redirect all 404s to custom 404 page
 [[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404
+
+# Files uploaded in Sanity. An SVG opened on its own must not be able to run scripts.
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    X-Content-Type-Options = "nosniff"
 
 # Build settings
 [build]

@@ -8,24 +8,29 @@ const Seo = ({ title, description, image, pathname }) => {
     query {
       site {
         siteMetadata {
-          title
           siteUrl
         }
+      }
+      contentProfile {
+        name
+        tagline
+      }
+      contentPage(contentId: { eq: "page-home" }) {
+        seoDescription
       }
     }
   `)
 
-  const siteTitle = data.site.siteMetadata.title
+  const { name: siteTitle, tagline } = data.contentProfile
   const siteUrl = data.site.siteMetadata.siteUrl
 
-  const defaultDescription = "Jerry Aska is an engineer at Air Space Intelligence in Boston and a proud Antiguan focused on reliable systems, education, and community impact."
   const defaultImage = `${siteUrl}/og-image.jpg`
 
-  const metaDescription = description || defaultDescription
+  const metaDescription = description || data.contentPage?.seoDescription
   const metaImage = image || defaultImage
   // Construct full URL from siteUrl + pathname (defaults to homepage)
   const metaUrl = pathname ? `${siteUrl}${pathname}` : siteUrl
-  const pageTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} - Engineer at Air Space Intelligence in Boston`
+  const pageTitle = title ? `${title} | ${siteTitle}` : [siteTitle, tagline].filter(Boolean).join(' - ')
 
   return (
     <>

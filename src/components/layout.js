@@ -1,21 +1,30 @@
 import * as React from 'react'
-import { Link } from 'gatsby'
+import { Link, graphql, useStaticQuery } from 'gatsby'
 import AnalyticsBadge from './analyticsBadge'
+import useProfile from './useProfile'
 import * as styles from './layout.module.css'
 
-const PHOTOS = {
-  work: { src: '/images/homepage/back.jpg', alt: '' },
-  fun: { src: '/images/homepage/hat.jpg', alt: '' },
+// Each side has its own links, and a switch to the first page of the other side.
+const SIDES = {
+  work: {
+    home: '/',
+    nav: [
+      { to: '/experience/', label: 'Experience' },
+      { to: '/resume/', label: 'Resume' },
+    ],
+    other: { to: '/about/', label: 'Clock out' },
+  },
+  fun: {
+    home: '/#fun',
+    nav: [
+      { to: '/about/', label: 'About' },
+      { to: '/poems/', label: 'Poems' },
+    ],
+    other: { to: '/experience/', label: 'Clock in' },
+  },
 }
 
-const NAV = [
-  { to: '/about/', label: 'About' },
-  { to: '/experience/', label: 'Experience' },
-  { to: '/resume/', label: 'Resume' },
-  { to: '/media/', label: 'Media' },
-]
-
-// The icon SVGs in src/data/sides.js fill their shapes with these gradients.
+// The icon SVGs in src/data/icons.js fill their shapes with these gradients.
 export const GradientDefinitions = () => (
   <svg className={styles.gradients} width="0" height="0" aria-hidden="true">
     <defs>
@@ -25,40 +34,70 @@ export const GradientDefinitions = () => (
   </svg>
 )
 
-// Pages outside the homepage pick a side: "work" is the blue sky, "fun" the pink one.
-const Layout = ({ side = 'work', children }) => (
-  <div className={styles.shell} data-side={side}>
-    <GradientDefinitions />
-    <div className={styles.sky} aria-hidden="true" />
+/**
+ * @param {{ side: 'work' | 'fun', switchTo?: string }} props switchTo is where the switch goes, if not to the other
+ * side's first page. The homepage uses it to flip in place. Anything else is passed on to the element.
+ */
+export const Header = ({ side, switchTo, ...props }) => {
+  const { name, workPhoto, funPhoto } = useProfile()
+  const [photo, otherPhoto] = side === 'fun' ? [funPhoto, workPhoto] : [workPhoto, funPhoto]
+  const { home, nav, other } = SIDES[side]
+  const { allContentPoem } = useStaticQuery(graphql`query { allContentPoem { totalCount } }`)
+  // No link to the Poems page until there is a poem on it.
+  const links = nav.filter((item) => item.to !== '/poems/' || allContentPoem.totalCount > 0)
+  const switchContent = (
+    <>
+      {otherPhoto && <img src={otherPhoto.src} alt="" width="30" height="30" />}
+      <span>{other.label}</span>
+    </>
+  )
 
-    <header className={styles.header}>
-      <Link to="/" className={styles.brand}>
-        <img className={styles.avatar} src={PHOTOS[side].src} alt={PHOTOS[side].alt} width="44" height="44" />
-        <span>Jerry Aska</span>
+  return (
+    <header className={styles.header} {...props}>
+      <Link to={home} className={styles.brand}>
+        {photo && <img className={styles.avatar} src={photo.src} alt="" width="44" height="44" />}
+        <span>{name}</span>
       </Link>
       <nav aria-label="Main">
         <ul className={styles.nav}>
-          {NAV.map((item) => (
+          {links.map((item) => (
             <li key={item.to}>
               <Link to={item.to} activeClassName={styles.active} partiallyActive>{item.label}</Link>
             </li>
           ))}
         </ul>
       </nav>
+      {switchTo
+        ? <a href={switchTo} className={styles.sideSwitch} data-from={side}>{switchContent}</a>
+        : <Link to={other.to} className={styles.sideSwitch} data-from={side}>{switchContent}</Link>}
     </header>
+  )
+}
 
-    <main className={styles.main}>{children}</main>
+/** Shows the social links of its side, and those that belong to neither. */
+export const Footer = ({ side, ...props }) => {
+  const { name, socialLinks } = useProfile()
+  const links = socialLinks?.filter((link) => !link.side || link.side === side)
 
-    <footer className={styles.footer}>
+  return (
+    <footer className={styles.footer} {...props}>
+      <p className={styles.copyright}>© {new Date().getFullYear()} {name}</p>
       <div className={styles.footerLinks}>
-        <a href="mailto:jerry@jerryaska.com">Email</a>
-        <a href="https://www.linkedin.com/in/jerry-aska/">LinkedIn</a>
-        <a href="https://github.com/Aska-from-Antigua/">GitHub</a>
-        <a href="https://www.instagram.com/challen_jerr">Instagram</a>
+        {links?.map((link) => <a href={link.url} key={link.url}>{link.label}</a>)}
       </div>
       <AnalyticsBadge side={side} className={styles.badge} />
-      <p className={styles.copyright}>© {new Date().getFullYear()} Jerry Aska. Based in Boston.</p>
     </footer>
+  )
+}
+
+// Pages outside the homepage pick a side: "work" is the blue sky, "fun" the pink one.
+const Layout = ({ side = 'work', children }) => (
+  <div className={styles.shell} data-side={side}>
+    <GradientDefinitions />
+    <div className={styles.sky} aria-hidden="true" />
+    <Header side={side} />
+    <main className={styles.main}>{children}</main>
+    <Footer side={side} />
   </div>
 )
 
