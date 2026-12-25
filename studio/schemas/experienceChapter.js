@@ -12,7 +12,7 @@ export const experienceChapter = defineType({
       name: 'anchor',
       title: 'Anchor',
       type: 'slug',
-      description: 'The end of the link to this chapter: "aws" makes /experience/#aws. Changing it breaks links that use it.',
+      description: 'The end of the link to this chapter: "aws" makes /experience/#aws. Changing it breaks links that use it. The Aska Awards have their own page instead, /aska-awards/.',
       options: { source: 'title' },
       validation: (rule) => rule.required(),
     }),

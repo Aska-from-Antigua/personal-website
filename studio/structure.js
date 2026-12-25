@@ -3,6 +3,7 @@ export const PAGES = [
   { id: 'home', title: 'Homepage' },
   { id: 'experience', title: 'Experience' },
   { id: 'resume', title: 'Resume' },
+  { id: 'aska-awards', title: 'Aska Awards' },
   { id: 'poems', title: 'Poems' },
 ]
 

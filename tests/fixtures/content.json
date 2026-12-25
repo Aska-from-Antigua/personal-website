@@ -54,10 +54,15 @@
   },
   "pages": [
     {
+      "id": "page-aska-awards",
+      "seoDescription": "Jerry Aska started the Aska Awards in 2023 for the top student in each subject at Villa Primary School in Antigua.",
+      "seoTitle": "The Aska Awards"
+    },
+    {
       "heading": "Experience",
       "id": "page-experience",
       "lead": "From teaching at my old high school in Antigua to engineering in Boston, in order.",
-      "seoDescription": "Jerry Aska's story so far: St. Anthony's Secondary School in Antigua, NYU, AWS Wickr, Air Space Intelligence in Boston, and the Aska Awards.",
+      "seoDescription": "Jerry Aska's story so far: St. Anthony's Secondary School in Antigua, NYU, AWS Wickr, and Air Space Intelligence in Boston.",
       "seoTitle": "Experience"
     },
     {
@@ -110,7 +115,7 @@
       },
       "id": "caption-vps",
       "label": "Villa Primary School crest: scholarship",
-      "link": "/experience/#aska-awards",
+      "link": "/aska-awards/",
       "ctaLabel": "Read about the Aska Awards",
       "order": 30,
       "side": "work",
