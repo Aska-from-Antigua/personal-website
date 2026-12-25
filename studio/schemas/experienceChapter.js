@@ -36,9 +36,6 @@ export const experienceChapter = defineType({
         }),
       ],
     }),
-    // No longer shown on the site. Kept so documents that still have them don't show a warning.
-    defineField({ name: 'resumeTitle', type: 'string', hidden: true }),
-    defineField({ name: 'resumeNote', type: 'string', hidden: true }),
     orderField,
   ],
   orderings: [{ title: 'Display order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],

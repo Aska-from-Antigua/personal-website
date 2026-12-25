@@ -10,7 +10,7 @@ export const mediaItem = defineType({
       name: 'url',
       title: 'URL',
       type: 'url',
-      description: 'The title, picture and site name are read from this page. Fill in the fields below to replace them.',
+      description: 'The title and site name are read from this page. Fill in the fields below to replace them.',
       validation: (rule) => rule.required().uri({ scheme: ['http', 'https'] }),
     }),
     defineField({
@@ -26,7 +26,7 @@ export const mediaItem = defineType({
       type: 'string',
       description: 'If the page blocks previews (Facebook and some news sites do), the item only shows once this is filled in.',
     }),
-    defineField({ name: 'thumbnail', title: 'Thumbnail', type: 'image', options: { hotspot: true, accept: 'image/jpeg,image/png,image/webp' } }),
+    defineField({ name: 'thumbnail', title: 'Thumbnail', type: 'image', description: 'Shown beside the title. Without one the card is only text.', options: { hotspot: true, accept: 'image/jpeg,image/png,image/webp' } }),
     defineField({ name: 'publication', title: 'Publication', type: 'string' }),
     defineField({ name: 'date', title: 'Date', type: 'date', description: 'For your records. Not shown on the site yet.' }),
     defineField({

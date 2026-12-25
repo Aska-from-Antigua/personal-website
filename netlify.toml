@@ -22,4 +22,5 @@
 # Build settings
 [build]
   publish = "public"
-  command = "npm run build"
+  # Starts clean, because Netlify keeps the last build and would go on serving deleted files.
+  command = "npm run clean && npm run build"

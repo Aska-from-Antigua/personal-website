@@ -43,7 +43,7 @@ export const buildDocuments = (content, assetId) => {
     })),
     ...content.poems.map((item) => document('poem', {
       ...item,
-      photos: item.photos?.map(({ _key, ...photo }) => ({ _key, ...asset('image', photo) })),
+      photos: item.photos?.map(({ _key, src, alt }) => ({ _key, ...asset('image', { src, alt }) })),
     })),
     about && document('aboutPage', {
       ...about,

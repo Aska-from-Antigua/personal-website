@@ -23,15 +23,13 @@ export const profile = defineType({
       type: 'string',
       description: 'Follows your name in the homepage title that browsers and search results show.',
     }),
-    // No longer shown on the site. Kept so a profile that still has it doesn't show a warning.
-    defineField({ name: 'location', type: 'string', hidden: true }),
     photo('workPhoto', 'Work photo'),
     photo('funPhoto', 'Fun photo'),
     defineField({
       name: 'socialLinks',
       title: 'Social links',
       type: 'array',
-      description: 'Shown in the footer of every page.',
+      description: 'Work links end the Experience page, and fun ones the About page.',
       of: [
         defineArrayMember({
           type: 'object',
@@ -47,7 +45,7 @@ export const profile = defineType({
               name: 'homepageSide',
               title: 'Side',
               type: 'string',
-              description: 'Shown in the footer of this side only. Leave it empty for both.',
+              description: 'Shown on this side only. Leave it empty for both.',
               options: {
                 list: [
                   { value: 'work', title: 'Work side' },

@@ -5,7 +5,6 @@ export const ICON_KEYS = [
   { value: 'pokeball', title: 'Poké Ball' },
   { value: 'star', title: 'Star' },
   { value: 'knight', title: 'Chess knight' },
-  { value: 'hold', title: 'Climbing hold' },
   { value: 'asi', title: 'Air Space Intelligence' },
   { value: 'aws', title: 'AWS' },
   { value: 'vps', title: 'Villa Primary School' },
