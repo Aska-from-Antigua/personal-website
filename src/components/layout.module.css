@@ -130,6 +130,7 @@
   font-weight: 600;
   padding: 8px 0;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav a:hover,
@@ -207,7 +208,8 @@
   clip-path: inset(50%);
 }
 
-/* The button sticks to the bottom of the screen, but only inside this track, which starts further down the page. */
+/* The button sticks to the bottom of the screen, but only inside this track, which starts further down the page.
+   On a short page the track has no height, which hides the button. */
 .topTrack {
   bottom: 76px;
   overflow: clip;
@@ -215,7 +217,7 @@
   pointer-events: none;
   position: absolute;
   right: 16px;
-  top: 150vh;
+  top: min(150vh, calc(100% - 76px));
 }
 
 .toTop {
@@ -227,6 +229,7 @@
   display: flex;
   height: 48px;
   justify-content: center;
+  margin-top: 20px; /* Out of reach of the track's clip margin, so none of it shows when the track has no height. */
   pointer-events: auto;
   position: sticky;
   top: calc(100vh - 64px);
@@ -393,14 +396,10 @@
   transform: translateY(-2px);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .header {
     column-gap: 16px;
     padding-inline: 16px;
-  }
-
-  .nav {
-    column-gap: 18px;
   }
 
   .footer {
@@ -408,8 +407,8 @@
   }
 }
 
-/* Keeps the whole header on one row on small tablets and phones on their side. */
-@media (min-width: 601px) and (max-width: 720px) {
+/* Keeps the whole header on one row on tablets and most phones on their side. */
+@media (min-width: 741px) and (max-width: 900px) {
   .header {
     column-gap: 14px;
   }
@@ -425,6 +424,26 @@
   }
 }
 
+/* Below that the links get a row of their own, and shrink a little on phones so that they all fit on it. */
+@media (max-width: 740px) {
+  .header {
+    gap: 4px 12px;
+    padding-top: 18px;
+  }
+
+  .header nav {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .nav {
+    column-gap: clamp(12px, 3vw, 24px);
+    flex-wrap: wrap;
+    font-size: clamp(14px, 5vw - 3.5px, 18px);
+    justify-content: center;
+  }
+}
+
 /* A phone on its side has no height to spare. */
 @media (max-height: 500px) and (min-width: 560px) {
   .header {
@@ -437,20 +456,6 @@
 }
 
 @media (max-width: 600px) {
-  .header {
-    gap: 4px 12px;
-    padding: 18px 16px 0;
-  }
-
-  .header nav {
-    flex-basis: 100%;
-    order: 1;
-  }
-
-  .nav {
-    justify-content: center;
-  }
-
   .main {
     padding: 36px 16px 88px;
   }

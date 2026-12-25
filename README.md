@@ -8,6 +8,7 @@ Live site: https://jerryaska.com
 
 - **Homepage** – A photo that flips between the two sides, with icons to tap and throw
 - **Experience** and **Resume** – The work side: jobs and schools with their press, and the resume as a PDF
+- **Aska Awards** – Also on the work side: the awards for top students at Villa Primary School
 - **About** and **Poems** – The fun side: a short life story, and poems with the stories behind them
 - **404 page** – A lost page, and a random cat
 
@@ -75,6 +76,8 @@ into the site, and `gatsby-node.js` turns the rest into GraphQL nodes for the pa
 
 Anything with nothing published is left out: the About story, and Poems with its link in the menu. A media item
 appears in the Experience chapter picked under **Show with**, and nowhere while that is empty.
+
+The Aska Awards are edited with the Experience chapters, but `experience-aska-awards` is shown on its own page.
 
 ### From publish to live
 

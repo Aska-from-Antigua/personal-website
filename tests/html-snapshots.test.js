@@ -16,6 +16,7 @@ const PAGES = [
   'about/index.html',
   'resume/index.html',
   'experience/index.html',
+  'aska-awards/index.html',
   'poems/index.html',
 ]
 

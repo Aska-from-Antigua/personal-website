@@ -12,6 +12,7 @@ const SIDES = {
     nav: [
       { to: '/experience/', label: 'Experience' },
       { to: '/resume/', label: 'Resume' },
+      { to: '/aska-awards/', label: 'Aska Awards' },
       { to: '/experience/#contact', label: 'Contact' },
     ],
     other: { to: '/about/', label: 'Clock out' },
@@ -44,9 +45,15 @@ export const Header = ({ side, switchTo, ...props }) => {
   const { name, workPhoto, funPhoto } = useProfile()
   const [photo, otherPhoto] = side === 'fun' ? [funPhoto, workPhoto] : [workPhoto, funPhoto]
   const { home, nav, other } = SIDES[side]
-  const { allContentPoem } = useStaticQuery(graphql`query { allContentPoem { totalCount } }`)
-  // No link to the Poems page until there is a poem on it.
-  const links = nav.filter((item) => item.to !== '/poems/' || allContentPoem.totalCount > 0)
+  const { allContentPoem, contentExperience } = useStaticQuery(graphql`
+    query {
+      allContentPoem { totalCount }
+      contentExperience(contentId: { eq: "experience-aska-awards" }) { contentId }
+    }
+  `)
+  // No link to a page until there is something on it.
+  const empty = { '/poems/': !allContentPoem.totalCount, '/aska-awards/': !contentExperience }
+  const links = nav.filter((item) => !empty[item.to])
   const switchContent = (
     <>
       {otherPhoto && <img src={otherPhoto.src} alt="" width="30" height="30" />}

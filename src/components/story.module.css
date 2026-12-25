@@ -1,4 +1,4 @@
-/* The Experience page. */
+/* The Experience and Aska Awards pages. */
 
 .chapterNav {
   backdrop-filter: blur(10px);
@@ -38,6 +38,14 @@
   height: 30px;
   overflow: visible;
   width: 30px;
+}
+
+.crest {
+  display: block;
+  height: 96px;
+  margin: 0 auto 16px;
+  overflow: visible;
+  width: 96px;
 }
 
 .chapters {
