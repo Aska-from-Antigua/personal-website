@@ -30,10 +30,10 @@ const { parse } = require('node-html-parser')
  * @property {{ id: string, side: 'work' | 'fun', icon: Icon, text: string, label?: string, link?: string, ctaLabel?: string, copyValue?: string, order?: number }[]} captions
  * @property {{ id: string, anchor: string, icon?: Icon, navLabel?: string, title?: string, dateRange?: string, moments?: { _key: string, label?: string, body?: RichText, list?: string[] }[], order?: number }[]} experience
  * @property {{ id: string, chapter: string, url: string, title?: string, thumbnail?: Asset, publication?: string, date?: string, type?: string, order?: number, preview?: PagePreview }[]} media
- * @property {{ id: string, title: string, note?: string, text: string, shape?: 'shirt', photos?: (Asset & { _key: string })[], widePhotos?: boolean, credit?: string, order?: number }[]} poems
- * @property {{ heading?: string, story?: RichText, closing?: string, seoTitle?: string, seoDescription?: string }} [about]
+ * @property {{ id: string, title: string, note?: string, text: string, shape?: 'shirt', photos?: (Asset & { _key: string, width?: number, height?: number })[], widePhotos?: boolean, credit?: string, order?: number }[]} poems
+ * @property {{ heading?: string, story?: RichText, seoTitle?: string, seoDescription?: string }} [about]
  *
- * @typedef {{ title: string, description: string, image: string, siteName: string }} PagePreview
+ * @typedef {{ title: string, description: string, siteName: string }} PagePreview
  * @typedef {{ src: string, url?: string, file?: string }} AssetSource  Where to get the file served at src.
  */
 
@@ -71,7 +71,7 @@ const QUERY = `{
     "id": _id, "chapter": chapter._ref, url, title, "thumbnail": thumbnail${IMAGE}, publication, date, type, order
   },
   "about": *[_type == "aboutPage" && _id == "aboutPage"][0]{
-    heading, story[]{ _type == "photo" => { _type, _key, caption, "image": ${IMAGE} }, _type != "photo" => { ... } }, closing, seoTitle, seoDescription
+    heading, story[]{ _type == "photo" => { _type, _key, caption, "image": ${IMAGE} }, _type != "photo" => { ... } }, seoTitle, seoDescription
   },
   "poems": *[_type == "poem"] | ${ORDER}{ "id": _id, title, note, text, shape, photos[]{ _key, "image": ${IMAGE} }, widePhotos, credit, order }
 }`
@@ -103,6 +103,11 @@ const imageUrl = ({ crop, asset }, params = {}) => {
   Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, String(value)))
   return url.href
 }
+
+/** The size of a photo once cropped, which lets the page leave room for it before it loads. */
+const photoSize = ({ crop: { left = 0, top = 0, right = 0, bottom = 0 } = {}, asset: { width, height } }) => (
+  width && height ? { width: Math.round((1 - left - right) * width), height: Math.round((1 - top - bottom) * height) } : {}
+)
 
 /**
  * Turns the query result into the shape the site uses, and lists the files it needs.
@@ -157,7 +162,7 @@ const normalize = (raw) => {
     // Media is shown with the Experience chapter it was put with.
     media: data.media
       .filter((item) => item.chapter)
-      .map((item) => ({ ...item, thumbnail: image(item.thumbnail, { w: 800 }) }))
+      .map((item) => ({ ...item, thumbnail: image(item.thumbnail, { w: 480 }) }))
       .filter((item) => /^https?:\/\//i.test(item.url || '')),
     about: data.about && {
       ...data.about,
@@ -172,7 +177,7 @@ const normalize = (raw) => {
       .filter((item) => item.title && item.text?.trim())
       .map((item) => ({
         ...item,
-        photos: item.photos?.filter((photo) => photo.image?.asset).map(({ _key, image: photo }) => ({ _key, ...image(photo, { w: 800 }) })),
+        photos: item.photos?.filter((photo) => photo.image?.asset).map(({ _key, image: photo }) => ({ _key, ...image(photo, { w: 800 }), ...photoSize(photo) })),
       })),
   })
 
@@ -183,7 +188,7 @@ const normalize = (raw) => {
 const BOT_CHECK = /^(one moment|just a moment|attention required|access denied)/i
 
 /**
- * Reads the title, description and picture a page advertises for link previews.
+ * Reads the title and description a page advertises for link previews.
  * @param {string} url
  * @returns {Promise<PagePreview | undefined>}
  */
@@ -191,7 +196,7 @@ const fetchPreview = async (url) => {
   try {
     const { data } = await axios.get(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+        'User-Agent': 'Mozilla/5.0 (compatible; LinkPreview/1.0)',
       },
       timeout: 10000,
     })
@@ -212,7 +217,6 @@ const fetchPreview = async (url) => {
       description: getMetaContent('og:description', 'twitter:description') ||
                    getMetaContent('description', 'description') ||
                    '',
-      image: getMetaContent('og:image', 'twitter:image') || '',
       siteName: getMetaContent('og:site_name', 'og:site_name') ||
                 new URL(url).hostname ||
                 '',
@@ -268,7 +272,14 @@ const usesSanity = () => (
 )
 
 /** @returns {Promise<{ content: SiteContent, assets: AssetSource[] }>} */
-const loadContent = async () => (usesSanity() ? fetchFromSanity() : readSaved())
+const loadContent = async () => {
+  if (usesSanity()) return fetchFromSanity()
+  // The saved copy may be old, so it must never quietly replace the live site.
+  if (process.env.CONTEXT === 'production' && process.env.CONTENT_SOURCE !== 'saved') {
+    throw new Error('Set SANITY_PROJECT_ID and SANITY_READ_TOKEN for Production in Netlify. The live site is not built from the saved content.')
+  }
+  return readSaved()
+}
 
 /**
  * Copies or downloads every asset to its path under dir.

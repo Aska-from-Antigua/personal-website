@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Link, graphql } from 'gatsby'
 import Layout from '../components/layout'
+import Connect from '../components/connect'
 import Seo from '../components/seo'
 import RichText from '../components/richText'
 import { pageTitle, card } from '../components/layout.module.css'
@@ -23,14 +24,14 @@ const AboutPage = ({ data }) => {
         <p className={styles.closing}><Link to="/poems/">Sometimes I write poems <span aria-hidden="true">→</span></Link></p>
       )}
 
-      {about?.closing && <p className={styles.closing}>{about.closing}</p>}
+      <Connect side="fun" title="Find me online" />
     </Layout>
   )
 }
 
 export const query = graphql`
   query {
-    contentAbout { heading story closing seoTitle seoDescription }
+    contentAbout { heading story seoTitle seoDescription }
     allContentPoem { totalCount }
   }
 `

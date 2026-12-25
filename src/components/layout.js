@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Link, graphql, useStaticQuery } from 'gatsby'
 import AnalyticsBadge from './analyticsBadge'
+import ResumeLink from './resumeLink'
 import useProfile from './useProfile'
 import * as styles from './layout.module.css'
 
@@ -11,6 +12,7 @@ const SIDES = {
     nav: [
       { to: '/experience/', label: 'Experience' },
       { to: '/resume/', label: 'Resume' },
+      { to: '/experience/#contact', label: 'Contact' },
     ],
     other: { to: '/about/', label: 'Clock out' },
   },
@@ -60,11 +62,10 @@ export const Header = ({ side, switchTo, ...props }) => {
       </Link>
       <nav aria-label="Main">
         <ul className={styles.nav}>
-          {links.map((item) => (
-            <li key={item.to}>
-              <Link to={item.to} activeClassName={styles.active} partiallyActive>{item.label}</Link>
-            </li>
-          ))}
+          {links.map(({ to, label }) => {
+            const NavLink = to === '/resume/' ? ResumeLink : Link
+            return <li key={to}><NavLink to={to} activeClassName={styles.active} partiallyActive>{label}</NavLink></li>
+          })}
         </ul>
       </nav>
       {switchTo
@@ -74,29 +75,45 @@ export const Header = ({ side, switchTo, ...props }) => {
   )
 }
 
-/** Shows the social links of its side, and those that belong to neither. */
-export const Footer = ({ side, ...props }) => {
-  const { name, socialLinks } = useProfile()
-  const links = socialLinks?.filter((link) => !link.side || link.side === side)
+export const Footer = ({ side, ...props }) => (
+  <footer className={styles.footer} {...props}>
+    <p className={styles.copyright}>© {useProfile().name}</p>
+    <AnalyticsBadge side={side} className={styles.badge} />
+  </footer>
+)
 
-  return (
-    <footer className={styles.footer} {...props}>
-      <p className={styles.copyright}>© {new Date().getFullYear()} {name}</p>
-      <div className={styles.footerLinks}>
-        {links?.map((link) => <a href={link.url} key={link.url}>{link.label}</a>)}
-      </div>
-      <AnalyticsBadge side={side} className={styles.badge} />
-    </footer>
-  )
-}
+/** Appears for people using a keyboard, to pass the menu. The homepage uses the hash for its sides, so it stays as is. */
+export const SkipLink = () => (
+  <a
+    href="#content"
+    className={styles.skipLink}
+    onClick={(event) => {
+      event.preventDefault()
+      document.getElementById('content').focus()
+    }}
+  >
+    Skip to content
+  </a>
+)
+
+/** Shows up once the page is scrolled, with CSS alone. */
+const BackToTop = () => (
+  <div className={styles.topTrack}>
+    <a href="#top" className={styles.toTop} aria-label="Back to top" title="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6" /></svg>
+    </a>
+  </div>
+)
 
 // Pages outside the homepage pick a side: "work" is the blue sky, "fun" the pink one.
 const Layout = ({ side = 'work', children }) => (
-  <div className={styles.shell} data-side={side}>
+  <div id="top" className={styles.shell} data-side={side}>
+    <SkipLink />
     <GradientDefinitions />
     <div className={styles.sky} aria-hidden="true" />
     <Header side={side} />
-    <main className={styles.main}>{children}</main>
+    <main id="content" tabIndex="-1" className={styles.main}>{children}</main>
+    <BackToTop />
     <Footer side={side} />
   </div>
 )

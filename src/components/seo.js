@@ -1,10 +1,8 @@
 import * as React from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
 
-// side picks the link preview image: the work photo on blue sky, or the fun one on pink.
+// side picks the link preview image and browser color: the work photo on blue sky, or the fun one on pink.
 const Seo = ({ title, description, side = 'work', pathname }) => {
-  const themeColor = '#0a0e27'
-
   const data = useStaticQuery(graphql`
     query {
       site {
@@ -37,7 +35,7 @@ const Seo = ({ title, description, side = 'work', pathname }) => {
       <html lang="en" />
       <title>{pageTitle}</title>
       <meta name="description" content={metaDescription} />
-      <meta name="theme-color" content={themeColor} />
+      <meta name="theme-color" content={side === 'fun' ? '#d2363f' : '#2362ab'} />
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -59,11 +57,8 @@ const Seo = ({ title, description, side = 'work', pathname }) => {
       <meta name="twitter:image" content={metaImage} />
 
       <link rel="canonical" href={metaUrl} />
-      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-      {/* Preload the body and title weights of Rubik for faster rendering */}
-      <link rel="preload" href="/fonts/rubik-500.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      <link rel="preload" href="/fonts/rubik-900.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
       {/* Simple Analytics - 100% privacy-first analytics */}
       <script defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>

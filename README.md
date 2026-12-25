@@ -1,15 +1,15 @@
 # jerryaska.com
 
 Personal website built with Gatsby and deployed on Netlify.
-Serves as a professional landing page, resume hub, and media archive.
+It has two sides: work and fun.
 Live site: https://jerryaska.com
 
 ## What's Here
 
-- **About** – Professional background and trajectory
-- **Resume** – Downloadable PDF + summarized experience
-- **Media** – External features and community appearances
-- **404 Page** – Custom error page with a touch of personality (and rotating cats)
+- **Homepage** – A photo that flips between the two sides, with icons to tap and throw
+- **Experience** and **Resume** – The work side: jobs and schools with their press, and the resume as a PDF
+- **About** and **Poems** – The fun side: a short life story, and poems with the stories behind them
+- **404 page** – A lost page, and a random cat
 
 ## Tech Stack
 
@@ -22,9 +22,9 @@ Live site: https://jerryaska.com
 
 ## Implementation Highlights
 
-- Scroll-aware mobile header/footer with passive scroll listeners and thresholding
-- CSS variable-based design tokens with a dark-first visual system
-- Snapshot-tested 404 page with randomized cat imagery
+- Homepage sky drawn with WebGL, over plain CSS gradients for browsers without it
+- Icons that orbit, can be thrown, and stay still for visitors who prefer reduced motion
+- Every page's HTML is snapshot-tested, from a saved copy of the content
 - PWA manifest configuration via `gatsby-plugin-manifest`
 
 ## Prerequisites
@@ -59,8 +59,6 @@ npm run build
 - `npm run test:unit` - Run Jest unit/snapshot tests
 - `npm run test:update` - Update Jest snapshots
 - `npm run test` - Run lint + build with the saved content + unit tests
-- `npm run perf` - Run performance checks from `scripts/perf.sh`
-- `npm run release` - Run clean + full test + perf checks
 
 ## Configuration
 
@@ -84,7 +82,8 @@ appears in the Experience chapter picked under **Show with**, and nowhere while 
 2. A Sanity webhook calls a Netlify build hook.
 3. Netlify builds the site with the published content and deploys it.
 
-If Sanity can't be reached or the Profile isn't published, the build fails and the current site stays up.
+If Sanity can't be reached, its token is missing or the Profile isn't published, the build fails and the current site stays up.
+Netlify previews without a token use the saved content instead.
 
 ### Environment variables
 
@@ -110,8 +109,8 @@ Never give a token a name starting with `GATSBY_` or `SANITY_STUDIO_`: those are
 ### Saved content
 
 `tests/fixtures` holds a copy of the content and its files. `npm test` and the pre-commit hook always build from it, so
-they work offline and publishing never breaks a snapshot. Live builds also take a media link's saved title and picture
-from here when its site blocks previews. To bring it up to date:
+they work offline and publishing never breaks a snapshot. Live builds also take a media link's saved title from here
+when its site blocks previews. To bring it up to date:
 
 ```bash
 npm run content:refresh
@@ -147,9 +146,8 @@ The fixed addresses of the photos and resume are at the top of `src/data/content
 - `src/styles` - Global fonts and design token variables
 - `src/data` - Content loading (`content.js`) and the built-in icons (`icons.js`)
 - `studio` - Sanity Studio: content models, sidebar and seed script
-- `src/images` - Site image assets used by Gatsby
 - `static` - Files served as-is (favicon, robots.txt, fonts)
-- `scripts` - Utility scripts for performance and maintenance checks
+- `scripts` - Updates the saved content from Sanity
 - `tests` - HTML snapshot/unit test coverage, and the saved content in `tests/fixtures`
 
 ## Deployment

@@ -2,12 +2,16 @@ import * as React from 'react'
 import { graphql, navigate } from 'gatsby'
 import Seo from '../components/seo'
 import Icon from '../components/icon'
-import { Footer, Header } from '../components/layout'
+import { Footer, Header, SkipLink } from '../components/layout'
 import { ICONS } from '../data/icons'
 import * as styles from './index.module.css'
 
 const SPIN = { keyframes: [0, 360].map((r) => ({ transform: `perspective(500px) rotateY(${r}deg)` })), duration: 800 }
 const JIG = { keyframes: [0, -10, 8, -5, 0].map((r) => ({ transform: `rotate(${r}deg)` })), duration: 600 }
+const NUDGE = {
+  keyframes: [[0, 1], [-14, 1.2], [12, 1.25], [-10, 1.25], [8, 1.2], [0, 1]].map(([r, scale]) => ({ transform: `rotate(${r}deg) scale(${scale})` })),
+  duration: 1100,
+}
 const BEAT = { keyframes: [1, 1.22, 1, 1.16, 1].map((scale) => ({ transform: `scale(${scale})` })), duration: 900 }
 
 // The torch catches: a warm glow that flickers out.
@@ -140,11 +144,11 @@ const iconHtml = ({ builtIn, src }) => (
 const captionHtml = (toy) => {
   if (!toy) return ''
   const icon = `<i class="${styles.captionIcon}" aria-hidden="true">${iconHtml(toy.icon)}</i>`
-  const text = `<span>${escapeHtml(toy.text)}</span>`
-  if (toy.copyValue) return `${icon}${text}<button type="button" data-copy-code>${escapeHtml(toy.ctaLabel || COPY_LABEL)}</button>`
-  if (!toy.link) return icon + text
+  const line = `<span>${icon}${escapeHtml(toy.text)}</span>`
+  if (toy.copyValue) return `${line}<button type="button" data-copy-code>${escapeHtml(toy.ctaLabel || COPY_LABEL)}</button>`
+  if (!toy.link) return line
   const cta = `<b class="${styles.cta}">${escapeHtml(toy.ctaLabel || LINK_LABEL)}<em aria-hidden="true">→</em></b>`
-  return `<a class="${styles.captionLink}" href="${escapeHtml(toy.link)}">${icon}${text}${cta}</a>`
+  return `<a class="${styles.captionLink}" href="${escapeHtml(toy.link)}">${line}${cta}</a>`
 }
 
 const ToyGroup = ({ side, toys }) => (
@@ -204,8 +208,10 @@ const IndexPage = ({ data }) => {
     let destroyed = false
     let copyResetTimer = 0
     let lastActive = 0
-    let lastHint = 0
+    let lastHint = -7000
     let flippedOnce = false
+    let tappedOnce = false
+    let hints = 0
     let stopTrick = null
 
     const listen = (target, event, handler, options) => {
@@ -265,6 +271,7 @@ const IndexPage = ({ data }) => {
     }
 
     const tap = (toy) => {
+      tappedOnce = true
       // Tapping the same icon again replays all of it.
       say(toy)
       pick(toy)
@@ -278,13 +285,13 @@ const IndexPage = ({ data }) => {
 
     const layout = () => {
       const toySize = toys[0]?.element.offsetWidth || 0
-      const width = page.clientWidth
+      const width = stage.offsetWidth
       const height = stage.offsetHeight
-      originX = width / 2
+      originX = stage.offsetLeft + width / 2
       originY = stage.offsetTop + height / 2
       radiusY = Math.max(0, height / 2 - toySize / 2 - 10)
       radiusX = Math.max(0, Math.min(width / 2 - toySize / 2 - 10, radiusY * 1.75))
-      const portraitSize = Math.max(96, Math.min(
+      const portraitSize = Math.max(76, Math.min(
         2 * (radiusY - toySize / 2 - 12),
         2 * (radiusX - toySize / 2 - 12),
         320,
@@ -301,12 +308,23 @@ const IndexPage = ({ data }) => {
       ]
     }
 
+    // Puts every icon in its place at once, for a new side or screen size.
+    const settle = () => {
+      layout()
+      toys.forEach((toy) => {
+        const [x, y] = home(toy)
+        toy.centerX = x
+        toy.centerY = y
+        toy.velocityX = 0
+        toy.velocityY = 0
+      })
+    }
+
     const wire = (toy, index) => {
       toy.index = index
       toy.phase = index * 1.7
       toy.held = false
-      toy.velocityX = 0
-      toy.velocityY = 0
+      toy.angle = toy.rotation
       toy.spin = 0
       let moved = 0
       let lastX = 0
@@ -380,13 +398,7 @@ const IndexPage = ({ data }) => {
       const peekPhoto = sides[nextSide === 'fun' ? 'work' : 'fun'].photo
       peek.hidden = !peekPhoto
       if (peekPhoto) peek.src = peekPhoto
-      layout()
-      toys.forEach((toy) => {
-        const [x, y] = home(toy)
-        toy.centerX = x
-        toy.centerY = y
-        toy.angle = toy.rotation
-      })
+      settle()
     }
 
     const flip = async (nextSide) => {
@@ -472,7 +484,7 @@ const IndexPage = ({ data }) => {
     })
     listen(window, 'pointerdown', (event) => { lastActive = event.timeStamp })
     listen(window, 'keydown', (event) => { lastActive = event.timeStamp })
-    listen(window, 'resize', layout)
+    listen(window, 'resize', settle)
     listen(window, 'hashchange', () => flip(window.location.hash === '#fun' ? 'fun' : 'work'))
     listen(face, 'click', () => {
       if (!busy) window.location.hash = side === 'fun' ? 'work' : 'fun'
@@ -523,8 +535,8 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
 float cl(vec2 p){vec2 q=vec2(fb(p+t*.012),fb(p+4.7));float b=0.,a=.5;vec2 z=p*1.3+q*1.1+vec2(t*.02,0.);for(int i=0;i<5;i++){b+=a*(1.-abs(2.*n(z)-1.));z=mat2(1.6,1.2,-1.2,1.6)*z+3.1;a*=.5;}return b*.75+fb(p*.8+vec2(t*.015,2.))*1.15;}
 void main(){vec2 u=gl_FragCoord.xy/r;float y=1.-u.y;vec2 p=vec2(u.x*r.x/r.y,u.y);vec2 q=p+(m-.5)*vec2(.05,-.03);
-vec3 c=mix(vec3(.95,.29,.28),vec3(1.,.52,.47),smoothstep(0.,.34,y));
-c=mix(c,vec3(.89,.26,.39),smoothstep(.36,.6,y));c=mix(c,vec3(.64,.15,.35),smoothstep(.6,.8,y));c=mix(c,vec3(.5,.12,.32),smoothstep(.8,1.,y));
+vec3 c=mix(vec3(.82,.21,.25),vec3(.95,.39,.37),smoothstep(.08,.36,y));
+c=mix(c,vec3(.85,.23,.36),smoothstep(.36,.6,y));c=mix(c,vec3(.64,.15,.35),smoothstep(.6,.8,y));c=mix(c,vec3(.5,.12,.32),smoothstep(.8,1.,y));
 vec2 s=vec2(.5*r.x/r.y,.6);
 c+=vec3(.16,.13,.1)*exp(-length((p-s)*vec2(.8,1.3))*3.);
 vec2 k=q*vec2(1.9,3.1);float d=cl(k);vec2 L=normalize(s-p+.001)*.09;float e=cl(k+L);
@@ -537,9 +549,9 @@ if(a>.87){vec2 o=(vec2(h(id+1.7),h(id+8.3))-.5)*.7;float l=length(f-o)/g*r.y;flo
 c+=(1.-smoothstep(w*.5,w*1.6,l)+.25*exp(-l/w*.7))*(.6+.4*sin(t*(.6+a*1.5)+a*40.))*vec3(1.,.96,.92)*(1.-smoothstep(.6,.64,y)*(1.-smoothstep(.36,.4,abs(u.x-.5)*min(1.,r.x/r.y*.62))));}}
 gl_FragColor=vec4(c,1.);}`
     const workShader = [
-      ['vec3(.95,.29,.28)', 'vec3(.13,.38,.68)'],
-      ['vec3(1.,.52,.47)', 'vec3(.40,.66,.89)'],
-      ['vec3(.89,.26,.39)', 'vec3(.20,.46,.74)'],
+      ['vec3(.82,.21,.25)', 'vec3(.13,.38,.68)'],
+      ['vec3(.95,.39,.37)', 'vec3(.40,.66,.89)'],
+      ['vec3(.85,.23,.36)', 'vec3(.20,.46,.74)'],
       ['vec3(.64,.15,.35)', 'vec3(.08,.25,.46)'],
       ['vec3(.5,.12,.32)', 'vec3(.04,.15,.31)'],
       ['vec3(.16,.13,.1)', 'vec3(.12,.12,.1)'],
@@ -608,12 +620,19 @@ gl_FragColor=vec4(c,1.);}`
       const delta = Math.min(0.033, (now - lastFrame) / 1000)
       lastFrame = now
       const time = now / 1000
-      // Until someone flips the photo, it peeks at its other side now and then while the page sits idle.
-      if (!flippedOnce && !busy && !calm.matches && now - lastActive > 3500 && now - lastHint > 7000) {
+      // While the page sits idle, an icon wiggles and the photo peeks at its other side in turns, until each has been tried.
+      if ((!flippedOnce || !tappedOnce) && !busy && !calm.matches && now - lastActive > 3500 && now - lastHint > 7000) {
         lastHint = now
-        face.classList.remove(styles.hint)
-        void face.offsetWidth
-        face.classList.add(styles.hint)
+        const wiggle = flippedOnce || (!tappedOnce && hints % 2 === 0)
+        if (wiggle) {
+          const next = toys[(1 + Math.floor(hints / 2)) % toys.length]
+          next?.element.firstElementChild?.animate(NUDGE.keyframes, { duration: NUDGE.duration, easing: 'ease-in-out' })
+        } else {
+          face.classList.remove(styles.hint)
+          void face.offsetWidth
+          face.classList.add(styles.hint)
+        }
+        hints += 1
       }
       const focusedToy = document.activeElement?.matches(`.${styles.toy}:focus-visible`)
       if (!calm.matches && !overToy && !focusedToy) ring += delta * 0.07
@@ -665,6 +684,7 @@ gl_FragColor=vec4(c,1.);}`
 
   return (
     <div className={styles.page} data-side="work" ref={pageRef}>
+      <SkipLink />
       <svg className={styles.gradientDefinitions} width="0" height="0" aria-hidden="true">
         <defs>
           <linearGradient id="home-fun-fill" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#43303c" /><stop offset=".55" stopColor="#1b1119" /></linearGradient>
@@ -680,7 +700,7 @@ gl_FragColor=vec4(c,1.);}`
       <div className={styles.frame}>
         <Header side="work" switchTo="#fun" data-side-content="work" />
         <Header side="fun" switchTo="#work" data-side-content="fun" hidden />
-        <main className={styles.main}>
+        <main id="content" tabIndex="-1" className={styles.main}>
           <div className={styles.stage} ref={stageRef}>
             <button type="button" className={styles.face} aria-label={FLIP_LABELS.work} title={FLIP_LABELS.work} ref={faceRef}>
               <img className={styles.peek} src={funPhoto?.src} hidden={!funPhoto} alt="" draggable="false" ref={peekRef} />
@@ -730,10 +750,7 @@ export const query = graphql`
 `
 
 export const Head = () => (
-  <>
-    <Seo pathname="/" />
-    <link rel="preload" href="/fonts/rubik-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-  </>
+  <Seo pathname="/" />
 )
 
 export default IndexPage

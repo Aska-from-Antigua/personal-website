@@ -9,6 +9,7 @@ const useProfile = () => useStaticQuery(graphql`
       workPhoto { src alt }
       funPhoto { src alt }
       socialLinks { label url side }
+      resume { src }
     }
   }
 `).contentProfile

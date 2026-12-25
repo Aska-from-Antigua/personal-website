@@ -5,10 +5,8 @@ const imageUrl = CONTEXT !== 'production' && DEPLOY_PRIME_URL ? DEPLOY_PRIME_URL
 
 module.exports = {
   siteMetadata: {
-    title: 'Jerry Aska',
     siteUrl,
     imageUrl,
-    description: 'Backend & infrastructure engineer focused on distributed systems, secure messaging, and reliability. Proud Antiguan. Based in Boston.',
   },
   plugins: [
     {
@@ -17,32 +15,14 @@ module.exports = {
         name: 'Jerry Aska',
         short_name: 'Jerry Aska',
         start_url: '/',
-        background_color: '#0a0e27',
-        theme_color: '#6366f1',
+        background_color: '#123c70',
+        theme_color: '#2362ab',
+        // The Seo component sets it, as each side has its own.
+        theme_color_in_head: false,
         display: 'standalone',
         icon: 'static/favicon.svg',
       },
     },
-    {
-      resolve: 'gatsby-plugin-sitemap',
-      options: {
-        serialize: ({ path }) => {
-          // Homepage gets highest priority
-          if (path === '/') {
-            return {
-              url: path,
-              changefreq: 'weekly',
-              priority: 1.0,
-            }
-          }
-          // About and Resume change less frequently
-          return {
-            url: path,
-            changefreq: 'monthly',
-            priority: 0.7,
-          }
-        },
-      },
-    },
+    'gatsby-plugin-sitemap',
   ],
 }

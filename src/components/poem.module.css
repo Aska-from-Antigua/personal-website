@@ -3,10 +3,15 @@
   max-width: 900px;
 }
 
+.list {
+  margin: -20px 0 40px;
+}
+
 .poem {
   container-type: inline-size;
   font-size: 18px;
   line-height: 1.6;
+  scroll-margin-top: 16px;
 }
 
 .poem:hover {
@@ -70,6 +75,7 @@
 }
 
 .note p {
+  font-weight: 400;
   margin: 10px 0 0;
   max-width: 680px;
   white-space: pre-line;
@@ -88,6 +94,24 @@
   white-space: pre;
 }
 
+.outline {
+  display: none;
+}
+
+.cloth {
+  fill: #5a2038;
+  stroke: var(--accent);
+  stroke-linejoin: round;
+  stroke-width: 0.16;
+}
+
+.stitches {
+  fill: none;
+  stroke: var(--accent);
+  stroke-dasharray: 0.4 0.3;
+  stroke-width: 0.09;
+}
+
 /*
  * Photos run down the side of the poem, in two columns when there are four or more. Wide ones go under
  * the poem at full width, and so do the rest when there's no room beside it.
@@ -100,6 +124,7 @@
 
 .text {
   flex: 1;
+  font-weight: 400;
   min-width: 0;
 }
 
@@ -166,14 +191,31 @@
   }
 }
 
-/* Sized in em, so the words break in the same places on every phone. */
+/*
+ * Sized in em, so the words break in the same places on every phone. It is a little wider than the card's
+ * text, to keep the words as large as possible.
+ */
 @container (max-width: 720px) {
   .shirt {
-    font-size: min(17px, calc(100cqw / 24));
-    line-height: 1.4;
-    margin-inline: auto;
+    display: flow-root;
+    font-size: min(17px, calc((100cqw + 28px) / 28));
+    isolation: isolate;
+    line-height: 1.34;
+    margin: 20px 0 8px 50%;
+    position: relative;
+    transform: translateX(-50%);
     white-space: normal;
-    width: 24em;
+    width: 28em;
+  }
+
+  .outline {
+    display: block;
+    height: 100%;
+    inset: 0;
+    overflow: visible;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
   }
 
   .split {
@@ -182,18 +224,18 @@
 
   .left,
   .right {
-    height: 44em;
+    height: 43em;
     width: 50%;
   }
 
   .left {
     float: left;
-    shape-outside: polygon(0 0, 44% 0, 0 21%, 18% 29%, 34% 25%, 34% 100%, 0 100%);
+    shape-outside: polygon(0 0, 14em 0, 14em 4.4em, 5.6em 4.4em, 3.2em 7.2em, 3.2em 9.2em, 4.7em 11.4em, 4.7em 43em, 0 43em);
   }
 
   .right {
     float: right;
-    shape-outside: polygon(100% 0, 56% 0, 100% 21%, 82% 29%, 66% 25%, 66% 100%, 100% 100%);
+    shape-outside: polygon(14em 0, 0 0, 0 4.4em, 8.4em 4.4em, 10.8em 7.2em, 10.8em 9.2em, 9.3em 11.4em, 9.3em 43em, 14em 43em);
   }
 }
 

@@ -1,25 +1,9 @@
-/* Rubik, self-hosted: the site's only typeface */
+/* Rubik, self-hosted: the site's only typeface. One variable file covers every weight. */
 
 @font-face {
   font-family: 'Rubik';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300 900;
   font-display: swap;
-  src: url('/fonts/rubik-500.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Rubik';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/rubik-600.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Rubik';
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url('/fonts/rubik-900.woff2') format('woff2');
+  src: url('/fonts/rubik.woff2') format('woff2');
 }

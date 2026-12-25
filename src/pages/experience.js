@@ -2,10 +2,12 @@ import * as React from 'react'
 import { graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
+import Connect from '../components/connect'
 import Icon from '../components/icon'
 import MediaLinks, { mediaByChapter } from '../components/mediaLinks'
+import ResumeLink from '../components/resumeLink'
 import RichText from '../components/richText'
-import { pageTitle, card, cardIcon } from '../components/layout.module.css'
+import { pageTitle, card, cardIcon, pill } from '../components/layout.module.css'
 import * as styles from '../components/story.module.css'
 
 const Moment = ({ moment }) => (
@@ -32,7 +34,7 @@ const ExperiencePage = ({ data }) => {
       {chapters.length > 0 && (
         <nav className={styles.chapterNav} aria-label="Chapters">
           {chapters.map((chapter) => (
-            <a href={`#${chapter.anchor}`} key={chapter.anchor}>
+            <a href={`#${chapter.anchor}`} aria-label={chapter.navLabel || chapter.title} key={chapter.anchor}>
               <Icon icon={chapter.icon} />
               <span>{chapter.navLabel || chapter.title}</span>
             </a>
@@ -59,6 +61,10 @@ const ExperiencePage = ({ data }) => {
           </section>
         ))}
       </div>
+
+      <Connect side="work" title="Get in touch">
+        <ResumeLink className={pill}>Read my resume</ResumeLink>
+      </Connect>
     </Layout>
   )
 }

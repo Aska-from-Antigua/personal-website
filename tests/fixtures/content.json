@@ -11,7 +11,7 @@
     "socialLinks": [
       {
         "_key": "email",
-        "label": "Email",
+        "label": "Email me",
         "side": "work",
         "url": "mailto:jerry@jerryaska.com"
       },
@@ -87,6 +87,7 @@
       "id": "caption-asi",
       "label": "ASI: Air Space Intelligence",
       "link": "/experience/#asi",
+      "ctaLabel": "See my work at ASI",
       "order": 10,
       "side": "work",
       "text": "Engineer at Air Space Intelligence in Boston since 2026."
@@ -98,6 +99,7 @@
       "id": "caption-aws",
       "label": "AWS",
       "link": "/experience/#aws",
+      "ctaLabel": "See my work at AWS",
       "order": 20,
       "side": "work",
       "text": "Worked on Wickr, encrypted messaging at AWS, 2023 to 2026."
@@ -109,6 +111,7 @@
       "id": "caption-vps",
       "label": "Villa Primary School crest: scholarship",
       "link": "/experience/#aska-awards",
+      "ctaLabel": "Read about the Aska Awards",
       "order": 30,
       "side": "work",
       "text": "In 2023 I started the Aska Awards for top students at Villa Primary School in Antigua."
@@ -120,6 +123,7 @@
       "id": "caption-sass",
       "label": "St. Anthony's Secondary School",
       "link": "/experience/#st-anthonys",
+      "ctaLabel": "Read about my time at SASS",
       "order": 40,
       "side": "work",
       "text": "Valedictorian at St. Anthony's Secondary School in Antigua, 2018."
@@ -131,6 +135,7 @@
       "id": "caption-nyu",
       "label": "NYU",
       "link": "/experience/#nyu",
+      "ctaLabel": "Read about my time at NYU",
       "order": 50,
       "side": "work",
       "text": "Computer Engineering at NYU, class of 2023. I was lead TA for Computer Architecture."
@@ -641,36 +646,44 @@
     {
       "chapter": "experience-aws",
       "id": "media-1",
+      "thumbnail": {
+        "src": "/content/image-71989402ac4e50a134bfdf7f86f165a70f0ba1df-599x800-jpg.jpg"
+      },
       "order": 10,
       "url": "https://www.linkedin.com/posts/jamiechbrown_definetomorrow-amazonatprinceton-hackprinceton2025-activity-7393696464054673408-OTfE",
+      "title": "Amazon at HackPrinceton 2025",
       "preview": {
         "title": "#definetomorrow #amazonatprinceton #hackprinceton2025 | Jamie Brown, MBA | 17 comments",
         "description": "💻 ✨ Amazon x HackPrinceton 2025 is a wrap! 💻 ✨\n\nWhat an incredible week at Princeton University! Started with 100 coffee chats and engaging panel sessions with NSBE and Women in CS chapters, culminating in an amazing HackPrinceton weekend where Amazon's AGI Lab sponsored the AI Agent track.\n\nHighlights: \n• Hands-on Nova Act SDK workshop demonstrating the full AI agent lifecycle from training to deployment at scale \n• Technical mentorship from AGI Lab's Members of Technical Staff Vibhaalakshmi Sivaraman ('17) and Meiqi Sun (double duty as judge), and Karthikeyan Rajendran ('14)\n• Live demo and career fair\n\nCongratulations to our winning teams: \n🥇 ViralWave - An AI-powered content creation platform that transforms trending social media insights into viral content using Nova Act for orchestration\n🥈 Cropit - Leveraging Amazon Nova and AI-powered analytics, this AgriTech platform combines real-world farming data to maximize profitability through regenerative agriculture\n🥉 MindPad (Best Overall Hack!)- An innovative EdTech platform combining advanced computer vision and AI to revolutionize learning through gesture recognition and voice interaction. Think: your personalized professor \n\nSpecial thanks as always to Princeton's Center for Career Development (Seeta Hayban, Kyle Nicole Deveza) for coordinating our coffee chats and panel events - your partnership made these meaningful connections possible. 🤝Kudos to Ayomide Adekoya, Khadija Ndiaye, and Ava Fonss for moderating the panels.\n\nAnd shoutout to our amazing team: Rusik Mundhe ('06), Christina Healy ('14), Shami Siddique, Gabrielle Green, Michael Hoggard, Vitaut Gurskiy, and Jerry Aska for making this our largest Princeton engagement yet!\n\nWe can't wait to see what these bright minds will #definetomorrow! #AmazonatPrinceton #HackPrinceton2025 | 17 comments on LinkedIn",
-        "image": "https://media.licdn.com/dms/image/v2/D4E22AQFE8oG8P04DSg/feedshare-image-high-res/B4EZpuvuiOKYAo-/0/1762794599408?e=2147483647&v=beta&t=wVXl7sSa4OQN3EnjGX9azBgrKQwYPrqbadEwLIGx-ig",
         "siteName": "LinkedIn"
       }
     },
     {
       "chapter": "experience-aws",
       "id": "media-2",
+      "thumbnail": {
+        "src": "/content/image-ec8b93d59919dbd813d744f54f3104fbbad9b907-800x744-jpg.jpg"
+      },
       "order": 20,
       "url": "https://www.linkedin.com/posts/kevingonzalez-tech_perscholas-tribaja-aws-activity-7344404515648888835-yKN-",
+      "title": "Pathways into Tech panel",
       "preview": {
         "title": "#perscholas #tribaja #aws | Kevin Gonzalez | 12 comments",
         "description": "Had the opportunity to speak on the Pathways into Tech panel last week at the Diversitech’s Juneteenth event.\n\nI talked a bit about my journey into tech after completing the AWS re/Start Bootcamp and had the chance to connect with people who are either just getting started or looking to move into new areas of tech. Great experience all around. \n\nThank you to Per Scholas, AWS, Tribaja, and everyone else who helped make the event happen.\n\n#PerScholas #Tribaja #AWS | 12 comments on LinkedIn",
-        "image": "https://media.licdn.com/dms/image/v2/D4E22AQH8VcuX4SfTDg/feedshare-shrink_800/B4EZeyQ.rlHYAk-/0/1751042487228?e=2147483647&v=beta&t=IgFsCcHFhAmLhYM4o7tNvXFCexeGEyeT65-J0ZRpemE",
         "siteName": "LinkedIn"
       }
     },
     {
       "chapter": "experience-nyu",
       "id": "media-4",
+      "thumbnail": {
+        "src": "/content/image-7506ec49e7c7df392014f317c91437001646ad3f-800x533-jpg.jpg"
+      },
       "order": 40,
       "url": "https://meet.nyu.edu/academics/nyu-vip-working-with-daimler-to-drive-innovation/",
       "preview": {
         "title": "NYU VIP: Working with Daimler to Drive Innovation",
         "description": "Students in this NYU VIP are working with Daimler Truck North America to reinvent a vital tool in vehicle manufacturing.",
-        "image": "https://meet.nyu.edu/wp-content/uploads/2023/01/2016_05_12_NYU_002-scaled.jpg",
         "siteName": "MEET NYU"
       }
     },
@@ -682,7 +695,6 @@
       "preview": {
         "title": "Tandon relents, students to walk at graduation - Washington Square News",
         "description": "NYU’s Tandon School of Engineering reversed changes to its graduation ceremony that would have eliminated the traditional walk across stage to save time.",
-        "image": "https://nyunews.com/wp-content/uploads/2023/03/ARWB3966.jpg",
         "siteName": "Washington Square News"
       }
     },
@@ -697,7 +709,6 @@
       "preview": {
         "title": "Voices of Antigua: Teens Open Up About Life In The West Indies - VOX ATL",
         "description": "From pop culture to sports, I was able to connect with my peers while living abroad and share the voices of three new friends.",
-        "image": "https://voxatl.org/wp-content/uploads/image6-1-1.jpg",
         "siteName": "VOX ATL"
       }
     },
@@ -712,7 +723,6 @@
       "preview": {
         "title": "St. Anthony's Secondary student off to SPISE - Antigua News Room",
         "description": "Since its inception in 2012, the Caribbean Science Foundation (CSF) has been offering the Student Programme for Innovation in Science and Engineering (SPISE) to Caribbean high-school students who are gifted in Science, Technology, Engineering and Mathematics (STEM).   The objective of this programme is to afford candidates the opportunity to study and further explore […]",
-        "image": "https://antiguanewsroom.com/wp-content/uploads/2017/07/DSC00038.jpg",
         "siteName": "Antigua News Room"
       }
     },
@@ -993,17 +1003,23 @@
         {
           "_key": "pan",
           "alt": "Grandpa playing the steel pan",
-          "src": "/content/grandpa-steel-pan.jpg"
+          "src": "/content/grandpa-steel-pan.jpg",
+          "width": 303,
+          "height": 404
         },
         {
           "_key": "cake",
           "alt": "Grandpa cutting a cake",
-          "src": "/content/grandpa-cake.jpg"
+          "src": "/content/grandpa-cake.jpg",
+          "width": 299,
+          "height": 399
         },
         {
           "_key": "bench",
           "alt": "Grandpa stretched out on a bench",
-          "src": "/content/grandpa-bench.jpg"
+          "src": "/content/grandpa-bench.jpg",
+          "width": 297,
+          "height": 396
         }
       ],
       "credit": "Photos of my grandpa, taken by me"
@@ -1019,7 +1035,9 @@
         {
           "_key": "circuit",
           "alt": "Logic diagram of an arithmetic logic unit",
-          "src": "/content/circuit.png"
+          "src": "/content/circuit.png",
+          "width": 1108,
+          "height": 597
         }
       ],
       "widePhotos": true
@@ -1035,27 +1053,37 @@
         {
           "_key": "shoe143",
           "alt": "White and orange New Balance 550, side view",
-          "src": "/content/shoe-143.jpg"
+          "src": "/content/shoe-143.jpg",
+          "width": 440,
+          "height": 440
         },
         {
           "_key": "shoe147",
           "alt": "The shoe at an angle",
-          "src": "/content/shoe-147.jpg"
+          "src": "/content/shoe-147.jpg",
+          "width": 440,
+          "height": 440
         },
         {
           "_key": "shoe146",
           "alt": "The other side of the shoe",
-          "src": "/content/shoe-146.jpg"
+          "src": "/content/shoe-146.jpg",
+          "width": 440,
+          "height": 440
         },
         {
           "_key": "shoe144",
           "alt": "The shoe from above",
-          "src": "/content/shoe-144.jpg"
+          "src": "/content/shoe-144.jpg",
+          "width": 440,
+          "height": 440
         },
         {
           "_key": "shoe145",
           "alt": "The sole of the shoe",
-          "src": "/content/shoe-145.jpg"
+          "src": "/content/shoe-145.jpg",
+          "width": 440,
+          "height": 440
         }
       ]
     },
@@ -1069,7 +1097,9 @@
         {
           "_key": "boxer",
           "alt": "A boxer hitting a punching bag labeled NYU Eats",
-          "src": "/content/boxer.png"
+          "src": "/content/boxer.png",
+          "width": 898,
+          "height": 987
         }
       ],
       "note": "Some friends and I would get Sunday brunch maybe once a month at one of the NYU dining halls. This was at the peak of me writing multiple poems a week for my Machines Made of Words course. By this point, my friends and I would have fun with it and they would add some challenge to my poem of the week. For this week's challenge, they made up the final line of my poem and I had to come up with the rest. I had a lot of fun with this one making references to rumors I had heard about the dining hall (Palladium)."
@@ -1084,22 +1114,30 @@
         {
           "_key": "blue",
           "alt": "Seagull with its wings spread",
-          "src": "/content/gull-blue.png"
+          "src": "/content/gull-blue.png",
+          "width": 593,
+          "height": 316
         },
         {
           "_key": "pair",
           "alt": "Two cartoon seagulls",
-          "src": "/content/gull-pair.png"
+          "src": "/content/gull-pair.png",
+          "width": 627,
+          "height": 374
         },
         {
           "_key": "grey",
           "alt": "Seagull gliding",
-          "src": "/content/gull-grey.png"
+          "src": "/content/gull-grey.png",
+          "width": 622,
+          "height": 368
         },
         {
           "_key": "standing",
           "alt": "Seagull standing",
-          "src": "/content/gull-standing.png"
+          "src": "/content/gull-standing.png",
+          "width": 414,
+          "height": 388
         }
       ],
       "note": "This poem was made in response to a conversation I had with some friends about what God might be like. We discussed what we maybe would do in their place, then realized, games like The Sims kinda give us a glance into how we would act as a deity. I was really into The Sims FreePlay on mobile at the time and thought about all the wacky things I would have my Sims do. This poem leaned into the absurdity of it all."

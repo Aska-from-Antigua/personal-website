@@ -29,6 +29,6 @@ const NotFoundPage = () => {
   )
 }
 
-export const Head = () => <Seo title="Page Not Found" pathname="/404/" />
+export const Head = () => <Seo title="Page Not Found" pathname="/404/" side="fun" />
 
 export default NotFoundPage

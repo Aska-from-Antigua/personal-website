@@ -10,7 +10,7 @@ export const query = graphql`
     title
     thumbnail { src }
     publication
-    preview { title description image siteName }
+    preview { title description siteName }
   }
 `
 
@@ -35,12 +35,11 @@ const MediaLinks = ({ items }) => {
       <p className={styles.heading} aria-hidden="true">In the media</p>
       <ul>
         {items.map(({ contentId, url, title, thumbnail, publication, preview }) => {
-          const image = thumbnail?.src || preview?.image
           const source = publication || preview?.siteName
           return (
             <li key={contentId}>
               <a href={url} target="_blank" rel="noopener noreferrer">
-                {image && <img src={image} alt="" loading="lazy" />}
+                {thumbnail && <img src={thumbnail.src} alt="" loading="lazy" />}
                 <span className={styles.text}>
                   {source && <span className={styles.source}>{source}</span>}
                   <span className={styles.title}>{title || previewTitle(preview)}</span>

@@ -7,11 +7,11 @@ const { loadContent, usesSanity, writeAssets } = require('./src/data/content')
 exports.createSchemaCustomization = ({ actions }) => {
   actions.createTypes(`
     type ContentImage { src: String!, alt: String }
-    type ContentPhoto { _key: String!, src: String!, alt: String }
+    type ContentPhoto { _key: String!, src: String!, alt: String, width: Int, height: Int }
     type ContentIcon { builtIn: String, src: String }
     type ContentSocialLink { label: String!, url: String!, side: String }
     type ContentMoment { _key: String!, label: String, body: JSON, list: [String!] }
-    type ContentPreview { title: String, description: String, image: String, siteName: String }
+    type ContentPreview { title: String, description: String, siteName: String }
 
     type ContentProfile implements Node @dontInfer {
       name: String!
@@ -73,7 +73,6 @@ exports.createSchemaCustomization = ({ actions }) => {
     type ContentAbout implements Node @dontInfer {
       heading: String
       story: JSON
-      closing: String
       seoTitle: String
       seoDescription: String
     }

@@ -14,6 +14,7 @@
   --accent: #dfe7f0;
   --accent-ink: #0b2445;
   --heavy: 600;
+  --pill: rgba(13, 20, 32, 0.55);
   color: var(--ink);
   color-scheme: dark;
   display: flex;
@@ -25,12 +26,13 @@
 }
 
 .shell[data-side='fun'] {
-  --sky: linear-gradient(#f4504a, #ff7d74 35%, #e23f60 60%, #a82a5b 80%, #852253);
+  --sky: linear-gradient(#d2363f 12%, #f2635e 36%, #d93a5c 60%, #a82a5b 80%, #852253);
   --card-fill: linear-gradient(135deg, rgba(67, 48, 60, 0.94), rgba(27, 17, 25, 0.94) 55%);
   --card-stroke: #e9b949;
   --accent: #e9b949;
   --accent-ink: #1b1119;
   --heavy: 900;
+  --pill: rgba(27, 17, 25, 0.55);
 }
 
 .shell a {
@@ -185,36 +187,78 @@
   width: 100%;
 }
 
-/* Copyright on the left, links in the middle, badge on the right. */
+.shell .main:focus-visible {
+  outline: none;
+}
+
+.skipLink {
+  background: #fff;
+  border-radius: 999px;
+  color: #0b2445 !important;
+  font-weight: 600;
+  left: 16px;
+  padding: 10px 20px;
+  position: absolute;
+  top: 16px;
+  z-index: 10;
+}
+
+.skipLink:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* The button sticks to the bottom of the screen, but only inside this track, which starts further down the page. */
+.topTrack {
+  bottom: 76px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  pointer-events: none;
+  position: absolute;
+  right: 16px;
+  top: 150vh;
+}
+
+.toTop {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  color: var(--accent-ink) !important;
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  pointer-events: auto;
+  position: sticky;
+  top: calc(100vh - 64px);
+  top: calc(100dvh - 64px);
+  transition: transform 0.2s;
+  width: 48px;
+}
+
+.shell .toTop:focus-visible {
+  border-radius: 50%;
+}
+
+.toTop:hover {
+  transform: translateY(-3px);
+}
+
+.toTop svg {
+  fill: none;
+  height: 24px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.6;
+  width: 24px;
+}
+
 .footer {
   align-items: center;
-  display: grid;
-  gap: 4px 24px;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
   padding: 0 24px 16px;
-}
-
-.footerLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
-  justify-content: center;
-}
-
-.footerLinks a {
-  align-items: center;
-  display: flex;
-  font-size: 16px;
-  min-height: 44px;
-  text-decoration: none;
-}
-
-.footerLinks a:hover {
-  text-decoration: underline;
-}
-
-.badge {
-  justify-self: end;
 }
 
 .badge img {
@@ -241,7 +285,6 @@
 }
 
 .lead {
-  color: var(--soft);
   font-size: clamp(19px, 2.4vw, 23px);
   font-weight: var(--heavy);
   margin: 0 auto 48px;
@@ -280,6 +323,55 @@
   75% { transform: rotate(-5deg); }
 }
 
+/* Links that stand side by side, such as the poems or the ways to get in touch. */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pill {
+  align-items: center;
+  background: var(--pill);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  display: flex;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 18px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.pill:hover {
+  border-color: #fff;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink) !important;
+}
+
+.connect {
+  margin-top: 64px;
+  scroll-margin-top: 110px;
+  text-align: center;
+}
+
+.connect h2 {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
 .button {
   align-items: center;
   border: 2.5px solid var(--accent);
@@ -302,16 +394,46 @@
 }
 
 @media (max-width: 860px) {
-  .footer {
-    grid-template-columns: 1fr auto;
+  .header {
+    column-gap: 16px;
     padding-inline: 16px;
   }
 
-  .footerLinks {
-    grid-column: 1 / -1;
-    grid-row: 1;
+  .nav {
+    column-gap: 18px;
   }
 
+  .footer {
+    padding-inline: 16px;
+  }
+}
+
+/* Keeps the whole header on one row on small tablets and phones on their side. */
+@media (min-width: 601px) and (max-width: 720px) {
+  .header {
+    column-gap: 14px;
+  }
+
+  .brand {
+    font-size: 21px;
+    gap: 8px;
+  }
+
+  .nav {
+    column-gap: 14px;
+    font-size: 16px;
+  }
+}
+
+/* A phone on its side has no height to spare. */
+@media (max-height: 500px) and (min-width: 560px) {
+  .header {
+    padding-top: 12px;
+  }
+
+  .footer {
+    padding-bottom: 8px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -330,7 +452,7 @@
   }
 
   .main {
-    padding: 36px 16px 56px;
+    padding: 36px 16px 88px;
   }
 
   .card {

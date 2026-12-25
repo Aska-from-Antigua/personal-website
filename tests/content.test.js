@@ -4,7 +4,7 @@
  */
 
 const groq = require('groq-js')
-const { QUERY, imageUrl, normalize, readSaved } = require('../src/data/content')
+const { QUERY, imageUrl, loadContent, normalize, readSaved } = require('../src/data/content')
 const { ICONS } = require('../src/data/icons')
 const { buildDocuments } = require('../studio/scripts/documents')
 const { ICON_KEYS } = require('../studio/schemas/iconKeys')
@@ -13,19 +13,20 @@ const run = async (documents) => (
   await (await groq.evaluate(groq.parse(QUERY), { dataset: documents })).get()
 )
 
-const assetDocument = (src) => ({
+const assetDocument = (src, { width = 900, height = 900 } = {}) => ({
   // Files in /content/ are named after their asset, the rest have fixed names.
   _id: src.match(/^\/content\/(.+)\.\w+$/)?.[1] || `asset-${src.replace(/\W/g, '-')}`,
   _type: src.endsWith('.pdf') ? 'sanity.fileAsset' : 'sanity.imageAsset',
   url: `https://cdn.sanity.io/files/test${src}`,
   extension: src.split('.').pop(),
-  metadata: { dimensions: { width: 900, height: 900 } },
+  metadata: { dimensions: { width, height } },
 })
 
 const seed = (content) => {
   const assets = new Map()
+  const photos = new Map(content.poems.flatMap((poem) => poem.photos || []).map((photo) => [photo.src, photo]))
   const documents = buildDocuments(content, (src) => {
-    assets.set(src, assetDocument(src))
+    assets.set(src, assetDocument(src, photos.get(src)))
     return assets.get(src)._id
   })
   return [...documents, ...assets.values()]
@@ -58,6 +59,20 @@ describe('Content', () => {
   test('an empty dataset stops the build', async () => {
     const raw = await run([])
     expect(() => normalize(raw)).toThrow('no published Profile')
+  })
+
+  test('the live site is never built from the saved content', async () => {
+    const env = { ...process.env }
+    try {
+      delete process.env.SANITY_READ_TOKEN
+      delete process.env.CONTENT_SOURCE
+      process.env.CONTEXT = 'production'
+      await expect(loadContent()).rejects.toThrow('SANITY_READ_TOKEN')
+      process.env.CONTEXT = 'deploy-preview'
+      expect((await loadContent()).content).toEqual(readSaved().content)
+    } finally {
+      process.env = env
+    }
   })
 
   test('unsafe links are dropped', async () => {
