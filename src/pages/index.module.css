@@ -1,200 +1,460 @@
-.heroSection {
+.page,
+.page * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.page {
+  --home-background: linear-gradient(#2362ab, #6aa9e0 38%, #2f6fb4 60%, #123c70 80%, #0b2850);
+  --portrait-size: 200px;
+  background: var(--home-background);
+  color: #fff;
+  color-scheme: dark;
+  font: 500 18px/1.45 'Rubik', system-ui, sans-serif;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1800px;
+  position: fixed;
+}
+
+.page[data-side='fun'] {
+  --home-background: linear-gradient(#d2363f 12%, #f2635e 36%, #d93a5c 60%, #a82a5b 80%, #852253);
+}
+
+.page a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.page button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.page :focus-visible {
+  border-radius: 12px;
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.page .main:focus-visible {
+  outline: none;
+}
+
+.page [hidden] {
+  display: none;
+}
+
+.gradientDefinitions {
+  position: absolute;
+}
+
+.sky,
+.marks {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.marks {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+
+.marks i {
+  pointer-events: none;
+  position: absolute;
+}
+
+.marks svg {
+  display: block;
+  overflow: visible;
+  position: absolute;
+}
+
+.star svg {
+  height: 190px;
+  left: -95px;
+  top: -95px;
+  width: 190px;
+}
+
+.cloud svg {
+  height: 253px;
+  left: -230px;
+  top: -140px;
+  width: 460px;
+}
+
+.cloud {
+  animation: drift 80s linear forwards;
+}
+
+@keyframes drift {
+  to { translate: 140px 0; }
+}
+
+/* The header, the stage and the footer share one screen. Clicks between them land on the sky. */
+.frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  pointer-events: none;
+  position: relative;
+}
+
+.main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  text-align: center;
+}
+
+.frame a,
+.frame button {
+  pointer-events: auto;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+}
+
+.details {
+  padding: 0 16px;
+  position: relative;
+}
+
+.face {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  transition: transform 0.25s;
+  width: var(--portrait-size);
+}
+
+.face:hover {
+  transform: scale(1.03);
+}
+
+.face:focus-visible {
+  border-radius: 50%;
+}
+
+.face img {
+  border-radius: 50%;
+  display: block;
+  height: 100%;
+  object-fit: cover;
   position: relative;
   width: 100%;
-  height: 100vh;
+}
+
+.page[data-side='work'] .face img {
+  box-shadow: 0 0 0 5px #0d1420, 0 0 0 8px #dfe7f0;
+}
+
+.flipIcon {
+  background: #0d1420;
+  border-radius: 50%;
+  bottom: 3%;
+  color: #dfe7f0;
+  height: auto;
+  padding: min(10px, 5%);
+  position: absolute;
+  right: 3%;
+  transition: transform 0.4s;
+  width: clamp(28px, 22%, 44px);
+}
+
+.page[data-side='fun'] .flipIcon {
+  background: #1b1119;
+  color: #e9b949;
+}
+
+.face:hover .flipIcon {
+  transform: rotate(180deg);
+}
+
+/* The other side's photo waits behind the portrait and peeks out to show it can flip. */
+.face img.peek {
+  inset: 0;
+  position: absolute;
+  transform: scale(0.9);
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.page[data-side='work'] .face img.peek {
+  box-shadow: 0 0 0 4px #1b1119, 0 0 0 7px #e9b949;
+}
+
+.page[data-side='fun'] .face img.peek {
+  box-shadow: 0 0 0 4px #0d1420, 0 0 0 7px #dfe7f0;
+}
+
+.face img:not(.peek) {
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .face:hover img.peek {
+    transform: translateX(44%) rotate(16deg) scale(0.8);
+  }
+
+  .face:hover img:not(.peek) {
+    transform: rotate(-7deg);
+  }
+}
+
+.hint img.peek {
+  animation: peek 1.8s ease-in-out;
+}
+
+.hint img:not(.peek) {
+  animation: lean 1.8s ease-in-out;
+}
+
+.hint .flipIcon {
+  animation: turn 1.8s ease-in-out;
+}
+
+@keyframes peek {
+  35%, 65% { transform: translateX(44%) rotate(16deg) scale(0.8); }
+}
+
+@keyframes lean {
+  35%, 65% { transform: rotate(-7deg); }
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+/* The header already shows the name. This one is for screen readers and search engines. */
+.name {
+  clip-path: inset(50%);
+  height: 1px;
   overflow: hidden;
-  display: flex;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.caption {
   align-items: center;
+  border-radius: 22px;
+  display: grid;
+  font-size: clamp(18px, 2.2vw, 25px);
   justify-content: center;
+  margin: 0 auto;
+  max-width: 34em;
+  min-height: 106px;
+  padding: 6px 16px;
+  text-wrap: balance;
 }
 
-.heroImage {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  width: 100%;
+.caption > a,
+.caption > button {
+  justify-self: center;
+}
+
+/* Sits in the first line of the text, so it stays beside the words however they wrap. */
+.captionIcon {
+  display: inline-block;
+  font-style: normal;
+  height: 44px;
+  margin-right: 14px;
+  vertical-align: middle;
+  width: 44px;
+}
+
+.captionIcon svg,
+.captionIcon img,
+.ghost svg,
+.ghost img {
+  display: block;
   height: 100%;
-  z-index: 0;
-  opacity: 0.15;
+  overflow: visible;
+  width: 100%;
 }
 
-.heroOverlay {
+.ghost {
+  font-style: normal;
+  pointer-events: none;
+  position: fixed;
+  z-index: 5;
+}
+
+.caption a,
+.caption button {
+  align-items: center;
+  display: inline-flex;
+  font-weight: 600;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.caption span {
+  display: block;
+}
+
+.caption a.captionLink {
+  align-items: center;
+  border-radius: 18px;
+  color: inherit;
+  display: grid;
+  font-weight: inherit;
+  justify-content: center;
+  margin: -6px -10px;
+  padding: 6px 10px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.caption a.captionLink:hover,
+.caption a.captionLink:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.captionLink em {
+  display: inline-block;
+  font-style: normal;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.captionLink:hover em,
+.captionLink:focus-visible em {
+  transform: translateX(5px);
+}
+
+.cta {
+  font-weight: 600;
+  justify-self: center;
+  padding-top: 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cta em {
+  margin-left: 6px;
+}
+
+/* A new line pops in on a brief glow, so it's clear the text changed. */
+.captionIn {
+  animation: caption-enter 1.1s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes caption-enter {
+  0% {
+    background: rgba(255, 255, 255, 0);
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  25% {
+    background: rgba(255, 255, 255, 0.3);
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  45% {
+    transform: scale(1);
+  }
+  100% {
+    background: rgba(255, 255, 255, 0);
+  }
+}
+
+.toy {
+  --toy-size: min(clamp(68px, 9vw, 112px), 15vh);
+  cursor: pointer;
+  height: var(--toy-size);
+  left: 0;
+  margin: calc(var(--toy-size) / -2);
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
+  touch-action: none;
+  width: var(--toy-size);
+  will-change: transform;
+}
+
+.toy > span {
+  display: block;
+  transition: transform 0.2s;
+}
+
+.toy:hover > span {
+  transform: scale(1.09);
+}
+
+.toy svg,
+.toy img {
+  display: block;
   height: 100%;
-  background: var(--gradient-overlay);
-  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+  width: 100%;
 }
 
-.heroText {
-  position: relative;
+.piece {
+  color: #ffd76a;
+  font-size: 22px;
+  font-style: normal;
+  left: calc(50% - 11px);
+  line-height: 22px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
   text-align: center;
-  color: var(--text-primary);
+  top: calc(50% - 11px);
+  width: 22px;
+}
+
+.activeToy {
   z-index: 2;
-  max-width: 900px;
-  padding: 0 2rem;
-  animation: fadeInUp 1s ease-out;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.heroText h1 {
-  font-size: 5rem;
-  font-weight: 700;
-  margin: 0 0 1.5rem 0;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -2px;
-  line-height: 1.1;
-}
-
-.heroText p {
-  font-size: 1.5rem;
-  font-weight: 400;
-  margin: 0;
-  color: var(--text-secondary);
-  letter-spacing: 0.5px;
-  line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-  .heroText h1 {
-    font-size: 3rem;
+/* A phone on its side has no height to spare, so the caption sits beside the icons. */
+@media (max-height: 500px) and (min-width: 560px) {
+  .main {
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
   }
 
-  .heroText p {
-    font-size: 1.2rem;
+  .stage {
+    height: 100%;
   }
 }
 
-.introSection {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 6rem 2rem;
-  text-align: center;
-}
-
-.introSection h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: var(--spacing-lg);
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.introSection p {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  margin-bottom: 1.5rem;
-}
-
-.highlightsSection {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 4rem 2rem 10rem;
-}
-
-.highlightsSection h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: var(--spacing-2xl);
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.cardsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-}
-
-
-
-@media (max-width: 768px) {
-  .heroText h1 {
-    font-size: 2.5rem;
+@media (max-width: 520px) {
+  .details {
+    padding-inline: 12px;
   }
 
-  .heroText p {
-    font-size: 1rem;
+  .caption {
+    font-size: 18px;
+    padding: 4px 10px;
   }
 
-  .scrollIndicator {
-    margin-top: 2rem;
-  }
-
-  .scrollIndicator span {
-    font-size: 2rem;
-  }
-
-  .introSection {
-    padding: 3rem 1.5rem;
-  }
-
-  .introSection h2 {
-    font-size: 1.8rem;
-  }
-
-  .introSection p {
-    font-size: 1rem;
-  }
-
-  .highlightsSection {
-    padding: 2rem 1rem 8rem;
-  }
-
-  .highlightsSection h2 {
-    font-size: 1.8rem;
-    margin-bottom: 2rem;
-  }
-
-  .cardsGrid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 0 0.5rem;
+  .captionIcon {
+    height: 32px;
+    margin-right: 10px;
+    width: 32px;
   }
 }
 
-.scrollIndicator {
-  margin-top: 3rem;
-  animation: bounce 2s infinite;
-}
-
-.scrollIndicator span {
-  font-size: 2.5rem;
-  color: var(--text-secondary);
-  opacity: 0.8;
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-10px);
-  }
-  60% {
-    transform: translateY(-5px);
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page * {
+    animation: none !important;
+    transition: none !important;
   }
 }
-
-/* Light mode uses CSS variables automatically - no overrides needed! */

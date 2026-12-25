@@ -1,50 +1,9 @@
-:root {
-  /* Primary Colors */
-  --color-primary: #6366f1;
-  --color-primary-light: #8b5cf6;
-  --color-primary-dark: #4f46e5;
+body {
+  background: #123c70;
+  margin: 0;
+}
 
-  /* Background Colors - Dark Mode */
-  --bg-primary: #0a0e27;
-  --bg-secondary: rgba(15, 20, 40, 0.6);
-  --bg-tertiary: rgba(15, 20, 40, 0.9);
-
-  /* Text Colors - Dark Mode */
-  --text-primary: #ffffff;
-  --text-secondary: #c5cae9;
-  --text-tertiary: #9fa8da;
-  --text-muted: #e8eaf6;
-
-  /* Border Colors */
-  --border-primary: rgba(99, 102, 241, 0.2);
-  --border-hover: rgba(99, 102, 241, 0.5);
-  --border-light: rgba(99, 102, 241, 0.3);
-
-  /* Shadow */
-  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
-
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-  --gradient-text: linear-gradient(135deg, #ffffff 0%, #c5cae9 100%);
-  --gradient-overlay: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.1) 0%, rgba(10, 14, 39, 0.8) 70%);
-
-  /* Spacing */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2rem;
-  --spacing-xl: 3rem;
-  --spacing-2xl: 4rem;
-
-  /* Border Radius */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-
-  /* Transitions */
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.3s ease;
-  --transition-slow: 0.6s ease;
+/* Match the overscroll color to the pink sky on fun-side pages. */
+body:has([data-side='fun']) {
+  background: #852253;
 }

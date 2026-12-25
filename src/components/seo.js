@@ -1,38 +1,41 @@
 import * as React from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
 
-const Seo = ({ title, description, image, pathname }) => {
-  const themeColor = '#0a0e27'
-
+// side picks the link preview image and browser color: the work photo on blue sky, or the fun one on pink.
+const Seo = ({ title, description, side = 'work', pathname }) => {
   const data = useStaticQuery(graphql`
     query {
       site {
         siteMetadata {
-          title
           siteUrl
+          imageUrl
         }
+      }
+      contentProfile {
+        name
+        tagline
+      }
+      contentPage(contentId: { eq: "page-home" }) {
+        seoDescription
       }
     }
   `)
 
-  const siteTitle = data.site.siteMetadata.title
-  const siteUrl = data.site.siteMetadata.siteUrl
+  const { name: siteTitle, tagline } = data.contentProfile
+  const { siteUrl, imageUrl } = data.site.siteMetadata
 
-  const defaultDescription = "Jerry Aska is a Software Development Engineer at Amazon Web Services, a proud Antiguan focused on secure messaging, distributed systems, and community impact through education and philanthropy."
-  const defaultImage = `${siteUrl}/og-image.jpg`
-
-  const metaDescription = description || defaultDescription
-  const metaImage = image || defaultImage
+  const metaDescription = description || data.contentPage?.seoDescription
+  const metaImage = `${imageUrl}/${side === 'fun' ? 'og-image-fun' : 'og-image-work'}.jpg`
   // Construct full URL from siteUrl + pathname (defaults to homepage)
   const metaUrl = pathname ? `${siteUrl}${pathname}` : siteUrl
-  const pageTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} - Software Development Engineer @ AWS`
+  const pageTitle = title ? `${title} | ${siteTitle}` : [siteTitle, tagline].filter(Boolean).join(' - ')
 
   return (
     <>
       <html lang="en" />
       <title>{pageTitle}</title>
       <meta name="description" content={metaDescription} />
-      <meta name="theme-color" content={themeColor} />
+      <meta name="theme-color" content={side === 'fun' ? '#d2363f' : '#2362ab'} />
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -43,6 +46,9 @@ const Seo = ({ title, description, image, pathname }) => {
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={metaUrl} />
       <meta property="og:image" content={metaImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`Photo of ${siteTitle}`} />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -51,10 +57,8 @@ const Seo = ({ title, description, image, pathname }) => {
       <meta name="twitter:image" content={metaImage} />
 
       <link rel="canonical" href={metaUrl} />
-      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-      {/* Preload critical font for faster rendering */}
-      <link rel="preload" href="/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
       {/* Simple Analytics - 100% privacy-first analytics */}
       <script defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>

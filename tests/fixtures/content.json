@@ -1,0 +1,1146 @@
+{
+  "profile": {
+    "funPhoto": {
+      "src": "/images/homepage/hat.jpg",
+      "alt": "Jerry laughing in a black cap with a gold 3 and an Acid Rap hoodie"
+    },
+    "name": "Jerry Aska",
+    "resume": {
+      "src": "/Jerry_Aska_Resume.pdf"
+    },
+    "socialLinks": [
+      {
+        "_key": "email",
+        "label": "Email me",
+        "side": "work",
+        "url": "mailto:jerry@jerryaska.com"
+      },
+      {
+        "_key": "linkedin",
+        "label": "LinkedIn",
+        "side": "work",
+        "url": "https://www.linkedin.com/in/jerry-aska/"
+      },
+      {
+        "_key": "github",
+        "label": "GitHub",
+        "side": "work",
+        "url": "https://github.com/Aska-from-Antigua/"
+      },
+      {
+        "_key": "instagram",
+        "label": "Instagram",
+        "side": "fun",
+        "url": "https://www.instagram.com/challen_jerr"
+      },
+      {
+        "_key": "chess",
+        "label": "Chess.com",
+        "side": "fun",
+        "url": "https://www.chess.com/member/KrisAska1412"
+      },
+      {
+        "_key": "walls",
+        "label": "Walls",
+        "side": "fun",
+        "url": "https://walls.dance/@challen_jerr"
+      }
+    ],
+    "tagline": "Engineer at Air Space Intelligence in Boston",
+    "workPhoto": {
+      "src": "/images/homepage/back.jpg",
+      "alt": "Jerry in a blue polo, professional portrait"
+    }
+  },
+  "pages": [
+    {
+      "heading": "Experience",
+      "id": "page-experience",
+      "lead": "From teaching at my old high school in Antigua to engineering in Boston, in order.",
+      "seoDescription": "Jerry Aska's story so far: St. Anthony's Secondary School in Antigua, NYU, AWS Wickr, Air Space Intelligence in Boston, and the Aska Awards.",
+      "seoTitle": "Experience"
+    },
+    {
+      "id": "page-home",
+      "seoDescription": "Jerry Aska is an engineer at Air Space Intelligence in Boston and a proud Antiguan focused on reliable systems, education, and community impact."
+    },
+    {
+      "heading": "Poems",
+      "id": "page-poems",
+      "lead": "Sometimes I write poems. Here, you can read a few:",
+      "seoDescription": "Poems Jerry Aska wrote in college.",
+      "seoTitle": "Poems"
+    },
+    {
+      "heading": "Resume",
+      "id": "page-resume",
+      "lead": "Backend and infrastructure engineer focused on distributed systems and production reliability.",
+      "seoDescription": "Professional experience and resume for Jerry Aska, backend and infrastructure engineer focused on distributed systems and reliability.",
+      "seoTitle": "Resume"
+    }
+  ],
+  "captions": [
+    {
+      "icon": {
+        "builtIn": "asi"
+      },
+      "id": "caption-asi",
+      "label": "ASI: Air Space Intelligence",
+      "link": "/experience/#asi",
+      "ctaLabel": "See my work at ASI",
+      "order": 10,
+      "side": "work",
+      "text": "Engineer at Air Space Intelligence in Boston since 2026."
+    },
+    {
+      "icon": {
+        "builtIn": "aws"
+      },
+      "id": "caption-aws",
+      "label": "AWS",
+      "link": "/experience/#aws",
+      "ctaLabel": "See my work at AWS",
+      "order": 20,
+      "side": "work",
+      "text": "Worked on Wickr, encrypted messaging at AWS, 2023 to 2026."
+    },
+    {
+      "icon": {
+        "builtIn": "vps"
+      },
+      "id": "caption-vps",
+      "label": "Villa Primary School crest: scholarship",
+      "link": "/experience/#aska-awards",
+      "ctaLabel": "Read about the Aska Awards",
+      "order": 30,
+      "side": "work",
+      "text": "In 2023 I started the Aska Awards for top students at Villa Primary School in Antigua."
+    },
+    {
+      "icon": {
+        "builtIn": "sass"
+      },
+      "id": "caption-sass",
+      "label": "St. Anthony's Secondary School",
+      "link": "/experience/#st-anthonys",
+      "ctaLabel": "Read about my time at SASS",
+      "order": 40,
+      "side": "work",
+      "text": "Valedictorian at St. Anthony's Secondary School in Antigua, 2018."
+    },
+    {
+      "icon": {
+        "builtIn": "nyu"
+      },
+      "id": "caption-nyu",
+      "label": "NYU",
+      "link": "/experience/#nyu",
+      "ctaLabel": "Read about my time at NYU",
+      "order": 50,
+      "side": "work",
+      "text": "Computer Engineering at NYU, class of 2023. I was lead TA for Computer Architecture."
+    },
+    {
+      "ctaLabel": "Read my story",
+      "icon": {
+        "builtIn": "suitcase"
+      },
+      "id": "caption-suitcase",
+      "label": "Suitcase: where I am from",
+      "link": "/about/#my-story",
+      "order": 10,
+      "side": "fun",
+      "text": "Born in Antigua. Made in Brooklyn. Based in Boston."
+    },
+    {
+      "ctaLabel": "Add me on Walls",
+      "icon": {
+        "builtIn": "hat"
+      },
+      "id": "caption-hat",
+      "label": "Cowboy hat: line dancing",
+      "link": "https://walls.dance/@challen_jerr",
+      "order": 20,
+      "side": "fun",
+      "text": "Line dancing is most of my week now."
+    },
+    {
+      "copyValue": "759599715182",
+      "ctaLabel": "Copy trainer code",
+      "icon": {
+        "builtIn": "pokeball"
+      },
+      "id": "caption-pokeball",
+      "label": "Poké Ball: Pokémon GO",
+      "order": 30,
+      "side": "fun",
+      "text": "I play Pokémon GO. Add me: 7595 9971 5182"
+    },
+    {
+      "ctaLabel": "Read my poems",
+      "icon": {
+        "builtIn": "star"
+      },
+      "id": "caption-star",
+      "label": "Star: my poems",
+      "link": "/poems/",
+      "order": 40,
+      "side": "fun",
+      "text": "Sometimes I write poems."
+    },
+    {
+      "ctaLabel": "Challenge me on Chess.com",
+      "icon": {
+        "builtIn": "knight"
+      },
+      "id": "caption-knight",
+      "label": "Chess knight: chess",
+      "link": "https://www.chess.com/member/KrisAska1412",
+      "order": 50,
+      "side": "fun",
+      "text": "2018 national chess champion of Antigua and Barbuda."
+    }
+  ],
+  "experience": [
+    {
+      "anchor": "st-anthonys",
+      "dateRange": "2011 – 2019",
+      "icon": {
+        "builtIn": "sass"
+      },
+      "id": "experience-st-anthonys",
+      "moments": [
+        {
+          "_key": "st-anthonys-m1",
+          "body": [
+            {
+              "_key": "st-anthonys-m1-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "st-anthonys-m1-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "I graduated salutatorian from the high school section of St. Anthony's Secondary School."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "2016"
+        },
+        {
+          "_key": "st-anthonys-m2",
+          "body": [
+            {
+              "_key": "st-anthonys-m2-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "st-anthonys-m2-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Two years later, I graduated valedictorian from the A-level section."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_key": "st-anthonys-m2-p2",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "st-anthonys-m2-p2-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "That same year I became the national chess champion of Antigua and Barbuda and represented my country at the Batumi Chess Olympiad."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "2018"
+        },
+        {
+          "_key": "st-anthonys-m3",
+          "body": [
+            {
+              "_key": "st-anthonys-m3-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "st-anthonys-m3-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "I took a gap year and taught at the same school I had just graduated from, and ran its chess club. Being a guide for kids barely younger than me made me realize how little I knew who I was, so I decided to study somewhere I could meet as many different personalities as possible."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "2018 to 2019"
+        }
+      ],
+      "navLabel": "St. Anthony's",
+      "order": 10,
+      "title": "St. Anthony's Secondary School"
+    },
+    {
+      "anchor": "nyu",
+      "dateRange": "2019 – 2023",
+      "icon": {
+        "builtIn": "nyu"
+      },
+      "id": "experience-nyu",
+      "moments": [
+        {
+          "_key": "nyu-m2",
+          "body": [
+            {
+              "_key": "nyu-m2-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "nyu-m2-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "I came to NYU to study Computer Engineering, and I put my teaching experience to work as a TA for General Engineering, a course for freshmen."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "Sophomore year"
+        },
+        {
+          "_key": "nyu-m3",
+          "body": [
+            {
+              "_key": "nyu-m3-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "nyu-m3-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "I switched courses and became a TA for Computer Architecture and Organization, leading weekly discussion sections of about 20 students through how computers work at the hardware level."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "Junior year"
+        },
+        {
+          "_key": "nyu-m4",
+          "body": [
+            {
+              "_key": "nyu-m4-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "nyu-m4-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "I became lead TA for Computer Architecture, guiding all 160 students through setting up and troubleshooting their Verilog and x86 environments. I also became a TA for Intro to Computer Science, teaching about 200 students Linux workflows, shell commands, and basic scripting."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_key": "nyu-m4-p2",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "nyu-m4-p2-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Outside the classroom, I was an active member of the National Society of Black Engineers (NSBE), and in my senior year I served on its e-board as Senator, representing my peers at the chapter and national level."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "Senior year"
+        },
+        {
+          "_key": "nyu-m5",
+          "body": [
+            {
+              "_key": "nyu-m5-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "nyu-m5-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "My experience as a TA is what helped me land an internship at AWS."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "Next"
+        }
+      ],
+      "navLabel": "NYU",
+      "order": 20,
+      "title": "NYU"
+    },
+    {
+      "anchor": "aws",
+      "dateRange": "2023 – 2026",
+      "icon": {
+        "builtIn": "aws"
+      },
+      "id": "experience-aws",
+      "moments": [
+        {
+          "_key": "aws-m1",
+          "body": [
+            {
+              "_key": "aws-m1-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aws-m1-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "I started with a summer internship on Wickr's Voice and Video team. Wickr was an encrypted messaging startup that AWS had acquired and was integrating with native Amazon infrastructure."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            },
+            {
+              "_key": "aws-m1-p2",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aws-m1-p2-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "My project centered on operational excellence: porting older dashboards built in Grafana and Prometheus to native AWS CloudWatch, and improving the service's architecture documentation. It ended with a return offer."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "Internship"
+        },
+        {
+          "_key": "aws-m2",
+          "body": [
+            {
+              "_key": "aws-m2-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aws-m2-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "I came back full time as a Software Development Engineer. Some of what I worked on:"
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "2023",
+          "list": [
+            "Led backend design and implementation of multi-region routing for a previously single-region service, defining API contracts and data flows to support region-aware traffic.",
+            "Strengthened service reliability by extending canaries and designing escalation workflows, reducing customer notification time to about 45 minutes."
+          ]
+        },
+        {
+          "_key": "aws-m3",
+          "body": [
+            {
+              "_key": "aws-m3-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aws-m3-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "In September 2025, I was promoted to Software Development Engineer II (L5)."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "Promotion"
+        },
+        {
+          "_key": "aws-m4",
+          "body": [
+            {
+              "_key": "aws-m4-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aws-m4-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "AWS gave me strong fundamentals. For what came next, I wanted more ownership on a smaller, faster team, and that brought me to Boston."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "2026"
+        }
+      ],
+      "navLabel": "AWS",
+      "order": 30,
+      "title": "AWS Wickr"
+    },
+    {
+      "anchor": "asi",
+      "dateRange": "2026 – Present",
+      "icon": {
+        "builtIn": "asi"
+      },
+      "id": "experience-asi",
+      "moments": [
+        {
+          "_key": "asi-m1",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "asi-1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "asi-1-s0",
+                  "text": "When looking for my next opportunity, I wanted to focus on a product I could genuinely believe in. Something I could talk confidently about and that my mom could understand. That is what drew me to Air Space Intelligence. We create software that directly influences real-world operational decisions, not just internal business workflows. The consequences of a bad decision aren't abstract: aircraft get delayed, fuel gets wasted, and large operations get disrupted.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "asi-2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "asi-2-s0",
+                  "text": "I work on NITMRE GEO, a situational awareness application for Air Force personnel. Most of my features have been around cueing and notifications: alerting people when a flight may be heading into adverse conditions.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "asi-3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "asi-3-s0",
+                  "text": "ASI has given me a fast-paced environment where I can take ownership, drive development, and propose my own ideas as features that often make it to production.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "label": "Now"
+        }
+      ],
+      "navLabel": "ASI",
+      "order": 40,
+      "title": "Air Space Intelligence"
+    },
+    {
+      "anchor": "aska-awards",
+      "dateRange": "2023 – Present",
+      "icon": {
+        "builtIn": "vps"
+      },
+      "id": "experience-aska-awards",
+      "moments": [
+        {
+          "_key": "aska-awards-m1",
+          "body": [
+            {
+              "_key": "aska-awards-m1-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aska-awards-m1-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "My connection to Villa Primary School started in 2016, when I volunteered there as a student."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "2016"
+        },
+        {
+          "_key": "aska-awards-m2",
+          "body": [
+            {
+              "_key": "aska-awards-m2-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aska-awards-m2-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Once I had a job, I realized how much of a difference I could make by giving back to my community. In 2023 I started the Aska Awards for the top student in each subject at Villa Primary."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "2023"
+        },
+        {
+          "_key": "aska-awards-m3",
+          "body": [
+            {
+              "_key": "aska-awards-m3-p1",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "aska-awards-m3-p1-s1",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "Other people have followed my lead, and the awards now have multiple individual and corporate sponsors."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "label": "Since then"
+        }
+      ],
+      "navLabel": "Aska Awards",
+      "order": 50,
+      "title": "The Aska Awards"
+    }
+  ],
+  "media": [
+    {
+      "chapter": "experience-aws",
+      "id": "media-1",
+      "thumbnail": {
+        "src": "/content/image-71989402ac4e50a134bfdf7f86f165a70f0ba1df-599x800-jpg.jpg"
+      },
+      "order": 10,
+      "url": "https://www.linkedin.com/posts/jamiechbrown_definetomorrow-amazonatprinceton-hackprinceton2025-activity-7393696464054673408-OTfE",
+      "title": "Amazon at HackPrinceton 2025",
+      "preview": {
+        "title": "#definetomorrow #amazonatprinceton #hackprinceton2025 | Jamie Brown, MBA | 17 comments",
+        "description": "💻 ✨ Amazon x HackPrinceton 2025 is a wrap! 💻 ✨\n\nWhat an incredible week at Princeton University! Started with 100 coffee chats and engaging panel sessions with NSBE and Women in CS chapters, culminating in an amazing HackPrinceton weekend where Amazon's AGI Lab sponsored the AI Agent track.\n\nHighlights: \n• Hands-on Nova Act SDK workshop demonstrating the full AI agent lifecycle from training to deployment at scale \n• Technical mentorship from AGI Lab's Members of Technical Staff Vibhaalakshmi Sivaraman ('17) and Meiqi Sun (double duty as judge), and Karthikeyan Rajendran ('14)\n• Live demo and career fair\n\nCongratulations to our winning teams: \n🥇 ViralWave - An AI-powered content creation platform that transforms trending social media insights into viral content using Nova Act for orchestration\n🥈 Cropit - Leveraging Amazon Nova and AI-powered analytics, this AgriTech platform combines real-world farming data to maximize profitability through regenerative agriculture\n🥉 MindPad (Best Overall Hack!)- An innovative EdTech platform combining advanced computer vision and AI to revolutionize learning through gesture recognition and voice interaction. Think: your personalized professor \n\nSpecial thanks as always to Princeton's Center for Career Development (Seeta Hayban, Kyle Nicole Deveza) for coordinating our coffee chats and panel events - your partnership made these meaningful connections possible. 🤝Kudos to Ayomide Adekoya, Khadija Ndiaye, and Ava Fonss for moderating the panels.\n\nAnd shoutout to our amazing team: Rusik Mundhe ('06), Christina Healy ('14), Shami Siddique, Gabrielle Green, Michael Hoggard, Vitaut Gurskiy, and Jerry Aska for making this our largest Princeton engagement yet!\n\nWe can't wait to see what these bright minds will #definetomorrow! #AmazonatPrinceton #HackPrinceton2025 | 17 comments on LinkedIn",
+        "siteName": "LinkedIn"
+      }
+    },
+    {
+      "chapter": "experience-aws",
+      "id": "media-2",
+      "thumbnail": {
+        "src": "/content/image-ec8b93d59919dbd813d744f54f3104fbbad9b907-800x744-jpg.jpg"
+      },
+      "order": 20,
+      "url": "https://www.linkedin.com/posts/kevingonzalez-tech_perscholas-tribaja-aws-activity-7344404515648888835-yKN-",
+      "title": "Pathways into Tech panel",
+      "preview": {
+        "title": "#perscholas #tribaja #aws | Kevin Gonzalez | 12 comments",
+        "description": "Had the opportunity to speak on the Pathways into Tech panel last week at the Diversitech’s Juneteenth event.\n\nI talked a bit about my journey into tech after completing the AWS re/Start Bootcamp and had the chance to connect with people who are either just getting started or looking to move into new areas of tech. Great experience all around. \n\nThank you to Per Scholas, AWS, Tribaja, and everyone else who helped make the event happen.\n\n#PerScholas #Tribaja #AWS | 12 comments on LinkedIn",
+        "siteName": "LinkedIn"
+      }
+    },
+    {
+      "chapter": "experience-nyu",
+      "id": "media-4",
+      "thumbnail": {
+        "src": "/content/image-7506ec49e7c7df392014f317c91437001646ad3f-800x533-jpg.jpg"
+      },
+      "order": 40,
+      "url": "https://meet.nyu.edu/academics/nyu-vip-working-with-daimler-to-drive-innovation/",
+      "preview": {
+        "title": "NYU VIP: Working with Daimler to Drive Innovation",
+        "description": "Students in this NYU VIP are working with Daimler Truck North America to reinvent a vital tool in vehicle manufacturing.",
+        "siteName": "MEET NYU"
+      }
+    },
+    {
+      "chapter": "experience-nyu",
+      "id": "media-7",
+      "order": 45,
+      "url": "https://nyunews.com/news/2023/04/18/tandon-graduates-petition-successful/",
+      "preview": {
+        "title": "Tandon relents, students to walk at graduation - Washington Square News",
+        "description": "NYU’s Tandon School of Engineering reversed changes to its graduation ceremony that would have eliminated the traditional walk across stage to save time.",
+        "siteName": "Washington Square News"
+      }
+    },
+    {
+      "chapter": "experience-st-anthonys",
+      "id": "media-8",
+      "order": 55,
+      "thumbnail": {
+        "src": "/content/image-aa5502181e318a1e0182f2080857a5b3c27fde4f-1200x675-png.png"
+      },
+      "url": "https://voxatl.org/voices-antigua-teens/",
+      "preview": {
+        "title": "Voices of Antigua: Teens Open Up About Life In The West Indies - VOX ATL",
+        "description": "From pop culture to sports, I was able to connect with my peers while living abroad and share the voices of three new friends.",
+        "siteName": "VOX ATL"
+      }
+    },
+    {
+      "chapter": "experience-st-anthonys",
+      "id": "media-6",
+      "order": 60,
+      "thumbnail": {
+        "src": "/content/image-719881e3fc834e27735eb430cfad01fb16b8655f-671x377-jpg.jpg"
+      },
+      "url": "https://antiguanewsroom.com/st-anthonys-secondary-student-off-to-spice/",
+      "preview": {
+        "title": "St. Anthony's Secondary student off to SPISE - Antigua News Room",
+        "description": "Since its inception in 2012, the Caribbean Science Foundation (CSF) has been offering the Student Programme for Innovation in Science and Engineering (SPISE) to Caribbean high-school students who are gifted in Science, Technology, Engineering and Mathematics (STEM).   The objective of this programme is to afford candidates the opportunity to study and further explore […]",
+        "siteName": "Antigua News Room"
+      }
+    },
+    {
+      "chapter": "experience-st-anthonys",
+      "id": "media-9",
+      "order": 70,
+      "publication": "Antigua News Room",
+      "thumbnail": {
+        "src": "/content/image-f16bea089157946c7719732e9f84d377249f053d-1200x675-png.png"
+      },
+      "title": "Named a 2018 Proxime Scholarship recipient",
+      "url": "https://antiguanewsroom.com/shamara-jada-yearwood-is-2018-island-scholar/"
+    }
+  ],
+  "about": {
+    "heading": "About me",
+    "seoDescription": "Learn about Jerry Aska's journey from teaching in Antigua to engineering at Air Space Intelligence in Boston, including his passion for education, chess, and community impact.",
+    "seoTitle": "About",
+    "story": [
+      {
+        "_type": "block",
+        "_key": "story-1",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-1-s0",
+            "text": "Antigua",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-2",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "story-2-l1",
+            "_type": "link",
+            "href": "https://2700chess.com/players/23800038-jerry-aska"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-2-s0",
+            "text": "I was born in Antigua. I got into chess in 2011 when I started at St. Anthony's, or SASS. In 2018 I became national champion and got to play in the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "story-2-s1",
+            "text": "Batumi Chess Olympiad",
+            "marks": [
+              "story-2-l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "story-2-s2",
+            "text": ". I also helped organize tournaments back home, everything from designing the flyers to figuring out the rules.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-3-s0",
+            "text": "After I graduated, I took a gap year and went right back to SASS, this time as a teacher. I saw students looking to me for inspiration and building their personality around mine, and it shook me. I was still trying to find myself. These kids were barely younger than me, and it made me realize I barely knew who I was. I was looking at other people to build my personality too.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-4-s0",
+            "text": "So I decided to go study somewhere I could meet a lot of different personalities and find myself.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-5",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-5-s0",
+            "text": "Brooklyn",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-6",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "story-6-l1",
+            "_type": "link",
+            "href": "/experience/#nyu"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-6-s0",
+            "text": "That ended up being ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "story-6-s1",
+            "text": "NYU",
+            "marks": [
+              "story-6-l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "story-6-s2",
+            "text": ". I moved to Brooklyn in 2019 to study computer engineering, and I ended up teaching there too, as a TA from sophomore year on.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "story-7-l1",
+            "_type": "link",
+            "href": "/experience/#aska-awards"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-7-s0",
+            "text": "When I got a job, I realized how much of a difference I could make by giving back to my community. So in 2023 I started the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "story-7-s1",
+            "text": "Aska Awards",
+            "marks": [
+              "story-7-l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "story-7-s2",
+            "text": " for the top student in each subject at Villa Primary, where I volunteered back in 2016. Since then other people have followed, and now the awards have individual and corporate sponsors. It's crazy the impact that had.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-8-s0",
+            "text": "I moved to Jersey City in 2024 and got into rock climbing in 2025. I'm not very good at it tbh.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-9",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-9-s0",
+            "text": "Boston",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "story-10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "story-10-l1",
+            "_type": "link",
+            "href": "https://walls.dance/@challen_jerr"
+          },
+          {
+            "_key": "story-10-l3",
+            "_type": "link",
+            "href": "https://www.chess.com/member/KrisAska1412"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "story-10-s0",
+            "text": "I moved to Boston in 2026 and got into line dancing at McCarthy's Pub. Now it's ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "story-10-s1",
+            "text": "most of my week",
+            "marks": [
+              "story-10-l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "story-10-s2",
+            "text": ". I still play ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "story-10-s3",
+            "text": "chess",
+            "marks": [
+              "story-10-l3"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "story-10-s4",
+            "text": ", and some Pokémon GO.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "poems": [
+    {
+      "id": "poem-shirt",
+      "note": "Growing up, my grandma had a lot of rules I thought were weird. Like I had to learn how to hand wash my clothes before I was allowed to use the washing machine. She was just trying to prep me for life the best ways she knew how. This poem is me reminiscing on the things my grandma has taught me, not just the physical skillset she shared but also the mental fortitude she encouraged.",
+      "order": 10,
+      "shape": "shirt",
+      "text": "A single                                                  household,\nmom is                                                      troubled,\ngrandma will help                                    out. The skills I’ve\ngained, all in my brain,                            thanks to grandma no\ndoubt. Taught me to clean; laundry machine for some reason was\nbanned. Cause grandma thought, I should wash cloth, but first I learn by\nhand. Taught me the lesson of confession: thou shalt tell no lies. Taught me\nof fear, she made it clear, respect my mom or die. But she was nice. We played with\ndice. She always let me win. But have no doubt, I called her out, for lying is a sin.\nSaid we        were broke, it was a joke, my grandmother       is funny.\nThink         she regrets? She gets upset when I worry             for\nmoney. She loves to walk, she loves to talk,\nshe’s such a social person. She’s full of care,\nshe’s fair and square, I’m proud to be her\ngrandson   She is so sweet to all she meets.\nA lesson learnt for life.  Taught me to read.\nStill won’t believe I used to say \"kuh-nife\".\nWhen life gets down, get off the ground,\nI go, I wash the shirt Because I know, grand-\nma would no like see me slinging dirt",
+      "title": "I Wash the Shirt"
+    },
+    {
+      "id": "poem-bird",
+      "note": "In recent years, my grandpa has become quite the storyteller. I don't see him as often as I once did, and now most times I visit he shares a random story from his past. This was a funny story about a petty grievance he's held for over 60 years by now. It makes me wonder what stories I'll be sharing with my grandkids 60 years from now.",
+      "order": 20,
+      "text": "Got his first job. Ended the hunt.\nDriving the forklift. Merely a grunt.\nJust two weeks in, there was a strike.\nHe tried to work, was told “take a hike”.\n\nPoor grandpa Arnold; did as was told.\nNew to the job; dared not be bold.\nHeeded the words of 'reliable' seniors,\nJust to be stuck tragic inbetweener.\n\nOff in the background: a grin and a snarl\nThe head man’s head henchman. The fiend Harold Charles.\nTo quell this grand strike, he was made a buffer.\nFor it was his mission to make workers suffer.\n\nHarold had a plan, and friends in high places\nWas sneaky, conniving, and had many faces\nBig Papa Bird, was advancing the nation\nBy giving out land, that was once plantation\n\nThe strike was well over, Nel could live his life.\nStill finding himself, as he found his wife.\nThen mom called him up for something she heard.\nYoung men can get land, go find Papa Bird.\n\nArnold was excited, a thing he could own.\nA nice piece of land, he could build a home.\nWhen it was his turn, and his name was called.\nFiend Charles stepped up to deliver his scald.\n\nThe fiend said \"Not him. He was one of the strikers\"\nGrandpa said \"No, no, I was one of the hikers\"\nBut Bird didn't care \"Ya hear what comrade say\"\nArnold got no land. He was sent away.\n\nBut story's not over, there's still more to go\nCause to win next election, Bird needs every Joe.\nBird came to his house on his campaign roam\n\"I am not your comrade. Get out of my home\"",
+      "title": "Big Bad Bird",
+      "photos": [
+        {
+          "_key": "pan",
+          "alt": "Grandpa playing the steel pan",
+          "src": "/content/grandpa-steel-pan.jpg",
+          "width": 303,
+          "height": 404
+        },
+        {
+          "_key": "cake",
+          "alt": "Grandpa cutting a cake",
+          "src": "/content/grandpa-cake.jpg",
+          "width": 299,
+          "height": 399
+        },
+        {
+          "_key": "bench",
+          "alt": "Grandpa stretched out on a bench",
+          "src": "/content/grandpa-bench.jpg",
+          "width": 297,
+          "height": 396
+        }
+      ],
+      "credit": "Photos of my grandpa, taken by me"
+    },
+    {
+      "id": "poem-lost",
+      "note": "Comp Arch was one of my favorite courses in university. I actually became lead TA for this course by the time I left NYU. But there was one lecture early on where it almost felt like the professor was just teaching us vocabulary words. At some point I started googling the ASCII code for the word 'Lost' and ended up writing this poem mid lecture.",
+      "order": 30,
+      "text": "I work with computers every day. Trust me they make no sense!\nA small, little, shiny box with knowledge to dispense\n\nFirst click a mouse, then press a key\nThe little black box becomes so pretty.\n\nI sit in my class; lost as all hell\nAs my professor lectures about Intel\n\nConductors and semiconductors, converters, and transistors,\nFlip flops, Macros, Ports, Pins, Resistors, Registers,\n\nWhat even is a transistor? I still don't know\nI swear I heard that word once ages ago.\n\nI sit in my class; this class is such a bore\nI'm 4c6f7374.",
+      "title": "Lost",
+      "credit": "Diagram: 101 Computing",
+      "photos": [
+        {
+          "_key": "circuit",
+          "alt": "Logic diagram of an arithmetic logic unit",
+          "src": "/content/circuit.png",
+          "width": 1108,
+          "height": 597
+        }
+      ],
+      "widePhotos": true
+    },
+    {
+      "id": "poem-bot",
+      "note": "This poem was written to vent my frustration with scalpers in the early 2020s. Scalping became such a big deal that companies put in place all these weird checks and balances to give humans a fighting chance at getting the latest designs. I tried joining with multiple devices. One of them got a really good spot in line. Then I don't know if it was a skill issue on my part, or if the New Balance servers were being overwhelmed, but I somehow failed captchas like 3 times in a row and the shoe was out of stock by the time they let me in. I was very mad and wrote this poem.",
+      "order": 40,
+      "text": "When Wenwen wanted help\nThe choice to make was clear\nI must help Wenwen get\nSome new New Balance gear\n\nI had one simple goal:\nA task to beat the clock.\nTo get a pair of shoes\nBefore they're out of stock.\n\nHad to pass a test\nTo prove I'm not a bot.\nI thought that I was human,\nBut captcha says I'm not\n\nIt showed me many pictures\nI pressed the ship and bus\nI must have messed it up\nMy eyes are not to trust\n\nI’ve waited for an hour\nWenwen’s been waiting years\nNot much have I invested\nYet we are both in tears\n\nI tried to get the shoes\nBut now they're out of stock.\nGo fuck yourself New Balance.\nYou can suck my cock.",
+      "title": "I am not a Bot",
+      "credit": "Photos: New Balance",
+      "photos": [
+        {
+          "_key": "shoe143",
+          "alt": "White and orange New Balance 550, side view",
+          "src": "/content/shoe-143.jpg",
+          "width": 440,
+          "height": 440
+        },
+        {
+          "_key": "shoe147",
+          "alt": "The shoe at an angle",
+          "src": "/content/shoe-147.jpg",
+          "width": 440,
+          "height": 440
+        },
+        {
+          "_key": "shoe146",
+          "alt": "The other side of the shoe",
+          "src": "/content/shoe-146.jpg",
+          "width": 440,
+          "height": 440
+        },
+        {
+          "_key": "shoe144",
+          "alt": "The shoe from above",
+          "src": "/content/shoe-144.jpg",
+          "width": 440,
+          "height": 440
+        },
+        {
+          "_key": "shoe145",
+          "alt": "The sole of the shoe",
+          "src": "/content/shoe-145.jpg",
+          "width": 440,
+          "height": 440
+        }
+      ]
+    },
+    {
+      "id": "poem-palladium",
+      "title": "Palladium Punch",
+      "order": 50,
+      "text": "It's mid semester; worries fester. Time to take a break.\nI'm in a mood, requires food, but I don't want to make.\n\nNYU Eats! They’ve got some treats! I crave for their cuisine\nNo, that’s a lie, don’t ask me why. I don’t want to be mean\n\nPalladium, it feels so dumb, I heard they once had rats.\n'Twas months ago, but I don't know. Maybe I bring some cats!\n\nA bustling room; A busy mood; a Sunday morning brunch.\nIt's afternoon just one more spoonful, chew and chew and crunch.\n\nGot my dessert all on my shirt, a stain in a big spot\nBut I don’t care about some smear, I swear, I fuck you not.",
+      "credit": "Art: Creazilla and NYU Eats",
+      "photos": [
+        {
+          "_key": "boxer",
+          "alt": "A boxer hitting a punching bag labeled NYU Eats",
+          "src": "/content/boxer.png",
+          "width": 898,
+          "height": 987
+        }
+      ],
+      "note": "Some friends and I would get Sunday brunch maybe once a month at one of the NYU dining halls. This was at the peak of me writing multiple poems a week for my Machines Made of Words course. By this point, my friends and I would have fun with it and they would add some challenge to my poem of the week. For this week's challenge, they made up the final line of my poem and I had to come up with the rest. I had a lot of fun with this one making references to rumors I had heard about the dining hall (Palladium)."
+    },
+    {
+      "id": "poem-god",
+      "title": "If I were a god",
+      "order": 60,
+      "text": "I would mess with my people\nTreat them like sims\nThey would worship a seagull\n\nIf I were a god\nMy world would make zero sense\nTo give the folks\nAnxiety and suspense\n\nI'm not a good god\nI would make my job a joke\nYet give them hope\nAs my name, they would invoke\n\nI am a great god\nBut only by my standards\nFrogs would go quack\nAnd no one would dare slander\n\nIf you made me god\nThe main dish would be some fre\nsh avocado\nSimple-ly because I can",
+      "credit": "Art: Creazilla",
+      "photos": [
+        {
+          "_key": "blue",
+          "alt": "Seagull with its wings spread",
+          "src": "/content/gull-blue.png",
+          "width": 593,
+          "height": 316
+        },
+        {
+          "_key": "pair",
+          "alt": "Two cartoon seagulls",
+          "src": "/content/gull-pair.png",
+          "width": 627,
+          "height": 374
+        },
+        {
+          "_key": "grey",
+          "alt": "Seagull gliding",
+          "src": "/content/gull-grey.png",
+          "width": 622,
+          "height": 368
+        },
+        {
+          "_key": "standing",
+          "alt": "Seagull standing",
+          "src": "/content/gull-standing.png",
+          "width": 414,
+          "height": 388
+        }
+      ],
+      "note": "This poem was made in response to a conversation I had with some friends about what God might be like. We discussed what we maybe would do in their place, then realized, games like The Sims kinda give us a glance into how we would act as a deity. I was really into The Sims FreePlay on mobile at the time and thought about all the wacky things I would have my Sims do. This poem leaned into the absurdity of it all."
+    }
+  ]
+}

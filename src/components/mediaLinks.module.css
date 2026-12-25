@@ -1,0 +1,64 @@
+.media {
+  margin-top: 24px;
+}
+
+.heading {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.media ul {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.media a {
+  background: var(--card-fill);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.media a:hover {
+  border-color: var(--accent);
+}
+
+.media img {
+  display: block;
+  flex: none;
+  min-height: 96px;
+  object-fit: cover;
+  width: 104px;
+}
+
+.text {
+  align-self: center;
+  min-width: 0;
+  padding: 10px 14px;
+}
+
+.source {
+  color: var(--accent);
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.title {
+  display: -webkit-box;
+  font-size: 16px;
+  line-height: 1.35;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

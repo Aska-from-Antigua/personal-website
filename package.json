@@ -10,29 +10,26 @@
   "scripts": {
     "dev": "gatsby develop",
     "build": "gatsby build",
+    "build:saved": "CONTENT_SOURCE=saved gatsby build",
+    "content:refresh": "node scripts/refresh-content.js",
     "clean": "gatsby clean",
     "lint": "eslint src --ext .js,.jsx",
     "lint:fix": "eslint src --ext .js,.jsx --fix",
     "test:unit": "jest",
     "test:update": "jest --updateSnapshot",
-    "test": "npm run lint && npm run build && npm run test:unit",
-    "perf": "bash scripts/perf.sh",
-    "release": "npm run clean && npm test && npm run perf",
+    "test": "npm run lint && npm run build:saved && npm run test:unit",
     "prepare": "husky"
   },
   "dependencies": {
-    "axios": "^1.13.2",
+    "@portabletext/react": "^4.0.3",
+    "axios": "^1.23.0",
+    "dotenv": "^16.6.1",
     "gatsby": "^5.13.5",
-    "gatsby-plugin-image": "^3.13.1",
     "gatsby-plugin-manifest": "^5.15.0",
-    "gatsby-plugin-sharp": "^5.13.1",
     "gatsby-plugin-sitemap": "^6.15.0",
-    "gatsby-source-filesystem": "^5.13.1",
-    "gatsby-transformer-sharp": "^5.13.1",
     "node-html-parser": "^7.0.1",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^5.5.0"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@babel/core": "^7.28.5",
@@ -44,11 +41,10 @@
     "eslint": "^7.32.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^4.6.2",
+    "groq-js": "^1.30.3",
     "husky": "^9.1.7",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.2.0",
-    "jest-environment-node": "^30.2.0",
-    "lighthouse": "^13.0.1",
-    "purgecss": "^7.0.2"
+    "jest-environment-node": "^30.2.0"
   }
 }

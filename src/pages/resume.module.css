@@ -1,148 +1,93 @@
-.resumeContainer {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 8rem 1.25rem 10rem;
+.frame {
+  background: #1b1f2e;
+  border: 2.5px solid var(--card-stroke);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  margin: -24px auto 0;
+  max-width: 880px;
+  overflow: hidden;
 }
 
-/* Crisp dark surfaces: remove blur + increase contrast */
-.hero {
-  padding: 1.75rem 1.5rem;
-  border-radius: 16px;
-  background: #0f172a; /* solid surface */
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+.strip {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  padding: 2px 10px 2px 22px;
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(2rem, 3vw, 2.5rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.subtitle {
-  margin: 0.75rem 0 0;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  opacity: 0.9;
-  max-width: 70ch;
-}
-
-.ctaRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.primaryButton,
-.secondaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 1rem;
-  border-radius: 12px;
-  text-decoration: none;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease,
-    box-shadow 140ms ease;
+  line-height: 1;
+  margin: 0 auto 0 0;
 }
 
-/* Strong, decisive accent */
-.primaryButton {
-  background: #6366f1;
-  color: #ffffff;
-  border: 1px solid rgba(99, 102, 241, 0.55);
-  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.18);
+.action {
+  border-radius: 12px;
+  color: inherit;
+  display: block;
+  padding: 11px;
 }
 
-.secondaryButton {
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+.action:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
-.primaryButton:hover,
-.secondaryButton:hover {
-  transform: translateY(-1px);
+.action svg {
+  display: block;
+  fill: none;
+  height: 22px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 22px;
 }
 
-.primaryButton:hover {
-  border-color: rgba(99, 102, 241, 0.8);
-  box-shadow: 0 10px 22px rgba(99, 102, 241, 0.24);
+.viewer {
+  /* The shape of a letter page, so the whole resume shows without its own scrollbar. */
+  aspect-ratio: 8.5 / 11;
+  background: #fff;
+  overflow: hidden;
+  position: relative;
 }
 
-.secondaryButton:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
+/* Slightly larger than its frame, to crop the dark edge browsers draw around a PDF. */
+.viewer object {
+  height: calc(100% + 22px);
+  left: -8px;
+  position: absolute;
+  top: -6px;
+  width: calc(100% + 16px);
 }
 
-.primaryButton:active,
-.secondaryButton:active {
-  transform: translateY(0px);
+.viewerFallback {
+  color: #123c70;
+  padding: 28px;
+  text-align: center;
 }
 
-.section {
-  margin-top: 2rem;
-  padding-top: 0.25rem;
+.frame .phoneLink {
+  background: #fff;
+  color: #123c70;
+  display: none;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 56px 20px;
+  text-align: center;
 }
 
-.sectionTitle {
-  margin: 0 0 0.75rem;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
-}
-
-.highlights {
-  margin: 0;
-  padding-left: 1.25rem;
-  line-height: 1.65;
-  opacity: 0.95;
-}
-
-.highlights li + li {
-  margin-top: 0.5rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-/* Match hero surface so the page feels unified */
-.card {
-  padding: 1rem 1rem;
-  border-radius: 16px;
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.card h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
-}
-
-.card p {
-  margin: 0;
-  line-height: 1.55;
-  opacity: 0.9;
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .resumeContainer {
-    padding: 7rem 1rem 8rem;
+/* A phone, upright or on its side. Keep in step with resumeLink.js. */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  .frame {
+    margin-top: 0;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .viewer {
+    display: none;
   }
 
-  .hero {
-    padding: 1.5rem 1.25rem;
+  .frame .phoneLink {
+    display: block;
   }
 }

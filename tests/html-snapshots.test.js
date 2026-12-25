@@ -15,7 +15,8 @@ const PAGES = [
   '404.html',
   'about/index.html',
   'resume/index.html',
-  'media/index.html',
+  'experience/index.html',
+  'poems/index.html',
 ]
 
 /**
@@ -65,7 +66,7 @@ describe('HTML Snapshots', () => {
   test('index.html contains hero section', () => {
     const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8')
     expect(html).toContain('Jerry Aska')
-    expect(html).toContain('Software Development Engineer')
+    expect(html).toContain('Engineer at Air Space Intelligence')
   })
 
   test('about page contains content', () => {
@@ -77,6 +78,13 @@ describe('HTML Snapshots', () => {
     PAGES.forEach((page) => {
       const html = fs.readFileSync(path.join(publicDir, page), 'utf8')
       expect(html).toMatch(/<link[^>]*rel="canonical"/)
+    })
+  })
+
+  test('no page contains null characters', () => {
+    PAGES.forEach((page) => {
+      const html = fs.readFileSync(path.join(publicDir, page), 'utf8')
+      expect(html).not.toContain('\0')
     })
   })
 

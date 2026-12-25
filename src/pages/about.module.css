@@ -1,89 +1,65 @@
-.aboutContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 1200px;
-  margin: 8rem auto 4rem;
-  padding: var(--spacing-2xl) var(--spacing-lg);
-  background: var(--bg-secondary);
-  backdrop-filter: blur(10px);
-  border-radius: 24px;
-  border: 1px solid var(--border-primary);
-  box-shadow: var(--shadow-lg);
-}
+/* A light personal magazine, in the site's own card style. */
 
-.aboutText {
-  max-width: 900px;
-  color: var(--text-muted);
-}
+/* The story: one column of text. */
 
-.aboutText h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: var(--spacing-lg);
-  text-align: center;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.aboutText p {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-  color: var(--text-secondary);
+.story {
+  font-size: 19px;
   font-weight: 400;
-  text-align: left;
+  line-height: 1.7;
+  margin: 40px auto 0;
+  max-width: 780px;
+  padding: 52px;
 }
 
-@media (max-width: 768px) {
-  .aboutContainer {
-    margin: 7rem 1rem 6rem;
-    padding: 2rem 1.5rem;
-  }
-
-  .aboutText h2 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .aboutText p {
-    font-size: 0.95rem;
-    margin-bottom: 1.25rem;
-  }
+.story:hover {
+  transform: none;
 }
 
-.divider {
-  width: 60px;
-  height: 3px;
-  background: var(--gradient-primary);
-  margin: 2.5rem auto;
-  border-radius: 2px;
+.story > p {
+  margin: 0 0 20px;
 }
 
-.pullQuote {
-  font-size: 1.3rem;
-  font-weight: 500;
-  font-style: italic;
-  color: var(--text-primary);
-  margin: 2.5rem 0;
-  padding: 1.5rem var(--spacing-lg);
-  border-left: 4px solid var(--color-primary);
-  background: var(--bg-secondary);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  line-height: 1.6;
+.story h2 {
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 44px 0 14px;
 }
 
-@media (max-width: 768px) {
-  .divider {
-    width: 40px;
-    margin: 2rem auto;
-  }
+.story h2:first-child {
+  margin-top: 0;
+}
 
-  .pullQuote {
-    font-size: 1.1rem;
-    padding: 1.25rem 1.5rem;
-    margin: 2rem 0;
+.story figure {
+  margin: 32px 0;
+}
+
+.story figure img {
+  border-radius: 14px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.story figcaption {
+  color: var(--soft);
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.closing {
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 600;
+  margin: 56px auto 0;
+  max-width: 720px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .story {
+    font-size: 18px;
+    padding: 28px 22px;
   }
 }
