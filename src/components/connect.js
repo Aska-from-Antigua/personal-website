@@ -8,13 +8,13 @@ import { connect, pill, pills, primary } from './layout.module.css'
  */
 const Connect = ({ side, title, children }) => {
   const links = useProfile().socialLinks?.filter((link) => !link.side || link.side === side)
-  if (!links?.length) return null
+  if (!links?.length && !children) return null
 
   return (
     <section id="contact" className={connect} aria-labelledby="contact-title">
       <h2 id="contact-title">{title}</h2>
       <ul className={pills}>
-        {links.map((link) => (
+        {links?.map((link) => (
           <li key={link.url}>
             <a className={link.url.startsWith('mailto:') ? `${pill} ${primary}` : pill} href={link.url}>{link.label}</a>
           </li>

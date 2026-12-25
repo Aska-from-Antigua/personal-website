@@ -81,6 +81,13 @@ describe('HTML Snapshots', () => {
     })
   })
 
+  test('no page contains null characters', () => {
+    PAGES.forEach((page) => {
+      const html = fs.readFileSync(path.join(publicDir, page), 'utf8')
+      expect(html).not.toContain('\0')
+    })
+  })
+
   test('all pages have meta descriptions', () => {
     PAGES.forEach((page) => {
       const html = fs.readFileSync(path.join(publicDir, page), 'utf8')

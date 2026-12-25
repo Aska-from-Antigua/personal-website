@@ -77,7 +77,8 @@
   text-align: center;
 }
 
-@media (max-width: 600px) {
+/* A phone, upright or on its side. Keep in step with resumeLink.js. */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
   .frame {
     margin-top: 0;
   }
