@@ -729,10 +729,15 @@ gl_FragColor=vec4(c,1.);}`
 
 export const query = graphql`
   query {
+    site {
+      siteMetadata { siteUrl }
+    }
     contentProfile {
       name
+      tagline
       workPhoto { src alt }
       funPhoto { src alt }
+      socialLinks { url side }
     }
     allContentCaption(sort: { position: ASC }) {
       nodes {
@@ -749,8 +754,25 @@ export const query = graphql`
   }
 `
 
-export const Head = () => (
-  <Seo pathname="/" />
+// Tells search engines who the site is about, and which work profiles are the same person.
+const personJson = ({ site, contentProfile: { name, tagline, workPhoto, socialLinks } }) => {
+  const { siteUrl } = site.siteMetadata
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name,
+    description: tagline || undefined,
+    url: siteUrl,
+    image: workPhoto ? new URL(workPhoto.src, siteUrl).href : undefined,
+    sameAs: (socialLinks || []).filter(({ url, side }) => side !== 'fun' && /^https?:/.test(url)).map(({ url }) => url),
+  }).replace(/</g, '\\u003c') // So that no text can close the script tag.
+}
+
+export const Head = ({ data }) => (
+  <>
+    <Seo pathname="/" />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJson(data) }} />
+  </>
 )
 
 export default IndexPage
