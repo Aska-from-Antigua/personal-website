@@ -1,24 +1,5 @@
 /* A light personal magazine, in the site's own card style. */
 
-.section {
-  margin: 0 auto;
-  max-width: 900px;
-  scroll-margin-top: 24px;
-}
-
-.story + .section,
-.section + .section {
-  margin-top: 88px;
-}
-
-.sectionTitle {
-  font-size: clamp(34px, 5.5vw, 56px);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin: 0 0 36px;
-}
-
 /* The story: one column of text. */
 
 .story {
@@ -67,135 +48,6 @@
   margin-top: 8px;
 }
 
-/* Favorites: a row of covers per category, scrolling sideways. */
-
-.row + .row {
-  margin-top: 36px;
-}
-
-.row h3 {
-  font-size: 22px;
-  font-weight: 600;
-  margin: 0 0 14px;
-}
-
-.scroller {
-  overflow-x: auto;
-  padding-bottom: 12px;
-  scroll-snap-type: x proximity;
-}
-
-.scroller ul {
-  display: flex;
-  gap: 20px;
-  list-style: none;
-  margin: 0;
-  padding: 6px 0 0;
-}
-
-/* As wide as its cover, so posters, albums and photos all keep their shape. */
-.favorite {
-  flex: none;
-  max-width: 340px;
-  min-width: 140px;
-  scroll-snap-align: start;
-  width: min-content;
-}
-
-.favorite a {
-  display: block;
-  text-decoration: none;
-}
-
-.favorite strong,
-.comment {
-  display: block;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.favorite strong {
-  font-weight: 600;
-}
-
-.comment {
-  font-size: 16px;
-  margin-top: 4px;
-}
-
-.cover {
-  border: 2.5px solid var(--card-stroke);
-  border-radius: 14px;
-  display: block;
-  height: 210px;
-  margin-bottom: 12px;
-  max-width: 340px;
-  object-fit: cover;
-  transition: transform 0.2s;
-  width: auto;
-}
-
-.favorite a:hover .cover {
-  transform: translateY(-4px);
-}
-
-.noCover {
-  align-items: center;
-  background: var(--card-fill);
-  display: flex;
-  font-size: 22px;
-  font-weight: 900;
-  justify-content: center;
-  line-height: 1.15;
-  overflow: hidden;
-  padding: 16px;
-  text-align: center;
-  width: 210px;
-}
-
-/* Rapid Fire: printed like an interview. */
-
-.interview {
-  margin: 0;
-}
-
-.interview:hover {
-  transform: none;
-}
-
-.interview > div {
-  display: grid;
-  gap: 6px 32px;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  padding: 18px 0;
-}
-
-.interview > div:first-child {
-  padding-top: 0;
-}
-
-.interview > div:last-child {
-  padding-bottom: 0;
-}
-
-.interview > div + div {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.interview dt {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.interview dd,
-.interview dd p {
-  margin: 0;
-}
-
-.interview dd p + p {
-  margin-top: 10px;
-}
-
 .closing {
   font-size: clamp(20px, 2.6vw, 26px);
   font-weight: 600;
@@ -205,17 +57,8 @@
 }
 
 @media (max-width: 760px) {
-  .story + .section,
-  .section + .section {
-    margin-top: 64px;
-  }
-
   .story {
     font-size: 18px;
     padding: 28px 22px;
-  }
-
-  .interview > div {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

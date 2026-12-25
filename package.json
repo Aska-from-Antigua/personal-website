@@ -27,16 +27,11 @@
     "axios": "^1.13.2",
     "dotenv": "^16.6.1",
     "gatsby": "^5.13.5",
-    "gatsby-plugin-image": "^3.13.1",
     "gatsby-plugin-manifest": "^5.15.0",
-    "gatsby-plugin-sharp": "^5.13.1",
     "gatsby-plugin-sitemap": "^6.15.0",
-    "gatsby-source-filesystem": "^5.13.1",
-    "gatsby-transformer-sharp": "^5.13.1",
     "node-html-parser": "^7.0.1",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^5.5.0"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@babel/core": "^7.28.5",

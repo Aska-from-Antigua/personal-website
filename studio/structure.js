@@ -42,8 +42,6 @@ export const structure = (S) => {
       captions('fun', 'Homepage: fun side'),
       S.divider(),
       single('aboutPage', 'aboutPage', 'About page'),
-      ordered('favorite', 'About: Favorites'),
-      ordered('interviewQuestion', 'About: Rapid Fire'),
       S.divider(),
       ordered('experienceChapter', 'Experience'),
       ordered('mediaItem', 'Media'),

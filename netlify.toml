@@ -2,11 +2,6 @@
 
 # Pages that became part of another one
 [[redirects]]
-  from = "/journey/*"
-  to = "/about/#my-story"
-  status = 301
-
-[[redirects]]
   from = "/media/*"
   to = "/experience/"
   status = 301

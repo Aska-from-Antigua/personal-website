@@ -11,9 +11,6 @@ module.exports = {
     description: 'Backend & infrastructure engineer focused on distributed systems, secure messaging, and reliability. Proud Antiguan. Based in Boston.',
   },
   plugins: [
-    'gatsby-plugin-image',
-    'gatsby-plugin-sharp',
-    'gatsby-transformer-sharp',
     {
       resolve: 'gatsby-plugin-manifest',
       options: {
@@ -38,14 +35,6 @@ module.exports = {
               priority: 1.0,
             }
           }
-          // Media page changes when you add new links
-          if (path === '/media/') {
-            return {
-              url: path,
-              changefreq: 'monthly',
-              priority: 0.8,
-            }
-          }
           // About and Resume change less frequently
           return {
             url: path,
@@ -53,13 +42,6 @@ module.exports = {
             priority: 0.7,
           }
         },
-      },
-    },
-    {
-      resolve: 'gatsby-source-filesystem',
-      options: {
-        name: 'images',
-        path: `${__dirname}/src/images`,
       },
     },
   ],

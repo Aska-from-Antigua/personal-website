@@ -70,21 +70,6 @@ exports.createSchemaCustomization = ({ actions }) => {
       widePhotos: Boolean
       credit: String
     }
-    type ContentFavorite implements Node @dontInfer {
-      contentId: String!
-      position: Int!
-      title: String!
-      category: String!
-      cover: ContentImage
-      comment: String
-      link: String
-    }
-    type ContentQuestion implements Node @dontInfer {
-      contentId: String!
-      position: Int!
-      question: String!
-      answer: JSON!
-    }
     type ContentAbout implements Node @dontInfer {
       heading: String
       story: JSON
@@ -119,17 +104,5 @@ exports.sourceNodes = async ({ actions, createNodeId, createContentDigest, repor
   // An item needs a title to be worth a card: its own, or the one its page advertises.
   createNodes('ContentMedia', content.media.filter((item) => item.title || item.preview))
   createNodes('ContentPoem', content.poems)
-  createNodes('ContentFavorite', content.favorites)
-  createNodes('ContentQuestion', content.questions)
   if (content.about) createNodes('ContentAbout', [content.about])
-}
-
-// Pages that became part of another one. This covers links followed inside the site; netlify.toml covers the rest.
-exports.createPages = ({ actions }) => {
-  const moved = { '/journey': '/about/#my-story', '/media': '/experience/' }
-  Object.entries(moved).forEach(([from, toPath]) => {
-    [from, `${from}/`].forEach((fromPath) => {
-      actions.createRedirect({ fromPath, toPath, isPermanent: true, redirectInBrowser: true })
-    })
-  })
 }

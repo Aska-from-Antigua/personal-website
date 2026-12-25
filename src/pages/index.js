@@ -113,7 +113,6 @@ const TRICKS = {
   hat: { ...JIG, extra: BOOTS_AND_FANS },
   suitcase: JIG,
   star: { ...BEAT, extra: STARS },
-  note: BEAT,
 }
 
 // The angle of the first icon on the ring, in degrees: straight up.

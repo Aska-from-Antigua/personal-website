@@ -136,13 +136,13 @@
       "text": "Computer Engineering at NYU, class of 2023. I was lead TA for Computer Architecture."
     },
     {
-      "ctaLabel": "Read my journey",
+      "ctaLabel": "Read my story",
       "icon": {
         "builtIn": "suitcase"
       },
       "id": "caption-suitcase",
       "label": "Suitcase: where I am from",
-      "link": "/journey/",
+      "link": "/about/#my-story",
       "order": 10,
       "side": "fun",
       "text": "Born in Antigua. Made in Brooklyn. Based in Boston."
@@ -270,35 +270,7 @@
                   "_key": "st-anthonys-m3-p1-s1",
                   "_type": "span",
                   "marks": [],
-                  "text": "I took a gap year and taught at the same school I had just graduated from. I also ran the school's chess club."
-                }
-              ],
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "st-anthonys-m3-p2",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "st-anthonys-m3-p2-s1",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "In the classroom, I noticed students looking to me for inspiration and shaping parts of their personality around mine. It shook me. I was still trying to find myself, and being a guide for kids barely younger than me made me realize how little I knew who I was. I was doing the same thing they were: looking at the people around me to figure out who I wanted to be."
-                }
-              ],
-              "markDefs": [],
-              "style": "normal"
-            },
-            {
-              "_key": "st-anthonys-m3-p3",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "st-anthonys-m3-p3-s1",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "So I decided to study somewhere I could meet as many different personalities as possible, and find myself."
+                  "text": "I took a gap year and taught at the same school I had just graduated from, and ran its chess club. Being a guide for kids barely younger than me made me realize how little I knew who I was, so I decided to study somewhere I could meet as many different personalities as possible."
                 }
               ],
               "markDefs": [],
@@ -321,26 +293,6 @@
       "id": "experience-nyu",
       "moments": [
         {
-          "_key": "nyu-m1",
-          "body": [
-            {
-              "_key": "nyu-m1-p1",
-              "_type": "block",
-              "children": [
-                {
-                  "_key": "nyu-m1-p1-s1",
-                  "_type": "span",
-                  "marks": [],
-                  "text": "I came to NYU to study Computer Engineering."
-                }
-              ],
-              "markDefs": [],
-              "style": "normal"
-            }
-          ],
-          "label": "Freshman year"
-        },
-        {
           "_key": "nyu-m2",
           "body": [
             {
@@ -351,7 +303,7 @@
                   "_key": "nyu-m2-p1-s1",
                   "_type": "span",
                   "marks": [],
-                  "text": "I put my teaching experience to work and became a TA for General Engineering, a course for freshmen."
+                  "text": "I came to NYU to study Computer Engineering, and I put my teaching experience to work as a TA for General Engineering, a course for freshmen."
                 }
               ],
               "markDefs": [],
@@ -502,9 +454,7 @@
           "label": "2023",
           "list": [
             "Led backend design and implementation of multi-region routing for a previously single-region service, defining API contracts and data flows to support region-aware traffic.",
-            "Strengthened service reliability by extending canaries and designing escalation workflows, reducing customer notification time to about 45 minutes.",
-            "Deployed microservices to AWS isolated partitions (IL6), reducing region expansion time by one week.",
-            "Took part in on-call rotations, debugging distributed production systems through logs, metrics, and code-level investigation."
+            "Strengthened service reliability by extending canaries and designing escalation workflows, reducing customer notification time to about 45 minutes."
           ]
         },
         {
@@ -538,7 +488,7 @@
                   "_key": "aws-m4-p1-s1",
                   "_type": "span",
                   "marks": [],
-                  "text": "My time at AWS ended when I was laid off, which is how I found my way to Boston."
+                  "text": "AWS gave me strong fundamentals. For what came next, I wanted more ownership on a smaller, faster team, and that brought me to Boston."
                 }
               ],
               "markDefs": [],
@@ -564,32 +514,46 @@
           "_key": "asi-m1",
           "body": [
             {
-              "_key": "asi-m1-p1",
               "_type": "block",
+              "_key": "asi-1",
+              "style": "normal",
+              "markDefs": [],
               "children": [
                 {
-                  "_key": "asi-m1-p1-s1",
                   "_type": "span",
-                  "marks": [],
-                  "text": "I moved to Boston to join Air Space Intelligence, where I work on NITMRE GEO, a situational awareness application for Air Force personnel."
+                  "_key": "asi-1-s0",
+                  "text": "When looking for my next opportunity, I wanted to focus on a product I could genuinely believe in. Something I could talk confidently about and that my mom could understand. That is what drew me to Air Space Intelligence. We create software that directly influences real-world operational decisions, not just internal business workflows. The consequences of a bad decision aren't abstract: aircraft get delayed, fuel gets wasted, and large operations get disrupted.",
+                  "marks": []
                 }
-              ],
-              "markDefs": [],
-              "style": "normal"
+              ]
             },
             {
-              "_key": "asi-m1-p2",
               "_type": "block",
+              "_key": "asi-2",
+              "style": "normal",
+              "markDefs": [],
               "children": [
                 {
-                  "_key": "asi-m1-p2-s1",
                   "_type": "span",
-                  "marks": [],
-                  "text": "Most of my features have been around cueing and notifications: alerting people when a flight may be heading into adverse conditions."
+                  "_key": "asi-2-s0",
+                  "text": "I work on NITMRE GEO, a situational awareness application for Air Force personnel. Most of my features have been around cueing and notifications: alerting people when a flight may be heading into adverse conditions.",
+                  "marks": []
                 }
-              ],
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "asi-3",
+              "style": "normal",
               "markDefs": [],
-              "style": "normal"
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "asi-3-s0",
+                  "text": "ASI has given me a fast-paced environment where I can take ownership, drive development, and propose my own ideas as features that often make it to production.",
+                  "marks": []
+                }
+              ]
             }
           ],
           "label": "Now"
@@ -695,18 +659,6 @@
         "title": "#perscholas #tribaja #aws | Kevin Gonzalez | 12 comments",
         "description": "Had the opportunity to speak on the Pathways into Tech panel last week at the Diversitech’s Juneteenth event.\n\nI talked a bit about my journey into tech after completing the AWS re/Start Bootcamp and had the chance to connect with people who are either just getting started or looking to move into new areas of tech. Great experience all around. \n\nThank you to Per Scholas, AWS, Tribaja, and everyone else who helped make the event happen.\n\n#PerScholas #Tribaja #AWS | 12 comments on LinkedIn",
         "image": "https://media.licdn.com/dms/image/v2/D4E22AQH8VcuX4SfTDg/feedshare-shrink_800/B4EZeyQ.rlHYAk-/0/1751042487228?e=2147483647&v=beta&t=IgFsCcHFhAmLhYM4o7tNvXFCexeGEyeT65-J0ZRpemE",
-        "siteName": "LinkedIn"
-      }
-    },
-    {
-      "chapter": "experience-aws",
-      "id": "media-3",
-      "order": 30,
-      "url": "https://www.linkedin.com/posts/jamiechbrown_amazonxprinceton-activity-7299841638464450560-G_kG?utm_source=share&utm_medium=member_desktop&rcm=ACoAACoBZV8BBMPYPlqVxgwbzcOEGqQu3iBIgzo",
-      "preview": {
-        "title": "#amazonxprinceton | Jamie Brown, MBA",
-        "description": "We enjoyed meeting 🐯Princeton University🐯 undergrad and grad students at the Undercover Boss and Spring Networking Fair last week 📚🎓. We were blown away by the passion and talent of students who braved the chilly 20-degree weather to chat with us. You all rock! 🌟  \n\nShoutout to the fantastic team at the Center for Career Development for hosting us again. Krystyn, Seeta, Kyle Nicole, and Maddyson (Maddy), you run a tight ship and make magic happen. We look forward to the next event!\n\n#AmazonxPrinceton",
-        "image": "https://media.licdn.com/dms/image/v2/D4E22AQFkX6kAw9fPjw/feedshare-shrink_800/B4EZU4_F5rHUAk-/0/1740417826176?e=2147483647&v=beta&t=Xk1vg4ioaKQ9LsTGF-ScrMdIFbmIcFPgfyLrNuJKXtg",
         "siteName": "LinkedIn"
       }
     },
@@ -1152,7 +1104,5 @@
       ],
       "note": "This poem was made in response to a conversation I had with some friends about what God might be like. We discussed what we maybe would do in their place, then realized, games like The Sims kinda give us a glance into how we would act as a deity. I was really into The Sims FreePlay on mobile at the time and thought about all the wacky things I would have my Sims do. This poem leaned into the absurdity of it all."
     }
-  ],
-  "favorites": [],
-  "questions": []
+  ]
 }

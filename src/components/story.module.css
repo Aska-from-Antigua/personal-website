@@ -129,7 +129,7 @@
 @media (max-width: 600px) {
   .chapterNav {
     border-radius: 18px;
-    justify-content: flex-start;
+    justify-content: safe center;
     max-width: 100%;
   }
 

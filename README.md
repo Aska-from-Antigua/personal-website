@@ -75,8 +75,7 @@ Layout, styling, animations and the built-in icons stay in this repository.
 `src/data/content.js` is the only place that talks to Sanity. It runs during the build, copies photos and the resume
 into the site, and `gatsby-node.js` turns the rest into GraphQL nodes for the pages. The deployed site never calls Sanity.
 
-Parts of the About page with nothing published (the story, Favorites, Rapid Fire) are left out, and
-Poems is left out of the menu. A media item
+Anything with nothing published is left out: the About story, and Poems with its link in the menu. A media item
 appears in the Experience chapter picked under **Show with**, and nowhere while that is empty.
 
 ### From publish to live

@@ -51,7 +51,7 @@ describe('Content', () => {
   test('a profile alone is enough', async () => {
     const { content } = normalize(await run([profile]))
     expect(content).toEqual({
-      profile: { name: 'Test' }, pages: [], captions: [], experience: [], media: [], poems: [], favorites: [], questions: [],
+      profile: { name: 'Test' }, pages: [], captions: [], experience: [], media: [], poems: [],
     })
   })
 
@@ -67,25 +67,17 @@ describe('Content', () => {
       { _id: 'c', _type: 'homepageCaption', side: 'fun', icon: { builtIn: 'hat' }, text: 'Hi', link },
       { _id: 'aboutPage', _type: 'aboutPage', story: [{ _type: 'block', _key: 'b', markDefs: [{ _key: 'm', _type: 'link', href: link }], children: [] }] },
       { _id: 'm', _type: 'mediaItem', url: link, chapter: { _ref: 'aboutPage' } },
-      { _id: 'f', _type: 'favorite', title: 'Album', category: 'Music', link },
     ]))
     expect(JSON.stringify(content)).not.toContain('javascript:')
   })
 
-  test('unfinished poems and favorites, and unanswered questions are left out', async () => {
+  test('unfinished poems are left out', async () => {
     const { content } = normalize(await run([
       profile,
       { _id: 'p1', _type: 'poem', title: 'No text', text: ' ' },
       { _id: 'p2', _type: 'poem', title: 'Poem', text: 'Text' },
-      { _id: 'f1', _type: 'favorite', title: 'No category' },
-      { _id: 'f2', _type: 'favorite', title: 'Album', category: 'Music' },
-      { _id: 'q1', _type: 'interviewQuestion', question: 'No answer?' },
-      { _id: 'q2', _type: 'interviewQuestion', question: 'Blank?', answer: [{ _type: 'block', _key: 'b', children: [{ _type: 'span', _key: 's', text: ' ' }] }] },
-      { _id: 'q3', _type: 'interviewQuestion', question: 'Answered?', answer: [{ _type: 'block', _key: 'b', children: [{ _type: 'span', _key: 's', text: 'Yes' }] }] },
     ]))
     expect(content.poems.map((item) => item.id)).toEqual(['p2'])
-    expect(content.favorites.map((item) => item.id)).toEqual(['f2'])
-    expect(content.questions.map((item) => item.id)).toEqual(['q3'])
   })
 
   test('media without a chapter is left out', async () => {

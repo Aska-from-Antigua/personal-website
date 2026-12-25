@@ -45,8 +45,6 @@ export const buildDocuments = (content, assetId) => {
       ...item,
       photos: item.photos?.map(({ _key, ...photo }) => ({ _key, ...asset('image', photo) })),
     })),
-    ...content.favorites.map((item) => document('favorite', { ...item, cover: asset('image', item.cover) })),
-    ...content.questions.map((item) => document('interviewQuestion', item)),
     about && document('aboutPage', {
       ...about,
       id: 'aboutPage',

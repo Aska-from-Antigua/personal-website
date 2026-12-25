@@ -31,8 +31,6 @@ const { parse } = require('node-html-parser')
  * @property {{ id: string, anchor: string, icon?: Icon, navLabel?: string, title?: string, dateRange?: string, moments?: { _key: string, label?: string, body?: RichText, list?: string[] }[], order?: number }[]} experience
  * @property {{ id: string, chapter: string, url: string, title?: string, thumbnail?: Asset, publication?: string, date?: string, type?: string, order?: number, preview?: PagePreview }[]} media
  * @property {{ id: string, title: string, note?: string, text: string, shape?: 'shirt', photos?: (Asset & { _key: string })[], widePhotos?: boolean, credit?: string, order?: number }[]} poems
- * @property {{ id: string, title: string, category: string, cover?: Asset, comment?: string, link?: string, order?: number }[]} favorites
- * @property {{ id: string, question: string, answer: RichText, order?: number }[]} questions
  * @property {{ heading?: string, story?: RichText, closing?: string, seoTitle?: string, seoDescription?: string }} [about]
  *
  * @typedef {{ title: string, description: string, image: string, siteName: string }} PagePreview
@@ -75,11 +73,7 @@ const QUERY = `{
   "about": *[_type == "aboutPage" && _id == "aboutPage"][0]{
     heading, story[]{ _type == "photo" => { _type, _key, caption, "image": ${IMAGE} }, _type != "photo" => { ... } }, closing, seoTitle, seoDescription
   },
-  "poems": *[_type == "poem"] | ${ORDER}{ "id": _id, title, note, text, shape, photos[]{ _key, "image": ${IMAGE} }, widePhotos, credit, order },
-  "favorites": *[_type == "favorite"] | ${ORDER}{
-    "id": _id, title, category, "cover": cover${IMAGE}, comment, link, order
-  },
-  "questions": *[_type == "interviewQuestion"] | ${ORDER}{ "id": _id, question, answer, order }
+  "poems": *[_type == "poem"] | ${ORDER}{ "id": _id, title, note, text, shape, photos[]{ _key, "image": ${IMAGE} }, widePhotos, credit, order }
 }`
 
 /** Removes nulls (GROQ's "missing") and objects left empty by that, so optional fields are simply absent. */
@@ -180,13 +174,6 @@ const normalize = (raw) => {
         ...item,
         photos: item.photos?.filter((photo) => photo.image?.asset).map(({ _key, image: photo }) => ({ _key, ...image(photo, { w: 800 }) })),
       })),
-    favorites: data.favorites
-      .filter((item) => item.title && item.category)
-      .map((item) => ({ ...item, cover: image(item.cover, { h: 480 }), link: safeLink(item.link) })),
-    // A question shows once it has an answer.
-    questions: data.questions
-      .filter((item) => item.question && item.answer?.some((block) => block.children?.some((span) => span.text?.trim())))
-      .map((item) => ({ ...item, answer: richText(item.answer) })),
   })
 
   return { content, assets }
