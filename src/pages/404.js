@@ -9,18 +9,12 @@ import { lost, actions, found } from './404.module.css'
 
 const NotFoundPage = ({ data }) => {
   const poems = data.allContentPoem.nodes
-  // Picked in the browser, since the built page is the same for everyone.
-  const [poem, setPoem] = React.useState(null)
+  // Starts at a random poem, then goes through the rest in order and around again. The start is picked in the browser,
+  // since the built page is the same for everyone.
+  const [index, setIndex] = React.useState(null)
+  const poem = poems[index]
 
-  // Never the same poem twice in a row.
-  const pickPoem = React.useCallback(() => {
-    setPoem((current) => {
-      const others = poems.filter((other) => other !== current)
-      return others[Math.floor(Math.random() * others.length)] || current
-    })
-  }, [poems])
-
-  React.useEffect(pickPoem, [pickPoem])
+  React.useEffect(() => setIndex(Math.floor(Math.random() * poems.length)), [poems])
 
   return (
     <Layout side="fun">
@@ -34,7 +28,7 @@ const NotFoundPage = ({ data }) => {
 
         <div className={actions}>
           <Link to="/" className={button}>Take me home</Link>
-          {poems.length > 1 && <button type="button" className={pill} onClick={pickPoem}>Another poem</button>}
+          {poems.length > 1 && <button type="button" className={pill} onClick={() => setIndex((index + 1) % poems.length)}>Next poem</button>}
         </div>
       </div>
 
