@@ -8,9 +8,9 @@ const MOVES = { [N]: [-1, 0], [E]: [0, 1], [S]: [1, 0], [W]: [0, -1] }
 
 // The way through each layer, tile by tile, as the sides where the wire leaves. The wire comes in from the left, on the
 // row of its chip, and has to go out at the top, in the column of its letter. The rest is there to confuse you:
-// more wires (I and L), and tiles with nothing but decoration (the dots).
-const ROUTES = ['SENENWN', 'ESEENNWNN', 'SEENNWNNEEN', 'ENNESESENNWNENN']
-const FILLERS = ['LI.LIL.IL.LI', 'IL.LIL.IL.L', 'L.ILI.LIL.L', 'IL.LILL.IL']
+// more wires (I and L), and tiles with nothing but decoration (the dots). None of it makes a shorter way.
+const ROUTES = ['SSEENWNENWN', 'ESEENNWNN', 'SEENNWNNEEN', 'ENNESESENNWNENN']
+const FILLERS = ['II..LLIILLILLL', 'IIII.ILLLILL.LIL', 'LI.LLL.LLLLLII', 'LLLILII.I.']
 
 // How each layer's route goes: the two sides joined at each tile on the way.
 export const SOLUTIONS = ROUTES.map((route, layer) => {
@@ -31,7 +31,7 @@ export const LAYERS = SOLUTIONS.map((joined, layer) => {
   return [...Array(SIZE * SIZE)].map((_, index) => {
     if (joined[index]) return (joined[index][0] + 2) % 4 === joined[index][1] ? 'I' : 'L'
     next += 1
-    return FILLERS[layer][next % FILLERS[layer].length]
+    return FILLERS[layer][next]
   })
 })
 

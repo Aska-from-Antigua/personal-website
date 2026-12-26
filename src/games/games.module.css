@@ -13,7 +13,73 @@
   display: flex;
   font-size: 20px;
   font-weight: 600;
-  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Room for the score and the meters, then as large as the board gets without scrolling. */
+.game[data-full='true'] {
+  background: var(--sky);
+  display: grid;
+  grid-template-columns: min(100%, 100dvh - 150px);
+  inset: 0;
+  margin: 0;
+  max-width: none;
+  overflow: auto;
+  padding: 12px;
+  place-content: center;
+  position: fixed;
+  z-index: 20;
+}
+
+.game[data-full='true'][data-tall='true'] {
+  grid-template-columns: min(100%, (100dvh - 100px) * 6 / 7);
+}
+
+.icons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* On a phone held sideways, the buttons move to the corner to leave the room to the game. */
+@media (max-height: 480px) {
+  .game[data-full='true'] .icons {
+    position: fixed;
+    right: 12px;
+    top: 12px;
+  }
+
+  .game[data-full='true'] .scores {
+    font-size: 16px;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+
+.icon {
+  -webkit-tap-highlight-color: transparent;
+  background: var(--pill);
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  cursor: pointer;
+  height: 44px;
+  padding: 11px;
+  width: 44px;
+}
+
+.icon:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.icon svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
 }
 
 .scores b {

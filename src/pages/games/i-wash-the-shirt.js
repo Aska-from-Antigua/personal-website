@@ -10,7 +10,7 @@ const ShirtPage = ({ data }) => {
   const text = data.contentPoem?.text
   const words = React.useMemo(() => text && rules.wordsFor(text), [text])
   return (
-    <Game id="shirt" rules={rules} ending={ending} coverFrom="71%">
+    <Game id="shirt" rules={rules} isTall ending={ending} coverFrom="71%">
       {(game, dispatch) => <ShirtBoard game={game} dispatch={dispatch} words={words} />}
     </Game>
   )

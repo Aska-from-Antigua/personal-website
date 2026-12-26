@@ -63,6 +63,59 @@ export const useSteering = (game, dispatch) => {
   }
 }
 
+/**
+ * Lets the game fill the screen. Where the browser can't do that for a page, as on iPhones, it fills the window.
+ * @returns {[boolean, () => void]}
+ */
+const useFullScreen = (ref) => {
+  const [isFull, setIsFull] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!isFull) return undefined
+    const leave = () => { if (!document.fullscreenElement) setIsFull(false) }
+    const onKey = ({ key }) => { if (key === 'Escape') leave() }
+    const { overflow } = document.documentElement.style
+    document.documentElement.style.overflow = 'hidden'
+    document.addEventListener('fullscreenchange', leave)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.documentElement.style.overflow = overflow
+      document.removeEventListener('fullscreenchange', leave)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [isFull])
+
+  const toggle = () => {
+    if (isFull && document.fullscreenElement) document.exitFullscreen()
+    else if (!isFull) ref.current.requestFullscreen?.().catch(() => {})
+    setIsFull(!isFull)
+  }
+  return [isFull, toggle]
+}
+
+const ICONS = {
+  reset: 'M4 12a8 8 0 1 0 2.6-5.9M4 3v5h5',
+  open: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  close: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
+}
+
+const IconButton = ({ icon, label, onClick, disabled }) => (
+  <button
+    type="button"
+    className={styles.icon}
+    aria-label={label}
+    title={label}
+    disabled={disabled}
+    onClick={(event) => {
+      // After a click or tap, the space bar is for the game again.
+      if (event.detail) event.currentTarget.blur()
+      onClick()
+    }}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[icon]} /></svg>
+  </button>
+)
+
 /** A drawing that's a string of SVG, kept as is between frames. */
 export const Art = React.memo(function Art({ html, ...props }) {
   return <g {...props} dangerouslySetInnerHTML={{ __html: html }} />
@@ -72,11 +125,12 @@ export const Art = React.memo(function Art({ html, ...props }) {
  * The page of a game: its title, score, board, and the screens before and after it.
  * @param {{
  *   id: string, rules: { newGame: Function, play: Function }, ending: (score: number) => string, heading?: string,
- *   coverFrom?: string, hasBest?: boolean, meters?: (game: object) => React.ReactNode, status?: (game: object) => string,
+ *   coverFrom?: string, isTall?: boolean, hasBest?: boolean, meters?: (game: object) => React.ReactNode, status?: (game: object) => string,
  *   children: (game: object, dispatch: Function) => React.ReactNode,
  * }} props coverFrom keeps the top of the board in sight before the game and after a win.
+ * isTall is for boards that aren't square.
  */
-export const Game = ({ id, rules, ending, heading, coverFrom, hasBest = true, meters, status, children }) => {
+export const Game = ({ id, rules, ending, heading, coverFrom, isTall, hasBest = true, meters, status, children }) => {
   const { title, intro, poem: poemId } = GAMES.find((game) => game.id === id)
   const { allContentPoem } = useStaticQuery(graphql`query { allContentPoem { nodes { contentId title } } }`)
   const poem = allContentPoem.nodes.find(({ contentId }) => contentId === poemId)
@@ -85,6 +139,7 @@ export const Game = ({ id, rules, ending, heading, coverFrom, hasBest = true, me
   const [best, setBest] = React.useState(0)
   const gameRef = React.useRef(null)
   const endedAt = React.useRef(0)
+  const [isFull, toggleFull] = useFullScreen(gameRef)
   const { phase, score } = game
   const isOver = phase === 'over'
   const isPartial = Boolean(coverFrom) && (!isOver || score >= 100)
@@ -106,18 +161,27 @@ export const Game = ({ id, rules, ending, heading, coverFrom, hasBest = true, me
     return () => cancelAnimationFrame(frame)
   }, [phase])
 
+  const keepBest = React.useCallback(() => {
+    if (score > readBest(id)) saveBest(id, score)
+    setBest((current) => Math.max(current, score))
+  }, [id, score])
+
   React.useEffect(() => {
     if (!isOver) return
     endedAt.current = Date.now()
-    if (score > readBest(id)) saveBest(id, score)
-    setBest((current) => Math.max(current, score))
-  }, [id, isOver, score])
+    keepBest()
+  }, [isOver, keepBest])
 
   const start = () => {
     // A last tap on the board shouldn't land on the button that just covered it.
     if (Date.now() - endedAt.current < 700) return
     dispatch({ type: 'start', random: [Math.random()] })
     gameRef.current.scrollIntoView({ block: 'nearest' })
+  }
+
+  const reset = () => {
+    keepBest()
+    dispatch({ type: 'start', random: [Math.random()] })
   }
 
   return (
@@ -128,10 +192,14 @@ export const Game = ({ id, rules, ending, heading, coverFrom, hasBest = true, me
         {id === 'bot' && <><br />Think you can help Wenwen out?</>}
       </p>
 
-      <div className={styles.game} ref={gameRef}>
+      <div className={styles.game} data-full={isFull} data-tall={isTall} ref={gameRef}>
         <div className={styles.scores}>
           <span>Score: <b>{score}</b></span>
           {hasBest && <span>Best: <b>{best}</b></span>}
+          <span className={styles.icons}>
+            <IconButton icon="reset" label="Start over" onClick={reset} disabled={phase !== 'playing'} />
+            <IconButton icon={isFull ? 'close' : 'open'} label={isFull ? 'Leave full screen' : 'Full screen'} onClick={toggleFull} />
+          </span>
         </div>
         {meters?.(game)}
         <div className={styles.board}>

@@ -27,6 +27,21 @@ describe('Lost', () => {
     expect(solve(start, 2)).toMatchObject({ score: 25, lit: [false, false, true, false], phase: 'playing' })
   })
 
+  test('there are no shortcuts', () => {
+    const moves = [[-1, 0], [0, 1], [1, 0], [0, -1]]
+    lost.LAYERS.forEach((tiles, layer) => {
+      const shortest = (row, column, from, seen) => {
+        if (row === -1) return column === layer + 1 ? seen.length : Infinity
+        const index = row * lost.SIZE + column
+        const isOff = Math.min(row, column) < 0 || Math.max(row, column) >= lost.SIZE
+        if (isOff || tiles[index] === '.' || seen.includes(index)) return Infinity
+        const exits = tiles[index] === 'I' ? [(from + 2) % 4] : [(from + 1) % 4, (from + 3) % 4]
+        return Math.min(...exits.map((to) => shortest(row + moves[to][0], column + moves[to][1], (to + 2) % 4, [...seen, index])))
+      }
+      expect(shortest(layer + 1, 0, 3, [])).toBe(Object.keys(lost.SOLUTIONS[layer]).length)
+    })
+  })
+
   test('the letters light up in any order, and all four win', () => {
     expect([3, 0, 2, 1].reduce(solve, start)).toMatchObject({ score: 100, phase: 'over' })
   })
