@@ -219,7 +219,7 @@
 }
 
 .marcher {
-  transition: transform 0.22s linear;
+  transition: transform linear;
 }
 
 .warning {

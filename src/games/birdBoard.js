@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { SIZE, birdAt, isBirdComing } from './birdRules'
+import { SIZE, birdAt, isBirdComing, stepFor } from './birdRules'
 import { Art, useSteering } from './game'
 import { BIRD, worker } from './art'
 import * as styles from './games.module.css'
@@ -30,7 +30,7 @@ const BirdBoard = ({ game, dispatch }) => {
       <circle r="21" fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="6 5" style={move(next)} />
       <g style={move(next)}><Art html={worker(line.length)} /></g>
       {/* From the back, so that the signs show in front of whoever is behind them. */}
-      {line.map((spot, index) => <g className={styles.marcher} style={move(spot)} key={index}><Art html={worker(index)} /></g>)}
+      {line.map((spot, index) => <g className={styles.marcher} style={{ ...move(spot), transitionDuration: `${stepFor(game.score)}ms` }} key={index}><Art html={worker(index)} /></g>)}
       {place && (
         <g style={move(place)}>
           <ellipse cy="32" rx="26" ry="6" opacity=".28" />

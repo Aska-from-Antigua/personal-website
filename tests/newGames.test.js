@@ -73,24 +73,29 @@ describe('If I were a god', () => {
 
 describe('Big Bad Bird', () => {
   const start = bird.newGame('playing')
+  const step = bird.stepFor(0)
 
   test('a worker joins the line', () => {
-    const joined = run(bird, start, bird.STEP * 3 + 20)
+    const joined = run(bird, start, step * 3 + 20)
     expect(joined).toMatchObject({ score: 5, phase: 'playing' })
     expect(joined.line).toHaveLength(4)
   })
 
+  test('the line starts slowly and speeds up, down to a limit', () => {
+    expect([0, 50, 100, 200].map(bird.stepFor)).toEqual([320, 250, 180, 180])
+  })
+
   test('there is one step to still turn away from the edge', () => {
-    const waiting = run(bird, { ...start, line: [[8, 6], [7, 6], [6, 6]] }, bird.STEP + 20)
+    const waiting = run(bird, { ...start, line: [[8, 6], [7, 6], [6, 6]] }, step + 20)
     expect(waiting).toMatchObject({ phase: 'playing', waited: true })
-    expect(run(bird, waiting, bird.STEP + 20).phase).toBe('over')
-    const turned = run(bird, bird.play(waiting, { type: 'turn', heading: [0, -1] }), bird.STEP + 20)
+    expect(run(bird, waiting, step + 20).phase).toBe('over')
+    const turned = run(bird, bird.play(waiting, { type: 'turn', heading: [0, -1] }), step + 20)
     expect(turned).toMatchObject({ phase: 'playing', waited: false })
     expect(turned.line[0]).toEqual([8, 5])
   })
 
   test('the edge ends it, and turning back is ignored', () => {
-    expect(run(bird, start, 2400).phase).toBe('over')
+    expect(run(bird, start, 3200).phase).toBe('over')
     expect(bird.play(start, { type: 'turn', heading: [-1, 0] })).toBe(start)
   })
 

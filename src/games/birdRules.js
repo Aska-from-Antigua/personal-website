@@ -2,11 +2,15 @@
 // Places are [column, row], times are in milliseconds.
 
 export const SIZE = 9
-export const STEP = 220
+const SLOWEST = 320
+const FASTEST = 180
 const WORTH = 5
 const WARNING = 1300 // How long the bird's path shows before it comes.
 const FLIGHT = 1700
 const REST = 1600
+
+/** How long a step takes: the line sets off slowly, and gets faster with each worker, up to 100 points. */
+export const stepFor = (score) => Math.max(FASTEST, SLOWEST - score * 1.4)
 
 const same = (a, b) => a[0] === b[0] && a[1] === b[1]
 const add = (a, b) => [a[0] + b[0], a[1] + b[1]]
@@ -19,7 +23,7 @@ export const newGame = (phase = 'ready') => ({
   heading: [1, 0],
   turns: [],
   waited: false,
-  nextStep: STEP,
+  nextStep: SLOWEST,
   worker: [6, 6],
   // It flies along a row or a column, forwards or backwards.
   bird: { across: true, index: 2, forwards: true, start: 3000 },
@@ -45,10 +49,10 @@ const step = (game, pick) => {
   const stuck = head.some((place) => place < 0 || place >= SIZE) || rest.some((place) => same(place, head))
   // There's one step to still turn away before it counts.
   if (stuck && game.waited) return { ...game, phase: 'over' }
-  if (stuck) return { ...game, heading, turns, waited: true, nextStep: game.nextStep + STEP }
+  if (stuck) return { ...game, heading, turns, waited: true, nextStep: game.nextStep + stepFor(game.score) }
 
   const line = [head, ...rest]
-  const next = { ...game, line, heading, turns, waited: false, nextStep: game.nextStep + STEP }
+  const next = { ...game, line, heading, turns, waited: false, nextStep: game.nextStep + stepFor(game.score) }
   if (!joined) return next
   const free = [...Array(SIZE * SIZE)].map((_, index) => [index % SIZE, Math.floor(index / SIZE)])
     .filter((place) => !line.some((other) => same(other, place)))
