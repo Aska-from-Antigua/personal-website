@@ -22,6 +22,9 @@ const wayOf = (live, layer) => {
   return `M54 ${centers[0][1]}H72${curves.join('')}V94H${centerX(layer + 1)}`
 }
 
+// The signals follow each other through a finished wire. Four of them, evenly over the 1.2 seconds that one takes.
+const PULSES = [0, 0.3, 0.6, 0.9]
+
 const SPARKS = [...Array(10)].map((_, index) => {
   const angle = index / 10 * 2 * Math.PI
   const point = (distance) => `${(Math.cos(angle) * distance).toFixed(1)} ${(Math.sin(angle) * distance).toFixed(1)}`
@@ -122,7 +125,9 @@ const LostBoard = ({ game: { layer, lit, turns, phase }, dispatch }) => {
       })}
       {LETTERS.map((letter, index) => lit[index] && (
         <g visibility={index === layer ? undefined : 'hidden'} key={letter}>
-          <path className={styles.current} d={wayOf(trace(turns, index).live, index)} pathLength="100" />
+          {PULSES.map((delay) => (
+            <path className={styles.current} style={{ animationDelay: `${delay}s` }} d={wayOf(trace(turns, index).live, index)} pathLength="100" key={delay} />
+          ))}
         </g>
       ))}
     </svg>
