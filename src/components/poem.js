@@ -1,6 +1,11 @@
 import * as React from 'react'
-import { card } from './layout.module.css'
+import { Link } from 'gatsby'
+import { gameFor } from '../games/games'
+import { card, button } from './layout.module.css'
 import * as styles from './poem.module.css'
+
+/** "I Wash the Shirt" becomes "i-wash-the-shirt", so a link to one poem says which it is. */
+export const toAnchor = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 /**
  * The lines of a poem shaped like a T-shirt. Narrow screens can't fit them, so there the words flow into
@@ -25,31 +30,35 @@ const Shirt = ({ text }) => (
 )
 
 /** A poem's card. It starts open and can be closed. */
-const Poem = ({ id, poem }) => (
-  <details id={id} className={`${card} ${styles.poem}`} open>
-    <summary>
-      <h2>{poem.title}</h2>
-    </summary>
-    <div className={styles.body} data-photos={poem.widePhotos ? 'wide' : Math.min(poem.photos?.length || 0, 4)}>
-      <div className={styles.text}>
-        {poem.shape === 'shirt'
-          ? <Shirt text={poem.text} />
-          : poem.text.split(/\n\s*\n/).map((stanza, index) => <p className={styles.stanza} key={index}>{stanza}</p>)}
-      </div>
-      {poem.photos?.length > 0 && (
-        <div className={styles.photos}>
-          {poem.photos.map((photo) => <img src={photo.src} alt={photo.alt || ''} width={photo.width} height={photo.height} loading="lazy" key={photo._key} />)}
-          {poem.credit && <p className={styles.credit}>{poem.credit}</p>}
+const Poem = ({ id, poem }) => {
+  const game = gameFor(poem.contentId)
+  return (
+    <details id={id} className={`${card} ${styles.poem}`} open>
+      <summary>
+        <h2>{poem.title}</h2>
+      </summary>
+      <div className={styles.body} data-photos={poem.widePhotos ? 'wide' : Math.min(poem.photos?.length || 0, 4)}>
+        <div className={styles.text}>
+          {poem.shape === 'shirt'
+            ? <Shirt text={poem.text} />
+            : poem.text.split(/\n\s*\n/).map((stanza, index) => <p className={styles.stanza} key={index}>{stanza}</p>)}
         </div>
+        {poem.photos?.length > 0 && (
+          <div className={styles.photos}>
+            {poem.photos.map((photo) => <img src={photo.src} alt={photo.alt || ''} width={photo.width} height={photo.height} loading="lazy" key={photo._key} />)}
+            {poem.credit && <p className={styles.credit}>{poem.credit}</p>}
+          </div>
+        )}
+      </div>
+      {game && <Link to={game.path} className={`${button} ${styles.game}`}>Play the game</Link>}
+      {poem.note && (
+        <details className={styles.note}>
+          <summary>Behind the poem</summary>
+          <p>{poem.note}</p>
+        </details>
       )}
-    </div>
-    {poem.note && (
-      <details className={styles.note}>
-        <summary>Behind the poem</summary>
-        <p>{poem.note}</p>
-      </details>
-    )}
-  </details>
-)
+    </details>
+  )
+}
 
 export default Poem
