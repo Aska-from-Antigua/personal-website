@@ -2,6 +2,9 @@ import * as React from 'react'
 import { card } from './layout.module.css'
 import * as styles from './poem.module.css'
 
+/** "I Wash the Shirt" becomes "i-wash-the-shirt", so a link to one poem says which it is. */
+export const toAnchor = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 /**
  * The lines of a poem shaped like a T-shirt. Narrow screens can't fit them, so there the words flow into
  * a drawn shirt instead, and a word split across two lines is joined again. One unit of the drawing is

@@ -18,6 +18,7 @@ const PAGES = [
   'experience/index.html',
   'aska-awards/index.html',
   'poems/index.html',
+  'game/index.html',
 ]
 
 /**

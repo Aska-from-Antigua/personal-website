@@ -22,6 +22,7 @@ const SIDES = {
     nav: [
       { to: '/about/', label: 'About' },
       { to: '/poems/', label: 'Poems' },
+      { to: '/game/', label: 'Game' },
     ],
     other: { to: '/experience/', label: 'Clock in' },
   },

@@ -1,0 +1,185 @@
+.rules {
+  margin-bottom: 28px;
+}
+
+.game {
+  margin: 0 auto;
+  max-width: 480px;
+  scroll-margin: 12px;
+}
+
+.scores {
+  display: flex;
+  font-size: 20px;
+  font-weight: 600;
+  justify-content: space-between;
+}
+
+.scores b {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.stock {
+  align-items: center;
+  display: flex;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 12px;
+  margin: 6px 0 14px;
+}
+
+.track {
+  background: var(--pill);
+  border-radius: 999px;
+  flex: 1;
+  height: 14px;
+  overflow: hidden;
+}
+
+.left {
+  background: var(--accent);
+  height: 100%;
+}
+
+.board {
+  background: var(--card-fill);
+  border: 2.5px solid var(--card-stroke);
+  border-radius: 22px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px;
+  position: relative;
+}
+
+/* A shoebox. What pops up is behind its front, and out of sight below the button's edge while down. */
+.box {
+  -webkit-tap-highlight-color: transparent;
+  aspect-ratio: 1;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.45) 40%);
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.item {
+  bottom: 32%;
+  left: 8%;
+  position: absolute;
+  right: 8%;
+  transform: translateY(190%);
+  transition: transform 0.14s ease-out;
+}
+
+.item svg {
+  display: block;
+  width: 100%;
+}
+
+.box[data-up='true'] .item {
+  transform: none;
+}
+
+.box[data-up='true'][data-hit='true'] .item {
+  transform: translateY(18%) scale(1.08, 0.6);
+}
+
+.front {
+  align-items: center;
+  background: linear-gradient(#e4572e 24%, #b93a1b 24%);
+  border-radius: 4px 4px 10px 10px;
+  bottom: 0;
+  display: flex;
+  font-size: 15px;
+  font-weight: 600;
+  height: 36%;
+  justify-content: center;
+  left: 0;
+  padding-top: 7%;
+  position: absolute;
+  right: 0;
+}
+
+.pop {
+  color: #ffe9b0;
+  font-size: 24px;
+  font-weight: 900;
+  left: 0;
+  position: absolute;
+  right: 0;
+  text-shadow: 0 2px 4px #000, 0 0 8px #000;
+  top: 4%;
+}
+
+.box[data-kind='bot'] .pop {
+  color: #ff8d98;
+}
+
+.cover {
+  align-items: center;
+  background: rgba(27, 17, 25, 0.86);
+  border-radius: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: absolute;
+  text-align: center;
+}
+
+.cover p {
+  margin: 0;
+}
+
+.cover button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 20px;
+}
+
+.cover .soldOut {
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.keys,
+.small {
+  color: var(--soft);
+  font-size: 14px;
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+.srOnly {
+  clip-path: inset(50%);
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+/* Touch screens have no use for the numbers. */
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+
+  .front {
+    color: transparent;
+  }
+}
