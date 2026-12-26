@@ -92,7 +92,10 @@ const GamePage = ({ data }) => {
   return (
     <Layout side="fun">
       <h1 className={pageTitle}>I am not a Bot</h1>
-      <p className={`${lead} ${styles.rules}`}>Whack the New Balances, not the bots.</p>
+      <p className={`${lead} ${styles.rules}`}>
+        Prove It! Collect the shoes and avoid the robots.<br />
+        Think you can help Wenwen out?
+      </p>
 
       <div className={styles.game} ref={boardRef}>
         <div className={styles.scores}>
