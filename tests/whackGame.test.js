@@ -1,4 +1,4 @@
-const { BOXES, STOCK, FREEZE, isFrozen, newGame, play } = require('../src/components/whackGame')
+const { BOXES, STOCK, FREEZE, isFrozen, newGame, play, verdict } = require('../src/components/whackGame')
 
 const tick = (elapsed, roll = 0.9, pick = 0) => ({ type: 'tick', elapsed, roll, pick })
 const run = (...actions) => actions.reduce(play, play(newGame(), { type: 'start' }))
@@ -56,6 +56,12 @@ describe('I am not a Bot, the game', () => {
     expect(late.stock).toBe(before.stock - FREEZE + 1)
     expect(isFrozen(play(late, tick(1)))).toBe(false)
     expect(upCount(play(late, tick(400)))).toBe(1)
+  })
+
+  test('the verdict changes every 20 points, up to 100', () => {
+    const verdicts = [0, 20, 40, 60, 80, 100].map(verdict)
+    expect(new Set(verdicts).size).toBe(6)
+    expect([19, 39, 59, 79, 99, 180].map(verdict)).toEqual(verdicts)
   })
 
   test('an empty box does nothing', () => {

@@ -1,5 +1,6 @@
 import * as React from 'react'
-import { card } from './layout.module.css'
+import { Link } from 'gatsby'
+import { card, button } from './layout.module.css'
 import * as styles from './poem.module.css'
 
 /** "I Wash the Shirt" becomes "i-wash-the-shirt", so a link to one poem says which it is. */
@@ -46,6 +47,7 @@ const Poem = ({ id, poem }) => (
         </div>
       )}
     </div>
+    {poem.contentId === 'poem-bot' && <Link to="/game/" className={`${button} ${styles.game}`}>Play the game</Link>}
     {poem.note && (
       <details className={styles.note}>
         <summary>Behind the poem</summary>

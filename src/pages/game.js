@@ -3,7 +3,7 @@ import { Link, graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
 import { toAnchor } from '../components/poem'
-import { COMBO, STOCK, isFrozen, newGame, play, worth } from '../components/whackGame'
+import { COMBO, STOCK, isFrozen, newGame, play, verdict, worth } from '../components/whackGame'
 import { pageTitle, lead, button, pill } from '../components/layout.module.css'
 import * as styles from './game.module.css'
 
@@ -58,7 +58,7 @@ const GamePage = ({ data }) => {
   const [best, setBest] = React.useState(0)
   const boardRef = React.useRef(null)
   const endedAt = React.useRef(0)
-  const { phase, score, stock, boxes } = game
+  const { phase, score, stock, streak, boxes } = game
   const frozen = phase === 'playing' && isFrozen(game)
 
   React.useEffect(() => setBest(readBest()), [])
@@ -92,19 +92,19 @@ const GamePage = ({ data }) => {
   return (
     <Layout side="fun">
       <h1 className={pageTitle}>I am not a Bot</h1>
-      <p className={`${lead} ${styles.rules}`}>
-        Whack the New Balances, not the bots. Every {COMBO} in a row are worth more, until you miss one.
-      </p>
+      <p className={`${lead} ${styles.rules}`}>Whack the New Balances, not the bots.</p>
 
       <div className={styles.game} ref={boardRef}>
         <div className={styles.scores}>
           <span>Score: <b>{score}</b></span>
-          <b>+{worth(game)}</b>
           <span>Best: <b>{best}</b></span>
         </div>
-        <div className={styles.stock} aria-hidden="true">
+        <div className={styles.meters} aria-hidden="true">
+          <span>Combo</span>
+          <div className={styles.track}><div className={styles.streak} style={{ width: `${streak % COMBO / COMBO * 100}%` }} /></div>
+          <b>+{worth(game)}</b>
           <span>Stock</span>
-          <div className={styles.track}><div className={styles.left} style={{ width: `${stock / STOCK * 100}%` }} /></div>
+          <div className={`${styles.track} ${styles.wide}`}><div className={styles.left} style={{ width: `${stock / STOCK * 100}%` }} /></div>
         </div>
 
         <div className={styles.board}>
@@ -131,6 +131,7 @@ const GamePage = ({ data }) => {
           {phase !== 'playing' && (
             <div className={styles.cover}>
               {phase === 'over' && <p className={styles.soldOut}>Out of stock!</p>}
+              {phase === 'over' && <p>{verdict(score)}</p>}
               <button type="button" className={button} onClick={start}>{phase === 'over' ? 'Play again' : 'Start'}</button>
               {phase === 'over' && poem && (
                 <Link className={pill} to={`/poems/#${toAnchor(poem.title)}`}>Read the poem behind it</Link>
@@ -138,7 +139,7 @@ const GamePage = ({ data }) => {
             </div>
           )}
         </div>
-        <p className={styles.srOnly} role="status">{phase === 'over' ? `Out of stock! Score: ${score}` : frozen && 'Captcha failed!'}</p>
+        <p className={styles.srOnly} role="status">{phase === 'over' ? `Out of stock! Score: ${score}. ${verdict(score)}` : frozen && 'Captcha failed!'}</p>
       </div>
     </Layout>
   )

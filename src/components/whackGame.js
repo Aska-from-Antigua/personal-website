@@ -13,6 +13,18 @@ export const newGame = (phase = 'ready') => ({
   phase, clock: 0, stock: STOCK, score: 0, streak: 0, frozenUntil: 0, nextAt: 400, boxes: Array(BOXES).fill(emptyBox),
 })
 
+// The last word on a game, by the lowest score that earns it.
+const VERDICTS = [
+  [100, 'Wow, you beat the scalpers. Now I know who to call for the next drop.'],
+  [80, 'Oh, you were so close, almost had it.'],
+  [60, 'I guess Wenwen will never get her shoes.'],
+  [40, 'You’re not beating the scalpers with that speed.'],
+  [20, 'Were you even trying, bro?'],
+  [0, 'You might just be a bot.'],
+]
+
+export const verdict = (score) => VERDICTS.find(([lowest]) => score >= lowest)[1]
+
 /** What the next shoe is worth. */
 export const worth = ({ streak }) => 1 + Math.floor(streak / COMBO)
 

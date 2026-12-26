@@ -22,26 +22,43 @@
   font-weight: 900;
 }
 
-.stock {
+.meters {
   align-items: center;
-  display: flex;
+  display: grid;
   font-size: 16px;
   font-weight: 600;
-  gap: 12px;
+  gap: 4px 12px;
+  grid-template-columns: auto 1fr minmax(28px, auto);
   margin: 6px 0 14px;
+}
+
+.meters b {
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 900;
+  text-align: right;
 }
 
 .track {
   background: var(--pill);
   border-radius: 999px;
-  flex: 1;
   height: 14px;
   overflow: hidden;
 }
 
-.left {
+.wide {
+  grid-column: span 2;
+}
+
+.left,
+.streak {
   background: var(--accent);
   height: 100%;
+}
+
+.streak {
+  background: #fff;
+  transition: width 0.15s;
 }
 
 .board {
