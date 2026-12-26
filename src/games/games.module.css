@@ -105,6 +105,14 @@
   transition: transform 0.12s;
 }
 
+.goal {
+  animation: goal 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes goal {
+  from { opacity: 0.15; }
+}
+
 .marcher {
   transition: transform 0.22s linear;
 }

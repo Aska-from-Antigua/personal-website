@@ -1,7 +1,5 @@
 // The drawings of the games, as SVG. Each is centered on 0,0 unless it fills the board.
 
-export const GOLD = '#ffd45e'
-
 export const GULL = '<g stroke="#33415c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12-8C16-34 8-58-14-74c2 24-8 44-16 62z" fill="#9fb0c6"/><path d="M-36 2l-28-7 8 9-9 8 31 1z" fill="#e6ebf2"/><path d="M-40 4C-22-12 14-18 34-17c4-9 20-11 26-2 3 5 2 10-2 13C46 12 8 24-14 18-26 15-34 10-40 4z" fill="#fff"/><path d="M59-18l17 5q2 4-3 5l-15-1z" fill="#ffb01f"/><circle cx="51" cy="-15" r="2.600" fill="#1b1119" stroke="none"/><path d="M18-9C4-36-22-56-58-58c10 6 14 10 16 14-6-1-10 0-13 2 9 3 14 8 17 13-5 0-8 1-10 3 14 5 20 20 38 22 12 1 14-3 10-5z" fill="#c3cfdf"/><path d="M-58-58c10 6 14 10 16 14-6-1-10 0-13 2l11 5 6-14c-6-4-13-6-20-7z" fill="#33415c"/></g>'
 
 export const AVOCADO = '<path d="M0-22c8 0 9 10 14 17 7 11 0 25-14 25s-21-14-14-25C-9-12-8-22 0-22z" fill="#2f5d2c"/><path d="M0-17c5 0 6 8 10 14 6 9 0 18-10 18s-16-9-10-18c4-6 5-14 10-14z" fill="#d9e98a"/><circle cy="5" r="7" fill="#8a4b22"/><circle cx="-2" cy="3" r="2" fill="#c98a5a"/>'
