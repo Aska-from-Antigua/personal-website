@@ -3,7 +3,7 @@ import { Game, GameHead } from '../../games/game'
 import * as rules from '../../games/godRules'
 import GodBoard from '../../games/godBoard'
 
-const ending = (score) => (score < 100 ? 'I’m not a good god.' : 'I am a great god, but only by my standards.')
+const ending = (score) => (score < 100 ? 'I’m not a good god.' : 'I am a great god but only by my standards.')
 
 const GodPage = () => (
   <Game id="god" rules={rules} ending={ending}>
