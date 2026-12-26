@@ -1,6 +1,6 @@
-const { BOXES, STOCK, FREEZE, isFrozen, newGame, play, verdict } = require('../src/components/whackGame')
+const { BOXES, STOCK, FREEZE, isFrozen, newGame, play, verdict } = require('../src/games/botRules')
 
-const tick = (elapsed, roll = 0.9, pick = 0) => ({ type: 'tick', elapsed, roll, pick })
+const tick = (elapsed, roll = 0.9, pick = 0) => ({ type: 'tick', elapsed, random: [pick, roll] })
 const run = (...actions) => actions.reduce(play, play(newGame(), { type: 'start' }))
 const upCount = (game) => game.boxes.filter((box) => box.up).length
 

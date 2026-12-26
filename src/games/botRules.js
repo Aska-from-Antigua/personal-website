@@ -1,7 +1,7 @@
-// The rules of the game, apart from the page so they can be tested. Times are in milliseconds.
+// The rules of I am not a Bot, apart from the page so they can be tested. Times are in milliseconds.
 
 export const BOXES = 9
-export const STOCK = 30000 // The stock is the clock.
+export const STOCK = 45000 // The stock is the clock.
 export const FREEZE = 3000 // How long a bot keeps you from playing. The stock still runs down.
 export const COMBO = 5 // Every this many shoes in a row, each one is worth a point more.
 const BOT_CHANCE = 0.25
@@ -32,8 +32,8 @@ export const isFrozen = ({ clock, frozenUntil }) => clock < frozenUntil
 
 const replace = (boxes, index, change) => boxes.map((box, i) => (i === index ? { ...box, ...change } : box))
 
-// Time passes. The two random numbers, from 0 up to 1, pick the box and what comes out of it.
-const tick = (game, { elapsed, pick, roll }) => {
+// Time passes. The random numbers, from 0 up to 1, pick the box and what comes out of it.
+const tick = (game, { elapsed, random: [pick, roll] }) => {
   const clock = game.clock + elapsed
   const stock = Math.max(0, game.stock - elapsed)
   if (!stock) return { ...game, clock, stock, phase: 'over' }
@@ -52,7 +52,7 @@ const tick = (game, { elapsed, pick, roll }) => {
     clock,
     stock,
     streak,
-    nextAt: clock + 650 - 300 * sold,
+    nextAt: clock + 780 - 380 * sold,
     boxes: replace(boxes, free[Math.floor(pick * free.length)], {
       kind: roll < BOT_CHANCE ? 'bot' : 'shoe', up: true, hit: false, until: clock + 1200 - 500 * sold,
     }),

@@ -18,7 +18,13 @@ const PAGES = [
   'experience/index.html',
   'aska-awards/index.html',
   'poems/index.html',
-  'game/index.html',
+  'games/index.html',
+  'games/lost/index.html',
+  'games/if-i-were-a-god/index.html',
+  'games/big-bad-bird/index.html',
+  'games/palladium-punch/index.html',
+  'games/i-wash-the-shirt/index.html',
+  'games/i-am-not-a-bot/index.html',
 ]
 
 /**
