@@ -10,7 +10,7 @@ Live site: https://jerryaska.com
 - **Experience** and **Resume** – The work side: jobs and schools with their press, and the resume as a PDF
 - **Aska Awards** – Also on the work side: the awards for top students at Villa Primary School
 - **About** and **Poems** – The fun side: a short life story, and poems with the stories behind them
-- **Game** – Also on the fun side: whack the New Balances before they sell out, and leave the bots alone
+- **Game** – Also on the fun side: named after a poem: whack the New Balances before they sell out, and leave the bots alone
 - **404 page** – A lost page, and a random poem
 
 ## Tech Stack

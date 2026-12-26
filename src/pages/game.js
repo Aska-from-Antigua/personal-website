@@ -3,12 +3,12 @@ import { Link, graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
 import { toAnchor } from '../components/poem'
-import { STOCK, newGame, play } from '../components/whackGame'
+import { COMBO, STOCK, isFrozen, newGame, play, worth } from '../components/whackGame'
 import { pageTitle, lead, button, pill } from '../components/layout.module.css'
 import * as styles from './game.module.css'
 
 const TICK = 50
-const BEST_KEY = 'out-of-stock-best'
+const BEST_KEY = 'not-a-bot-best'
 
 // The best score is only a nicety, so a browser that blocks storage goes without.
 const readBest = () => {
@@ -44,10 +44,13 @@ const Bot = () => (
 
 const boxLabel = ({ kind, up }, index) => `Box ${index + 1}: ${up ? kind : 'empty'}`
 
-const result = (score) => {
-  if (!score) return 'Not one pair. The bots got them all.'
-  return `You got ${score} ${score === 1 ? 'pair' : 'pairs'} before the bots got the rest.`
-}
+/** Covers the boxes while you're frozen. */
+const Tease = () => (
+  <div className={`${styles.cover} ${styles.tease}`}>
+    <p className={styles.speech}>Captcha failed!</p>
+    <Bot />
+  </div>
+)
 
 const GamePage = ({ data }) => {
   const poem = data.contentPoem
@@ -56,6 +59,7 @@ const GamePage = ({ data }) => {
   const boardRef = React.useRef(null)
   const endedAt = React.useRef(0)
   const { phase, score, stock, boxes } = game
+  const frozen = phase === 'playing' && isFrozen(game)
 
   React.useEffect(() => setBest(readBest()), [])
 
@@ -68,17 +72,7 @@ const GamePage = ({ data }) => {
       dispatch({ type: 'tick', elapsed: Math.min(now - last, TICK * 2), pick: Math.random(), roll: Math.random() })
       last = now
     }, TICK)
-    // The boxes are laid out like the number row reads: 1 is the first, 9 the last.
-    const onKeyDown = (event) => {
-      if (/^[1-9]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) {
-        dispatch({ type: 'whack', index: event.key - 1 })
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      clearInterval(timer)
-      window.removeEventListener('keydown', onKeyDown)
-    }
+    return () => clearInterval(timer)
   }, [phase])
 
   React.useEffect(() => {
@@ -97,14 +91,15 @@ const GamePage = ({ data }) => {
 
   return (
     <Layout side="fun">
-      <h1 className={pageTitle}>Out of Stock</h1>
+      <h1 className={pageTitle}>I am not a Bot</h1>
       <p className={`${lead} ${styles.rules}`}>
-        Whack the New Balances before they sell out. Hit a bot and you fail the captcha, which costs you stock.
+        Whack the New Balances, not the bots. Every {COMBO} in a row are worth more, until you miss one.
       </p>
 
       <div className={styles.game} ref={boardRef}>
         <div className={styles.scores}>
-          <span>Pairs: <b>{score}</b></span>
+          <span>Score: <b>{score}</b></span>
+          <b>+{worth(game)}</b>
           <span>Best: <b>{best}</b></span>
         </div>
         <div className={styles.stock} aria-hidden="true">
@@ -128,14 +123,14 @@ const GamePage = ({ data }) => {
               key={index}
             >
               <span className={styles.item}>{box.kind === 'bot' ? <Bot /> : <Shoe />}</span>
-              <span className={styles.front}>{index + 1}</span>
-              {box.hit && box.up && <span className={styles.pop}>{box.kind === 'bot' ? 'Bot!' : '+1'}</span>}
+              <span className={styles.front} />
+              {box.hit && box.up && <span className={styles.pop}>+{box.points}</span>}
             </button>
           ))}
+          {frozen && <Tease />}
           {phase !== 'playing' && (
             <div className={styles.cover}>
               {phase === 'over' && <p className={styles.soldOut}>Out of stock!</p>}
-              {phase === 'over' && <p>{result(score)}</p>}
               <button type="button" className={button} onClick={start}>{phase === 'over' ? 'Play again' : 'Start'}</button>
               {phase === 'over' && poem && (
                 <Link className={pill} to={`/poems/#${toAnchor(poem.title)}`}>Read the poem behind it</Link>
@@ -143,9 +138,7 @@ const GamePage = ({ data }) => {
             </div>
           )}
         </div>
-        <p className={styles.keys}>On a keyboard, keys 1 to 9 whack the boxes.</p>
-        <p className={styles.srOnly} role="status">{phase === 'over' ? `Out of stock! ${result(score)}` : ''}</p>
-        <p className={styles.small}>Just a joke between me and my cart. New Balance has nothing to do with this game.</p>
+        <p className={styles.srOnly} role="status">{phase === 'over' ? `Out of stock! Score: ${score}` : frozen && 'Captcha failed!'}</p>
       </div>
     </Layout>
   )
@@ -158,7 +151,7 @@ export const query = graphql`
 `
 
 export const Head = () => (
-  <Seo title="Out of Stock" description="A small game by Jerry Aska: whack the New Balances before they sell out, and don't hit the bots." pathname="/game/" side="fun" />
+  <Seo title="I am not a Bot" description="A small game by Jerry Aska: whack the New Balances before they sell out, and don't hit the bots." pathname="/game/" side="fun" />
 )
 
 export default GamePage

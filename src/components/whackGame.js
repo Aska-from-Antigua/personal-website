@@ -1,16 +1,22 @@
 // The rules of the game, apart from the page so they can be tested. Times are in milliseconds.
 
 export const BOXES = 9
-export const STOCK = 30000 // The stock is the clock: it runs out by itself, and faster when a bot is hit.
-export const CAPTCHA_COST = 3000
+export const STOCK = 30000 // The stock is the clock.
+export const FREEZE = 3000 // How long a bot keeps you from playing. The stock still runs down.
+export const COMBO = 5 // Every this many shoes in a row, each one is worth a point more.
 const BOT_CHANCE = 0.25
 const REST = 200 // How long a box stays shut, so nothing changes while it's still sinking.
 
 const emptyBox = { kind: 'shoe', up: false, hit: false, until: -REST }
 
 export const newGame = (phase = 'ready') => ({
-  phase, clock: 0, stock: STOCK, score: 0, nextAt: 400, boxes: Array(BOXES).fill(emptyBox),
+  phase, clock: 0, stock: STOCK, score: 0, streak: 0, frozenUntil: 0, nextAt: 400, boxes: Array(BOXES).fill(emptyBox),
 })
+
+/** What the next shoe is worth. */
+export const worth = ({ streak }) => 1 + Math.floor(streak / COMBO)
+
+export const isFrozen = ({ clock, frozenUntil }) => clock < frozenUntil
 
 const replace = (boxes, index, change) => boxes.map((box, i) => (i === index ? { ...box, ...change } : box))
 
@@ -20,9 +26,12 @@ const tick = (game, { elapsed, pick, roll }) => {
   const stock = Math.max(0, game.stock - elapsed)
   if (!stock) return { ...game, clock, stock, phase: 'over' }
 
-  const boxes = game.boxes.map((box) => (box.up && box.until <= clock ? { ...box, up: false } : box))
+  const isLeaving = (box) => box.up && box.until <= clock
+  // A shoe that gets away ends the streak.
+  const streak = game.boxes.some((box) => isLeaving(box) && box.kind === 'shoe' && !box.hit) ? 0 : game.streak
+  const boxes = game.boxes.map((box) => (isLeaving(box) ? { ...box, up: false } : box))
   const free = boxes.flatMap((box, index) => (!box.up && clock - box.until >= REST ? [index] : []))
-  if (clock < game.nextAt || !free.length) return { ...game, clock, stock, boxes }
+  if (clock < game.nextAt || !free.length) return { ...game, clock, stock, streak, boxes }
 
   // It speeds up as the stock goes down.
   const sold = 1 - stock / STOCK
@@ -30,6 +39,7 @@ const tick = (game, { elapsed, pick, roll }) => {
     ...game,
     clock,
     stock,
+    streak,
     nextAt: clock + 650 - 300 * sold,
     boxes: replace(boxes, free[Math.floor(pick * free.length)], {
       kind: roll < BOT_CHANCE ? 'bot' : 'shoe', up: true, hit: false, until: clock + 1200 - 500 * sold,
@@ -39,11 +49,25 @@ const tick = (game, { elapsed, pick, roll }) => {
 
 const whack = (game, { index }) => {
   const box = game.boxes[index]
-  if (!box.up || box.hit) return game
-  const boxes = replace(game.boxes, index, { hit: true, until: game.clock + 400 })
-  return box.kind === 'shoe'
-    ? { ...game, boxes, score: game.score + 1 }
-    : { ...game, boxes, stock: Math.max(0, game.stock - CAPTCHA_COST) }
+  if (isFrozen(game) || !box.up || box.hit) return game
+  if (box.kind === 'shoe') {
+    const points = worth(game)
+    return {
+      ...game,
+      score: game.score + points,
+      streak: game.streak + 1,
+      boxes: replace(game.boxes, index, { hit: true, points, until: game.clock + 400 }),
+    }
+  }
+  // The boxes all shut while the bot has its fun.
+  const frozenUntil = game.clock + FREEZE
+  return {
+    ...game,
+    streak: 0,
+    frozenUntil,
+    nextAt: frozenUntil + 300,
+    boxes: game.boxes.map((other) => (other.up ? { ...other, up: false, until: game.clock } : other)),
+  }
 }
 
 export const play = (game, action) => {

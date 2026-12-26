@@ -9,6 +9,7 @@
 }
 
 .scores {
+  align-items: center;
   display: flex;
   font-size: 20px;
   font-weight: 600;
@@ -94,17 +95,11 @@
 }
 
 .front {
-  align-items: center;
   background: linear-gradient(#e4572e 24%, #b93a1b 24%);
   border-radius: 4px 4px 10px 10px;
   bottom: 0;
-  display: flex;
-  font-size: 15px;
-  font-weight: 600;
   height: 36%;
-  justify-content: center;
   left: 0;
-  padding-top: 7%;
   position: absolute;
   right: 0;
 }
@@ -118,10 +113,6 @@
   right: 0;
   text-shadow: 0 2px 4px #000, 0 0 8px #000;
   top: 4%;
-}
-
-.box[data-kind='bot'] .pop {
-  color: #ff8d98;
 }
 
 .cover {
@@ -142,6 +133,42 @@
   margin: 0;
 }
 
+.tease > svg {
+  animation: dance 0.6s ease-in-out infinite;
+  transform-origin: bottom;
+  width: 50%;
+}
+
+.tease {
+  gap: 24px;
+  overflow: hidden;
+}
+
+.cover .speech {
+  background: #fff;
+  border-radius: 16px;
+  color: #1b1119;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 12px 18px;
+  position: relative;
+}
+
+.speech::after {
+  border: 10px solid transparent;
+  border-top-color: #fff;
+  content: '';
+  left: calc(50% - 10px);
+  position: absolute;
+  top: 100%;
+}
+
+@keyframes dance {
+  0%, 100% { transform: rotate(-12deg); }
+  25%, 75% { transform: translateY(-14%) scaleY(1.06); }
+  50% { transform: rotate(12deg); }
+}
+
 .cover button {
   cursor: pointer;
   font-family: inherit;
@@ -156,14 +183,6 @@
   line-height: 1.1;
 }
 
-.keys,
-.small {
-  color: var(--soft);
-  font-size: 14px;
-  margin: 14px 0 0;
-  text-align: center;
-}
-
 .srOnly {
   clip-path: inset(50%);
   height: 1px;
@@ -171,15 +190,4 @@
   overflow: hidden;
   position: absolute;
   width: 1px;
-}
-
-/* Touch screens have no use for the numbers. */
-@media (hover: none) {
-  .keys {
-    display: none;
-  }
-
-  .front {
-    color: transparent;
-  }
 }
