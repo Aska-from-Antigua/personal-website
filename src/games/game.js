@@ -125,12 +125,13 @@ export const Art = React.memo(function Art({ html, ...props }) {
  * The page of a game: its title, score, board, and the screens before and after it.
  * @param {{
  *   id: string, rules: { newGame: Function, play: Function }, ending: (score: number) => string, heading?: string,
- *   coverFrom?: string, isTall?: boolean, hasBest?: boolean, meters?: (game: object) => React.ReactNode, status?: (game: object) => string,
+ *   coverFrom?: string, coverDelay?: string, isTall?: boolean, hasBest?: boolean, meters?: (game: object) => React.ReactNode, status?: (game: object) => string,
  *   children: (game: object, dispatch: Function) => React.ReactNode,
  * }} props coverFrom keeps the top of the board in sight before the game and after a win.
+ * coverDelay is for boards that take a moment to show the end.
  * isTall is for boards that aren't square.
  */
-export const Game = ({ id, rules, ending, heading, coverFrom, isTall, hasBest = true, meters, status, children }) => {
+export const Game = ({ id, rules, ending, heading, coverFrom, coverDelay, isTall, hasBest = true, meters, status, children }) => {
   const { title, intro, poem: poemId } = GAMES.find((game) => game.id === id)
   const { allContentPoem } = useStaticQuery(graphql`query { allContentPoem { nodes { contentId title } } }`)
   const poem = allContentPoem.nodes.find(({ contentId }) => contentId === poemId)
@@ -205,7 +206,7 @@ export const Game = ({ id, rules, ending, heading, coverFrom, isTall, hasBest = 
         <div className={styles.board}>
           {children(game, dispatch)}
           {phase !== 'playing' && (
-            <div className={styles.cover} data-over={isOver} data-partial={isPartial} style={isPartial ? { top: coverFrom } : undefined}>
+            <div className={styles.cover} data-over={isOver} data-partial={isPartial} style={{ top: isPartial ? coverFrom : undefined, animationDelay: coverDelay }}>
               {isOver && heading && <p className={styles.heading}>{heading}</p>}
               {isOver && <p className={heading ? undefined : styles.ending}>{ending(score)}</p>}
               <div className={styles.buttons}>

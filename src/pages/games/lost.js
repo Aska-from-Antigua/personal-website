@@ -4,7 +4,7 @@ import * as rules from '../../games/lostRules'
 import LostBoard from '../../games/lostBoard'
 
 const LostPage = () => (
-  <Game id="lost" rules={rules} isTall hasBest={false} coverFrom="28%" ending={() => 'I’m 4c6f7374.'}>
+  <Game id="lost" rules={rules} isTall hasBest={false} coverFrom="28%" coverDelay="1.8s" ending={() => 'I’m 4c6f7374.'}>
     {(game, dispatch) => <LostBoard game={game} dispatch={dispatch} />}
   </Game>
 )
