@@ -3,7 +3,8 @@
 export const BOXES = 9
 export const STOCK = 45000 // The stock is the clock.
 export const FREEZE = 3000 // How long a bot keeps you from playing. The stock still runs down.
-export const COMBO = 5 // Every this many shoes in a row, each one is worth a point more.
+export const COMBO = 5 // Every this many shoes in a row, each one is worth a point more, up to three.
+export const MOST = 3
 const BOT_CHANCE = 0.25
 const REST = 200 // How long a box stays shut, so nothing changes while it's still sinking.
 
@@ -26,7 +27,7 @@ const VERDICTS = [
 export const verdict = (score) => VERDICTS.find(([lowest]) => score >= lowest)[1]
 
 /** What the next shoe is worth. */
-export const worth = ({ streak }) => 1 + Math.floor(streak / COMBO)
+export const worth = ({ streak }) => Math.min(MOST, 1 + Math.floor(streak / COMBO))
 
 export const isFrozen = ({ clock, frozenUntil }) => clock < frozenUntil
 

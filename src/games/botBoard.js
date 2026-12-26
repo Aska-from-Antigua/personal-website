@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { COMBO, STOCK, isFrozen, worth } from './botRules'
+import { COMBO, MOST, STOCK, isFrozen, worth } from './botRules'
 import * as styles from './games.module.css'
 
 const Shoe = () => (
@@ -40,7 +40,7 @@ const Tease = () => (
 export const BotMeters = ({ game }) => (
   <div className={styles.meters} aria-hidden="true">
     <span>Combo</span>
-    <div className={styles.track}><div className={styles.streak} style={{ width: `${game.streak % COMBO / COMBO * 100}%` }} /></div>
+    <div className={styles.track}><div className={styles.streak} style={{ width: `${(worth(game) === MOST ? 1 : game.streak % COMBO / COMBO) * 100}%` }} /></div>
     <b>+{worth(game)}</b>
     <span>Stock</span>
     <div className={`${styles.track} ${styles.wide}`}><div className={styles.left} style={{ width: `${game.stock / STOCK * 100}%` }} /></div>

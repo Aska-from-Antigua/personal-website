@@ -29,10 +29,11 @@ describe('I am not a Bot, the game', () => {
     return next
   }
 
-  test('every five in a row, a shoe is worth a point more', () => {
+  test('every five in a row, a shoe is worth a point more, up to three', () => {
     expect(streakOf(5).score).toBe(5)
     expect(streakOf(6).score).toBe(7)
     expect(streakOf(11).score).toBe(5 + 10 + 3)
+    expect(streakOf(17).score).toBe(5 + 10 + 21)
   })
 
   test('a shoe that gets away resets the streak, a bot that leaves does not', () => {

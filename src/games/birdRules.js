@@ -18,6 +18,7 @@ export const newGame = (phase = 'ready') => ({
   line: [[3, 6], [2, 6], [1, 6]],
   heading: [1, 0],
   turns: [],
+  waited: false,
   nextStep: STEP,
   worker: [6, 6],
   // It flies along a row or a column, forwards or backwards.
@@ -42,10 +43,12 @@ const step = (game, pick) => {
   const joined = same(head, game.worker)
   const rest = joined ? game.line : game.line.slice(0, -1)
   const stuck = head.some((place) => place < 0 || place >= SIZE) || rest.some((place) => same(place, head))
-  if (stuck) return { ...game, phase: 'over' }
+  // There's one step to still turn away before it counts.
+  if (stuck && game.waited) return { ...game, phase: 'over' }
+  if (stuck) return { ...game, heading, turns, waited: true, nextStep: game.nextStep + STEP }
 
   const line = [head, ...rest]
-  const next = { ...game, line, heading, turns, nextStep: game.nextStep + STEP }
+  const next = { ...game, line, heading, turns, waited: false, nextStep: game.nextStep + STEP }
   if (!joined) return next
   const free = [...Array(SIZE * SIZE)].map((_, index) => [index % SIZE, Math.floor(index / SIZE)])
     .filter((place) => !line.some((other) => same(other, place)))
@@ -64,7 +67,7 @@ const tick = (game, { elapsed, random }) => {
     next = { ...next, bird: { across, index, forwards: random[3] < 0.5, start: next.clock + REST } }
   }
   const bird = birdAt(next)
-  const caught = bird && bird.every((place, axis) => Math.abs(place - next.line[0][axis]) < 0.75)
+  const caught = bird && bird.every((place, axis) => Math.abs(place - next.line[0][axis]) < 0.6)
   return caught ? { ...next, phase: 'over' } : next
 }
 

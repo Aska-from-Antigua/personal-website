@@ -15,7 +15,7 @@ const SPACING = 190
 const WORTH = 2 // There are two avocados to each column, so 100 points take about 50 seconds.
 
 /** From 50 points on, the gaps get smaller little by little. */
-export const sizeFor = (score) => Math.max(SMALLEST_GAP, GAP - Math.max(0, score - 50))
+export const sizeFor = (score) => Math.max(SMALLEST_GAP, GAP - Math.max(0, score - 50) * 1.2)
 
 // gap is the middle of the gap, size its height.
 const column = (x, gap, size) => ({ x, gap, size })

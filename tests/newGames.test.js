@@ -67,7 +67,7 @@ describe('If I were a god', () => {
   })
 
   test('the gaps get smaller from 50 points on, down to a limit', () => {
-    expect([0, 50, 75, 100, 500].map(god.sizeFor)).toEqual([148, 148, 123, 98, 84])
+    expect([0, 50, 75, 100, 500].map(god.sizeFor)).toEqual([148, 148, 118, 88, 84])
   })
 })
 
@@ -80,8 +80,17 @@ describe('Big Bad Bird', () => {
     expect(joined.line).toHaveLength(4)
   })
 
+  test('there is one step to still turn away from the edge', () => {
+    const waiting = run(bird, { ...start, line: [[8, 6], [7, 6], [6, 6]] }, bird.STEP + 20)
+    expect(waiting).toMatchObject({ phase: 'playing', waited: true })
+    expect(run(bird, waiting, bird.STEP + 20).phase).toBe('over')
+    const turned = run(bird, bird.play(waiting, { type: 'turn', heading: [0, -1] }), bird.STEP + 20)
+    expect(turned).toMatchObject({ phase: 'playing', waited: false })
+    expect(turned.line[0]).toEqual([8, 5])
+  })
+
   test('the edge ends it, and turning back is ignored', () => {
-    expect(run(bird, start, 2000).phase).toBe('over')
+    expect(run(bird, start, 2400).phase).toBe('over')
     expect(bird.play(start, { type: 'turn', heading: [-1, 0] })).toBe(start)
   })
 
