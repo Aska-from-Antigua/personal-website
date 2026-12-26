@@ -29,14 +29,14 @@ const FOOD = MAP.join('').replace(/#/g, ' ').split('')
 const isOpen = (column, row) => MAP[row][column] !== '#'
 const isReverse = (a, b) => Boolean(a && b) && a[0] === -b[0] && a[1] === -b[1]
 
-const places = (clock) => ({
+const places = {
   player: { column: 6, row: 11, heading: null, moved: 0, wanted: null },
   // They leave one after the other.
-  rats: HOMES.map(([column, row], index) => ({ column, row, heading: null, moved: 0, outAt: clock + 800 + index * 1800, caught: false })),
-})
+  rats: HOMES.map(([column, row], index) => ({ column, row, heading: null, moved: 0, outAt: 800 + index * 1800, caught: false })),
+}
 
 export const newGame = (phase = 'ready') => ({
-  phase, clock: 0, score: 0, lives: 3, food: FOOD, scaredUntil: 0, pausedUntil: 0, ...places(0),
+  phase, clock: 0, score: 0, food: FOOD, scaredUntil: 0, ...places,
 })
 
 /** Where something is, between two squares while it moves. */
@@ -90,7 +90,6 @@ const moveRat = (rat, index, game, seconds, random) => {
 
 const tick = (game, { elapsed, random }) => {
   const clock = game.clock + elapsed
-  if (clock < game.pausedUntil) return { ...game, clock }
   const seconds = elapsed / 1000
   const player = movePlayer(game.player, seconds)
   let next = { ...game, clock, player }
@@ -124,9 +123,7 @@ const tick = (game, { elapsed, random }) => {
       )),
     }
   }
-  const lives = game.lives - 1
-  if (!lives) return { ...next, rats, lives, phase: 'over' }
-  return { ...next, lives, pausedUntil: clock + 900, ...places(clock + 900) }
+  return { ...next, rats, phase: 'over' }
 }
 
 const turn = (game, wanted) => {

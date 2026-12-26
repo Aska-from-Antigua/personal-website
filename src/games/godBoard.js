@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { GAP, GULL_X } from './godRules'
+import { GULL_X } from './godRules'
 import { Art, useKeys } from './game'
 import { AVOCADO, FROG, GULL, SKY, WATER, column } from './art'
 import * as styles from './games.module.css'
@@ -19,10 +19,10 @@ const GodBoard = ({ game, dispatch }) => {
   return (
     <svg viewBox="0 0 360 420" className={styles.steered} onPointerDown={() => dispatch({ type: 'flap' })}>
       <Art html={SKY} />
-      {columns.map(({ x, gap }, index) => (
+      {columns.map(({ x, gap, size }, index) => (
         <React.Fragment key={index}>
-          <Art html={TOP} transform={`translate(${x} ${gap - GAP / 2})`} />
-          <Art html={BOTTOM} transform={`translate(${x} ${gap + GAP / 2})`} />
+          <Art html={TOP} transform={`translate(${x} ${gap - size / 2})`} />
+          <Art html={BOTTOM} transform={`translate(${x} ${gap + size / 2})`} />
         </React.Fragment>
       ))}
       {avocados.map((avocado, index) => <Art html={AVOCADO} transform={`translate(${avocado.x} ${avocado.y}) scale(.8)`} key={index} />)}

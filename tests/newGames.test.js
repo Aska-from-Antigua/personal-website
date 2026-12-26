@@ -63,7 +63,11 @@ describe('If I were a god', () => {
   test('avocados score, columns end it', () => {
     const near = { ...god.newGame('playing'), avocados: [{ x: god.GULL_X, y: 185 }], speed: 0 }
     expect(god.play(near, tick())).toMatchObject({ score: 2, phase: 'playing' })
-    expect(god.play({ ...near, columns: [{ x: god.GULL_X, gap: 300 }] }, tick()).phase).toBe('over')
+    expect(god.play({ ...near, columns: [{ x: god.GULL_X, gap: 300, size: 148 }] }, tick()).phase).toBe('over')
+  })
+
+  test('the gaps get smaller from 50 points on, down to a limit', () => {
+    expect([0, 50, 75, 100, 500].map(god.sizeFor)).toEqual([148, 148, 123, 98, 84])
   })
 })
 
@@ -100,14 +104,12 @@ describe('Palladium Punch', () => {
     expect(palladium.play(palladium.play(start, { type: 'turn', heading: [0, 1] }), tick()).player.heading).toBeNull()
   })
 
-  test('a rat costs a life, and the third ends it', () => {
-    const bitten = palladium.play({ ...start, rats: [ratHere] }, tick())
-    expect(bitten).toMatchObject({ lives: 2, phase: 'playing' })
-    expect(palladium.play({ ...start, lives: 1, rats: [ratHere] }, tick()).phase).toBe('over')
+  test('a rat ends it', () => {
+    expect(palladium.play({ ...start, rats: [ratHere] }, tick()).phase).toBe('over')
   })
 
   test('with a cat, the rats are the ones that get caught', () => {
-    expect(palladium.play({ ...start, scaredUntil: 5000, rats: [ratHere] }, tick())).toMatchObject({ score: 2, lives: 3 })
+    expect(palladium.play({ ...start, scaredUntil: 5000, rats: [ratHere] }, tick())).toMatchObject({ score: 2, phase: 'playing' })
   })
 })
 

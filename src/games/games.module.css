@@ -127,18 +127,6 @@
   transition: width 0.15s;
 }
 
-.lives {
-  color: #ffd45e;
-  font-size: 20px;
-  line-height: 1;
-  margin: 4px 0 12px;
-}
-
-.lives s {
-  opacity: 0.3;
-  text-decoration: none;
-}
-
 .board,
 .still {
   border: 2.5px solid var(--card-stroke);
