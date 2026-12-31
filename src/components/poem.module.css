@@ -90,11 +90,14 @@
   white-space: pre-line;
 }
 
+/* The same lines on every screen, so they get small enough for the widest one to fit, beside any photos too. */
 .shaped {
-  font-size: 16px;
+  font-size: min(16px, calc((100cqw + 28px) / var(--widest)));
   line-height: 1.5;
-  margin: 28px 0 8px;
+  margin: 28px -14px 8px;
   text-align: center;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
   white-space: pre;
 }
 
@@ -112,6 +115,10 @@
   flex: 1;
   font-weight: 400;
   min-width: 0;
+}
+
+.text:has(> .shaped) {
+  container-type: inline-size;
 }
 
 .photos {
@@ -174,17 +181,6 @@
 
   .body[data-photos='1'] .photos {
     max-width: 260px;
-  }
-}
-
-/* The same lines on every screen, so on a phone they get small enough for the widest one to fit. */
-@container (max-width: 720px) {
-  .shaped {
-    font-size: min(16px, calc((100cqw + 28px) / var(--widest)));
-    margin-left: -14px;
-    margin-right: -14px;
-    text-size-adjust: 100%;
-    -webkit-text-size-adjust: 100%;
   }
 }
 
