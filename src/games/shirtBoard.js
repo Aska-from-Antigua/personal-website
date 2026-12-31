@@ -25,6 +25,12 @@ const ShirtBoard = ({ game, dispatch, words }) => {
   const { soap, paddle, broken, spare, clock } = game
   useKeys(game, dispatch, pushFor)
   useKeys(game, dispatch, stopFor, 'keyup')
+  // A key that's let go in another window never says so.
+  React.useEffect(() => {
+    const stop = () => dispatch({ type: 'push', push: 0 })
+    window.addEventListener('blur', stop)
+    return () => window.removeEventListener('blur', stop)
+  }, [dispatch])
   const slide = (event) => {
     const { left, width } = event.currentTarget.getBoundingClientRect()
     dispatch({ type: 'move', x: (event.clientX - left) / width * WIDTH })

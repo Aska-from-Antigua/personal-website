@@ -1,9 +1,9 @@
 import * as React from 'react'
-import { Link } from 'gatsby'
+import { Link, graphql } from 'gatsby'
 import Layout from '../../components/layout'
 import Seo from '../../components/seo'
 import { pageTitle, lead } from '../../components/layout.module.css'
-import { GAMES } from '../../games/games'
+import { gameFor } from '../../games/games'
 import * as lostRules from '../../games/lostRules'
 import * as godRules from '../../games/godRules'
 import * as birdRules from '../../games/birdRules'
@@ -28,12 +28,15 @@ const STILLS = {
   bot: <BotStill />,
 }
 
-const GamesPage = () => (
+// In the order of the poems.
+const inOrder = (poems) => poems.map(({ contentId }) => gameFor(contentId)).filter(Boolean)
+
+const GamesPage = ({ data }) => (
   <Layout side="fun">
     <h1 className={pageTitle}>Games</h1>
     <p className={lead}>One for each poem.</p>
     <ul className={styles.list}>
-      {GAMES.map(({ id, title, path }) => (
+      {inOrder(data.allContentPoem.nodes).map(({ id, title, path }) => (
         <li key={id}>
           <Link to={path}>
             <span className={styles.still} aria-hidden="true">{STILLS[id]}</span>
@@ -44,6 +47,12 @@ const GamesPage = () => (
     </ul>
   </Layout>
 )
+
+export const query = graphql`
+  query {
+    allContentPoem(sort: { position: ASC }) { nodes { contentId } }
+  }
+`
 
 export const Head = () => <Seo title="Games" description="Small games by Jerry Aska, one for each of his poems." pathname="/games/" side="fun" />
 
