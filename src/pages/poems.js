@@ -2,12 +2,9 @@ import * as React from 'react'
 import { graphql } from 'gatsby'
 import Layout from '../components/layout'
 import Seo from '../components/seo'
-import Poem from '../components/poem'
+import Poem, { toAnchor } from '../components/poem'
 import { pageTitle, lead, pill, pills } from '../components/layout.module.css'
 import { list, poems } from '../components/poem.module.css'
-
-/** "I Wash the Shirt" becomes "i-wash-the-shirt", so a link to one poem says which it is. */
-const toAnchor = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 const PoemsPage = ({ data }) => {
   const page = data.contentPage

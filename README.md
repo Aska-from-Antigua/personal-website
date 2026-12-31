@@ -10,6 +10,7 @@ Live site: https://jerryaska.com
 - **Experience** and **Resume** – The work side: jobs and schools with their press, and the resume as a PDF
 - **Aska Awards** – Also on the work side: the awards for top students at Villa Primary School
 - **About** and **Poems** – The fun side: a short life story, and poems with the stories behind them
+- **Games** – Also on the fun side: a small game for each poem. The rules are in `src/games/*Rules.js`, and `tests/balance.test.js` plays them to check that 100 points take about a minute
 - **404 page** – A lost page, and a random poem
 
 ## Tech Stack
@@ -145,6 +146,7 @@ The fixed addresses of the photos and resume are at the top of `src/data/content
 ## Project Structure
 
 - `src/components` - Reusable UI components and layout primitives
+- `src/games` - The games: for each one its rules (`*Rules.js`) and its drawing (`*Board.js`), in the shared `gameFrame.js`
 - `src/pages` - Gatsby route pages and page-scoped CSS modules
 - `src/styles` - Global fonts and design token variables
 - `src/data` - Content loading (`content.js`) and the built-in icons (`icons.js`)

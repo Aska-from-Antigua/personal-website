@@ -1,0 +1,192 @@
+.rules {
+  margin-bottom: 28px;
+}
+
+.game {
+  margin: 0 auto;
+  max-width: 480px;
+  scroll-margin: 12px;
+}
+
+.scores {
+  align-items: center;
+  display: flex;
+  font-size: 20px;
+  font-weight: 600;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+/* Both scores fit in one line with three digits. */
+@media (max-width: 380px) {
+  .scores {
+    font-size: 16px;
+    gap: 12px;
+  }
+}
+
+/* Room for the score and the meters, then as large as the board gets without scrolling. */
+.game[data-full='true'] {
+  background: var(--sky);
+  display: grid;
+  grid-template-columns: min(100%, 100dvh - 150px);
+  inset: 0;
+  margin: 0;
+  max-width: none;
+  overflow: auto;
+  padding: 12px;
+  place-content: center;
+  position: fixed;
+  z-index: 20;
+}
+
+.game[data-full='true'][data-tall='true'] {
+  grid-template-columns: min(100%, (100dvh - 100px) * 6 / 7);
+}
+
+.icons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* On a phone held sideways, the buttons move to the corner to leave the room to the game. */
+@media (max-height: 480px) {
+  .game[data-full='true'] .icons {
+    position: fixed;
+    right: 12px;
+    top: 12px;
+  }
+
+  .game[data-full='true'] .scores {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+
+.icon {
+  -webkit-tap-highlight-color: transparent;
+  background: var(--pill);
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  cursor: pointer;
+  height: 44px;
+  padding: 11px;
+  width: 44px;
+}
+
+.icon:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.icon svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.scores b {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.board {
+  border: 2.5px solid var(--card-stroke);
+  border-radius: 22px;
+  display: block;
+  margin-top: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.board svg {
+  display: block;
+  user-select: none;
+  width: 100%;
+}
+
+/* Swipes and drags are for the game, not for scrolling. */
+.steered {
+  cursor: pointer;
+  touch-action: none;
+}
+
+.cover {
+  align-items: center;
+  background: rgba(27, 17, 25, 0.86);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: absolute;
+  text-align: center;
+}
+
+.cover p {
+  margin: 0;
+}
+
+/* Leaves a moment to see how it ended. */
+.cover[data-over='true'] {
+  animation: cover 0.3s 0.6s backwards;
+}
+
+@keyframes cover {
+  from { opacity: 0; visibility: hidden; }
+}
+
+.cover .ending {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Fits in a strip at the bottom of the board. */
+.cover[data-partial='true'] {
+  gap: 10px;
+  padding: 8px;
+}
+
+.cover[data-partial='true'] .buttons > * {
+  font-size: 15px;
+  margin: 0;
+  padding: 9px 16px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.cover button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 20px;
+}
+
+.cover .heading {
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.srOnly {
+  clip-path: inset(50%);
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
