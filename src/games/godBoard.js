@@ -8,7 +8,8 @@ const TOP = column(true)
 const BOTTOM = column(false)
 const FROGS = [70, 246]
 
-const flapFor = ({ key }) => (key === ' ' || key === 'ArrowUp') && { type: 'flap' }
+// Holding the key is one flap.
+const flapFor = ({ key, repeat }) => (key === ' ' || key === 'ArrowUp') && { type: repeat ? 'hold' : 'flap' }
 
 const GodBoard = ({ game, dispatch }) => {
   const { y, speed, columns, avocados, clock, quackUntil, score } = game

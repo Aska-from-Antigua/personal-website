@@ -34,7 +34,7 @@ const inOrder = (poems) => poems.map(({ contentId }) => gameFor(contentId)).filt
 const GamesPage = ({ data }) => (
   <Layout side="fun">
     <h1 className={pageTitle}>Games</h1>
-    <p className={lead}>One for each poem.</p>
+    <p className={lead}>Inspired by the poems I’ve written over the years.</p>
     <ul className={styles.list}>
       {inOrder(data.allContentPoem.nodes).map(({ id, title, path }) => (
         <li key={id}>
@@ -54,6 +54,6 @@ export const query = graphql`
   }
 `
 
-export const Head = () => <Seo title="Games" description="Small games by Jerry Aska, one for each of his poems." pathname="/games/" side="fun" />
+export const Head = () => <Seo title="Games" description="Small games by Jerry Aska, inspired by poems written over the years." pathname="/games/" side="fun" />
 
 export default GamesPage

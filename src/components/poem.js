@@ -7,6 +7,9 @@ import * as styles from './poem.module.css'
 /** "I Wash the Shirt" becomes "i-wash-the-shirt", so a link to one poem says which it is. */
 export const toAnchor = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
+// About how wide the longest line is, in em.
+const widthOf = (text) => Math.ceil(Math.max(...text.split('\n').map((line) => line.trimEnd().length)) * 0.455)
+
 /** A poem's card. It starts open and can be closed. */
 const Poem = ({ id, poem }) => {
   const game = gameFor(poem.contentId)
@@ -17,8 +20,9 @@ const Poem = ({ id, poem }) => {
       </summary>
       <div className={styles.body} data-photos={poem.widePhotos ? 'wide' : Math.min(poem.photos?.length || 0, 4)}>
         <div className={styles.text}>
+          {/* The studio calls this shape "Centered". */}
           {poem.shape === 'shirt'
-            ? <p className={styles.shirt}>{poem.text}</p>
+            ? <p className={styles.centered} style={{ '--widest': widthOf(poem.text) }}>{poem.text}</p>
             : poem.text.split(/\n\s*\n/).map((stanza, index) => <p className={styles.stanza} key={index}>{stanza}</p>)}
         </div>
         {poem.photos?.length > 0 && (

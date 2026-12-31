@@ -23,19 +23,25 @@ const saveBest = (id, score) => {
 
 /** Listens to the keyboard during a game. onKey returns the player's move for a key, if it has one. */
 export const useKeys = (game, dispatch, onKey, type = 'keydown') => {
-  const isPlaying = game.phase === 'playing'
+  const { phase } = game
   React.useEffect(() => {
-    if (!isPlaying) return undefined
+    if (phase === 'ready') return undefined
+    const since = Date.now()
     const listen = (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return
       const move = onKey(event)
       if (!move) return
-      event.preventDefault()
-      dispatch(move)
+      if (phase === 'playing') {
+        event.preventDefault()
+        dispatch(move)
+      } else if (event.target === document.body && (event.repeat || Date.now() - since < 700)) {
+        // The keys of the last moment of the game shouldn't scroll the page.
+        event.preventDefault()
+      }
     }
     window.addEventListener(type, listen)
     return () => window.removeEventListener(type, listen)
-  }, [isPlaying, dispatch, onKey, type])
+  }, [phase, dispatch, onKey, type])
 }
 
 const turnFor = ({ key }) => HEADINGS[key] && { type: 'turn', heading: HEADINGS[key] }

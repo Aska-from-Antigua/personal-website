@@ -20,8 +20,9 @@ export const poem = defineType({
       name: 'shape',
       title: 'Shape',
       type: 'string',
-      description: 'Leave empty for a normal poem. T-shirt centers every line and keeps the spaces between words.',
-      options: { list: [{ title: 'T-shirt', value: 'shirt' }] },
+      description: 'Leave empty for a normal poem. Centered puts every line in the middle and keeps the spaces between words, so the lines can draw something.',
+      // The value is from when the T-shirt was the only shape. Changing it would mean changing the published poems.
+      options: { list: [{ title: 'Centered', value: 'shirt' }] },
     }),
     defineField({
       name: 'photos',
