@@ -20,9 +20,9 @@ const Poem = ({ id, poem }) => {
       </summary>
       <div className={styles.body} data-photos={poem.widePhotos ? 'wide' : Math.min(poem.photos?.length || 0, 4)}>
         <div className={styles.text}>
-          {/* The studio calls this shape "Centered". */}
+          {/* The Studio calls this "Keep the shape". */}
           {poem.shape === 'shirt'
-            ? <p className={styles.centered} style={{ '--widest': widthOf(poem.text) }}>{poem.text}</p>
+            ? <p className={styles.shaped} style={{ '--widest': widthOf(poem.text) }}>{poem.text}</p>
             : poem.text.split(/\n\s*\n/).map((stanza, index) => <p className={styles.stanza} key={index}>{stanza}</p>)}
         </div>
         {poem.photos?.length > 0 && (
