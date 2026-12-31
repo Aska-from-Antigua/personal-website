@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { CHIPS, LAYERS, LETTERS, SIZE, trace } from './lostRules'
-import { Art } from './game'
+import { Art } from './gameFrame'
 import { CIRCUIT, symbol } from './art'
-import * as styles from './games.module.css'
+import * as styles from './lostBoard.module.css'
 
 const TILE = 55
 const centerX = (column) => 72 + TILE * column + TILE / 2

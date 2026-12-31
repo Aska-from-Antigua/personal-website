@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Link } from 'gatsby'
-import { gameFor } from '../games/games'
+import { gameFor } from '../games/gameList'
 import { card, button } from './layout.module.css'
 import * as styles from './poem.module.css'
 

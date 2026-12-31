@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { SIZE, birdAt, isBirdComing, stepFor } from './birdRules'
-import { Art, useSteering } from './game'
+import { Art, useSteering } from './gameFrame'
 import { BIRD, worker } from './art'
-import * as styles from './games.module.css'
+import * as styles from './birdBoard.module.css'
 
 const SQUARE = 40
 const center = (place) => place * SQUARE + SQUARE / 2

@@ -146,6 +146,7 @@ The fixed addresses of the photos and resume are at the top of `src/data/content
 ## Project Structure
 
 - `src/components` - Reusable UI components and layout primitives
+- `src/games` - The games: for each one its rules (`*Rules.js`) and its drawing (`*Board.js`), in the shared `gameFrame.js`
 - `src/pages` - Gatsby route pages and page-scoped CSS modules
 - `src/styles` - Global fonts and design token variables
 - `src/data` - Content loading (`content.js`) and the built-in icons (`icons.js`)

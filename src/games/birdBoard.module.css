@@ -1,0 +1,11 @@
+.marcher {
+  transition: transform linear;
+}
+
+.warning {
+  animation: blink 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 0.5; }
+}

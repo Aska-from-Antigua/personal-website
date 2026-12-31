@@ -12,6 +12,15 @@ const numbers = (seed) => {
   }
 }
 
+const tick = (elapsed = 16, random = [0.5, 0.5, 0.5, 0.5]) => ({ type: 'tick', elapsed, random })
+
+/** Lets a game run on its own for a while. */
+const run = (rules, game, time, random) => {
+  let next = game
+  for (let passed = 0; passed < time; passed += 16) next = rules.play(next, tick(16, random))
+  return next
+}
+
 const FRAME = 1000 / 60
 
 /** Plays a game until 100 points, the end, or three minutes. act returns the player's move, or nothing. */
@@ -60,4 +69,4 @@ const wayTo = (start, isGoal, isBlocked) => {
   return null
 }
 
-module.exports = { numbers, playRound, summarize, wayTo, HEADINGS }
+module.exports = { tick, run, numbers, playRound, summarize, wayTo, HEADINGS }

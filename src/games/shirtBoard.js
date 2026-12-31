@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { BRICKS, PADDLE, WIDTH } from './shirtRules'
-import { Art, useKeys } from './game'
+import { Art, useKeys } from './gameFrame'
 import { SHIRT, SOAP, SUDS, WASHBOARD, bucket, dirt } from './art'
-import * as styles from './games.module.css'
+import { steered } from './gameFrame.module.css'
 
 const PUSHES = { ArrowLeft: -1, ArrowRight: 1, a: -1, d: 1 }
 const pushFor = ({ key }) => PUSHES[key] && { type: 'push', push: PUSHES[key] }
@@ -37,7 +37,7 @@ const ShirtBoard = ({ game, dispatch, words }) => {
   }
 
   return (
-    <svg viewBox="0 0 360 420" className={styles.steered} onPointerDown={slide} onPointerMove={slide}>
+    <svg viewBox="0 0 360 420" className={steered} onPointerDown={slide} onPointerMove={slide}>
       <Art html={SUDS} />
       <Art html={bucket(spare)} transform="translate(322 372) scale(.85)" />
       <Art html={SHIRT} />

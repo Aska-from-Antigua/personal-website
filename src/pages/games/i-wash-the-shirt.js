@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { graphql } from 'gatsby'
-import { Game, GameHead } from '../../games/game'
+import { Game, GameHead } from '../../games/gameFrame'
 import * as rules from '../../games/shirtRules'
 import ShirtBoard from '../../games/shirtBoard'
 

@@ -4,8 +4,8 @@ import Layout from '../components/layout'
 import Seo from '../components/seo'
 import { toAnchor } from '../components/poem'
 import { pageTitle, lead, button, pill } from '../components/layout.module.css'
-import { GAMES } from './games'
-import * as styles from './games.module.css'
+import { GAMES } from './gameList'
+import * as styles from './gameFrame.module.css'
 
 const HEADINGS = {
   ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowRight: [1, 0], w: [0, -1], a: [-1, 0], s: [0, 1], d: [1, 0],

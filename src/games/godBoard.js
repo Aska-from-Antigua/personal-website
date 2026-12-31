@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { GULL_X } from './godRules'
-import { Art, useKeys } from './game'
+import { Art, useKeys } from './gameFrame'
 import { AVOCADO, FROG, GULL, SKY, WATER, column } from './art'
-import * as styles from './games.module.css'
+import { steered } from './gameFrame.module.css'
 
 const TOP = column(true)
 const BOTTOM = column(false)
@@ -18,7 +18,7 @@ const GodBoard = ({ game, dispatch }) => {
   const quacker = FROGS[score / 2 % 2]
 
   return (
-    <svg viewBox="0 0 360 420" className={styles.steered} onPointerDown={() => dispatch({ type: 'flap' })}>
+    <svg viewBox="0 0 360 420" className={steered} onPointerDown={() => dispatch({ type: 'flap' })}>
       <Art html={SKY} />
       {columns.map(({ x, gap, size }, index) => (
         <React.Fragment key={index}>

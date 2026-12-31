@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { COMBO, MOST, STOCK, isFrozen, worth } from './botRules'
-import * as styles from './games.module.css'
+import { cover } from './gameFrame.module.css'
+import * as styles from './botBoard.module.css'
 
 const Shoe = () => (
   <svg viewBox="0 0 64 42" aria-hidden="true">
@@ -30,7 +31,7 @@ const boxLabel = ({ kind, up }, index) => `Box ${index + 1}: ${up ? kind : 'empt
 
 /** Covers the boxes while you're frozen. */
 const Tease = () => (
-  <div className={`${styles.cover} ${styles.tease}`}>
+  <div className={`${cover} ${styles.tease}`}>
     <p className={styles.speech}>Captcha failed!</p>
     <Bot />
   </div>

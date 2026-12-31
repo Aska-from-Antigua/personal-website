@@ -3,7 +3,7 @@ import { Link, graphql } from 'gatsby'
 import Layout from '../../components/layout'
 import Seo from '../../components/seo'
 import { pageTitle, lead } from '../../components/layout.module.css'
-import { gameFor } from '../../games/games'
+import { gameFor } from '../../games/gameList'
 import * as lostRules from '../../games/lostRules'
 import * as godRules from '../../games/godRules'
 import * as birdRules from '../../games/birdRules'
@@ -15,7 +15,8 @@ import BirdBoard from '../../games/birdBoard'
 import PalladiumBoard from '../../games/palladiumBoard'
 import ShirtBoard from '../../games/shirtBoard'
 import { BotStill } from '../../games/botBoard'
-import * as styles from '../../games/games.module.css'
+import { board } from '../../games/gameFrame.module.css'
+import * as styles from './index.module.css'
 
 const ignore = () => {}
 const still = (Board, rules) => <Board game={rules.newGame()} dispatch={ignore} />
@@ -39,7 +40,7 @@ const GamesPage = ({ data }) => (
       {inOrder(data.allContentPoem.nodes).map(({ id, title, path }) => (
         <li key={id}>
           <Link to={path}>
-            <span className={styles.still} aria-hidden="true">{STILLS[id]}</span>
+            <span className={`${board} ${styles.still}`} aria-hidden="true">{STILLS[id]}</span>
             <span>{title}</span>
           </Link>
         </li>

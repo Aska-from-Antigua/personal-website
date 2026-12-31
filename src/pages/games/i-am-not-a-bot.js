@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Game, GameHead } from '../../games/game'
+import { Game, GameHead } from '../../games/gameFrame'
 import * as rules from '../../games/botRules'
 import BotBoard, { BotMeters } from '../../games/botBoard'
 

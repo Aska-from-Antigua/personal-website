@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { MAP, SIZE, isScared, placeOf } from './palladiumRules'
-import { Art, useSteering } from './game'
+import { Art, useSteering } from './gameFrame'
 import { BOXER, CAT, FOODS, rat } from './art'
 
 const SQUARE = 26
