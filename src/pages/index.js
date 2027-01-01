@@ -131,6 +131,26 @@ const RAINY_SKY_CLOUDS = 10
 const DOUBLE_TAP_TIME = 400
 const DOUBLE_TAP_REACH = 40
 
+// A line that bends at random, in smaller and smaller kinks, the way lightning does.
+const jagged = (from, to, bend) => {
+  let points = [from, to]
+  for (let reach = bend; reach > 1.5; reach *= 0.52) {
+    points = points.flatMap((point, index) => {
+      if (!index) return [point]
+      const [x, y] = points[index - 1]
+      return [[(x + point[0]) / 2 + (Math.random() - 0.5) * reach * 2, (y + point[1]) / 2 + (Math.random() - 0.5) * reach * 0.5], point]
+    })
+  }
+  return points
+}
+
+// Draws a line that gets thinner toward its end.
+const tapered = (points, width) => points.slice(1).map(([x, y], index) => {
+  const [fromX, fromY] = points[index]
+  const thickness = width * (1 - 0.65 * index / points.length)
+  return `<path d="M${fromX.toFixed(1)} ${fromY.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke-width="${thickness.toFixed(2)}"/>`
+}).join('')
+
 // The angle of the first icon on the ring, in degrees: straight up.
 const RING_START = -90
 
@@ -486,24 +506,19 @@ const IndexPage = ({ data }) => {
       ).finished.catch(() => {}).then(() => shower.remove())
     }
 
-    // Always runs down from the cloud to the ground. A short bolt has no fork.
+    // Always runs down from the cloud to the ground, with fainter branches that split off on the way.
     const strike = (x, y) => {
       const fall = page.clientHeight - y
-      const steps = Math.max(2, Math.round(fall / 45))
-      const points = [...Array(steps + 1)].map((_, index) => {
-        const sway = index % steps ? (index % 2 ? 1 : -1) * (8 + Math.random() * 24) : 0
-        return [x + sway, y + fall * index / steps]
+      const trunk = jagged([x, y], [x + (Math.random() - 0.5) * fall * 0.22, y + fall], fall * 0.1)
+      const branches = [...Array(6)].map(() => {
+        const [startX, startY] = trunk[Math.floor(trunk.length * (0.15 + Math.random() * 0.6))]
+        const length = fall * (0.13 + Math.random() * 0.22)
+        const side = Math.random() < 0.5 ? -1 : 1
+        return jagged([startX, startY], [startX + side * length * 0.7, startY + length], length * 0.14)
       })
-      const [forkX, forkY] = points[Math.floor(steps / 2)]
-      const away = forkX < x ? -1 : 1
-      const fork = [[forkX, forkY], [forkX + away * 34, forkY + 34], [forkX + away * 30, forkY + 62], [forkX + away * 62, forkY + 104]]
-      const line = (corners) => `M${corners.map((corner) => corner.map(Math.round).join(' ')).join('L')}`
       const bolt = document.createElement('i')
       bolt.className = styles.bolt
-      bolt.innerHTML = `<svg><path d="${line(points)}"/>${fall > 220 ? `<path d="${line(fork)}"/>` : ''}</svg>`.replace(
-        /<path.*(?=<\/svg>)/,
-        (paths) => `<g stroke="#bcd8ff" stroke-opacity=".4" stroke-width="14">${paths}</g><g stroke="#fff" stroke-width="4">${paths}</g>`,
-      )
+      bolt.innerHTML = `<svg>${tapered(trunk, 4.5)}${branches.map((branch) => tapered(branch, 2)).join('')}</svg>`
       marks.append(bolt)
       bolt.animate([{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: 650, fill: 'forwards' })
         .finished.catch(() => {}).then(() => bolt.remove())
