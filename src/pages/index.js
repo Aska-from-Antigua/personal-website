@@ -121,6 +121,10 @@ const TRICKS = {
 
 // The angle of the first icon on the ring, in degrees: straight up.
 const RING_START = -90
+
+// How long a cloud or star stays in the sky before it fades, and how long the fade takes, in milliseconds.
+const MARK_LIFETIME = 6000
+const MARK_FADE = 2000
 const FLIP_LABELS = { work: 'Clock out', fun: 'Clock in' }
 const COPY_LABEL = 'Copy'
 const LINK_LABEL = 'Read more'
@@ -429,7 +433,11 @@ const IndexPage = ({ data }) => {
     const drop = () => {
       if (growth) {
         window.cancelAnimationFrame(growth.frame)
+        const { element } = growth
         growth = null
+        // The countdown starts on release, so a held mark never fades while it grows.
+        element.animate([{ opacity: 0 }], { delay: MARK_LIFETIME, duration: MARK_FADE, easing: 'ease-in', fill: 'forwards' })
+          .finished.catch(() => {}).then(() => element.remove())
       }
     }
 
@@ -466,7 +474,6 @@ const IndexPage = ({ data }) => {
       mark.style.top = `${event.clientY}px`
       if (event.clientY > captionTop - 60) mark.style.opacity = isFun ? 0.5 : 0.25
       marks.append(mark)
-      if (marks.children.length > (isFun ? 60 : 14)) marks.firstElementChild.remove()
       growth = {
         element: mark,
         startedAt: performance.now(),
