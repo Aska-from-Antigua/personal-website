@@ -486,14 +486,13 @@ const IndexPage = ({ data }) => {
       ).finished.catch(() => {}).then(() => shower.remove())
     }
 
-    // Runs down from the cloud to the ground, or from the top of the sky when the press is too low for that.
+    // Always runs down from the cloud to the ground. A short bolt has no fork.
     const strike = (x, y) => {
-      const height = page.clientHeight
-      const [top, bottom] = y < height * 0.6 ? [y, height] : [0, y]
-      const steps = Math.max(4, Math.round((bottom - top) / 45))
+      const fall = page.clientHeight - y
+      const steps = Math.max(2, Math.round(fall / 45))
       const points = [...Array(steps + 1)].map((_, index) => {
         const sway = index % steps ? (index % 2 ? 1 : -1) * (8 + Math.random() * 24) : 0
-        return [x + sway, top + (bottom - top) * index / steps]
+        return [x + sway, y + fall * index / steps]
       })
       const [forkX, forkY] = points[Math.floor(steps / 2)]
       const away = forkX < x ? -1 : 1
@@ -501,7 +500,7 @@ const IndexPage = ({ data }) => {
       const line = (corners) => `M${corners.map((corner) => corner.map(Math.round).join(' ')).join('L')}`
       const bolt = document.createElement('i')
       bolt.className = styles.bolt
-      bolt.innerHTML = `<svg><path d="${line(points)}"/><path d="${line(fork)}"/></svg>`.replace(
+      bolt.innerHTML = `<svg><path d="${line(points)}"/>${fall > 220 ? `<path d="${line(fork)}"/>` : ''}</svg>`.replace(
         /<path.*(?=<\/svg>)/,
         (paths) => `<g stroke="#bcd8ff" stroke-opacity=".4" stroke-width="14">${paths}</g><g stroke="#fff" stroke-width="4">${paths}</g>`,
       )
