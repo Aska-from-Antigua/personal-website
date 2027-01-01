@@ -119,6 +119,18 @@ const TRICKS = {
   star: { ...BEAT, extra: STARS },
 }
 
+// A cloud held until it's full size turns grey, then rains. Times are in milliseconds.
+const GROW_TIME = 2600
+const GREY_TIME = 600
+const RAIN_TIME = 5000
+
+// This many clouds at once turn the whole sky rainy.
+const RAINY_SKY_CLOUDS = 10
+
+// Two presses this close together, in milliseconds and pixels, call down lightning.
+const DOUBLE_TAP_TIME = 400
+const DOUBLE_TAP_REACH = 40
+
 // The angle of the first icon on the ring, in degrees: straight up.
 const RING_START = -90
 
@@ -217,6 +229,10 @@ const IndexPage = ({ data }) => {
     let tappedOnce = false
     let hints = 0
     let stopTrick = null
+    let rainy = false
+    let storm = 0
+    let lastPress = null
+    let lastFlash = -Infinity
 
     const listen = (target, event, handler, options) => {
       target.addEventListener(event, handler, options)
@@ -376,6 +392,11 @@ const IndexPage = ({ data }) => {
       }
     }
 
+    const checkWeather = () => {
+      rainy = marks.querySelectorAll(`.${styles.cloud}`).length >= RAINY_SKY_CLOUDS
+      page.dataset.weather = rainy ? 'rain' : 'sun'
+    }
+
     const show = (nextSide) => {
       side = nextSide
       const flipLabel = FLIP_LABELS[nextSide]
@@ -385,6 +406,9 @@ const IndexPage = ({ data }) => {
       face.setAttribute('aria-label', flipLabel)
       face.title = flipLabel
       marks.replaceChildren()
+      lastPress = null
+      storm = 0
+      checkWeather()
       page.querySelectorAll('[data-side-content]').forEach((element) => {
         const visible = element.dataset.sideContent === nextSide
         element.hidden = !visible
@@ -433,20 +457,80 @@ const IndexPage = ({ data }) => {
     const drop = () => {
       if (growth) {
         window.cancelAnimationFrame(growth.frame)
-        const { element } = growth
+        const { element, rainsUntil } = growth
         growth = null
-        // The countdown starts on release, so a held mark never fades while it grows.
-        element.animate([{ opacity: 0 }], { delay: MARK_LIFETIME, duration: MARK_FADE, easing: 'ease-in', fill: 'forwards' })
-          .finished.catch(() => {}).then(() => element.remove())
+        // The countdown starts on release, so a held mark never fades while it grows. A raining cloud rains itself out first.
+        const delay = Math.max(MARK_LIFETIME, rainsUntil - performance.now())
+        element.animate([{ opacity: 0 }], { delay, duration: MARK_FADE, easing: 'ease-in', fill: 'forwards' })
+          .finished.catch(() => {}).then(() => {
+            element.remove()
+            checkWeather()
+          })
       }
+    }
+
+    const pour = (cloud) => {
+      const drops = [...Array(44)].map((_, index) => {
+        const x = 30 + index * 3.2 + Math.random() * 4
+        const y = 84 + Math.random() * (calm.matches ? 110 : 16)
+        const time = 0.6 + Math.random() * 0.35
+        return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}v9" style="animation-duration:${time.toFixed(2)}s;animation-delay:${(-Math.random()).toFixed(2)}s"/>`
+      }).join('')
+      const svg = cloud.firstElementChild
+      svg.insertAdjacentHTML('afterend', `<svg class="${styles.shower}" viewBox="0 0 200 110" style="transform:${svg.style.transform}">${drops}</svg>`)
+      const shower = svg.nextElementSibling
+      cloud.classList.add(styles.greyCloud)
+      shower.animate(
+        [{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }],
+        { delay: GREY_TIME, duration: RAIN_TIME, fill: 'both' },
+      ).finished.catch(() => {}).then(() => shower.remove())
+    }
+
+    // Runs down from the cloud to the ground, or from the top of the sky when the press is too low for that.
+    const strike = (x, y) => {
+      const height = page.clientHeight
+      const [top, bottom] = y < height * 0.6 ? [y, height] : [0, y]
+      const steps = Math.max(4, Math.round((bottom - top) / 45))
+      const points = [...Array(steps + 1)].map((_, index) => {
+        const sway = index % steps ? (index % 2 ? 1 : -1) * (8 + Math.random() * 24) : 0
+        return [x + sway, top + (bottom - top) * index / steps]
+      })
+      const [forkX, forkY] = points[Math.floor(steps / 2)]
+      const away = forkX < x ? -1 : 1
+      const fork = [[forkX, forkY], [forkX + away * 34, forkY + 34], [forkX + away * 30, forkY + 62], [forkX + away * 62, forkY + 104]]
+      const line = (corners) => `M${corners.map((corner) => corner.map(Math.round).join(' ')).join('L')}`
+      const bolt = document.createElement('i')
+      bolt.className = styles.bolt
+      bolt.innerHTML = `<svg><path d="${line(points)}"/><path d="${line(fork)}"/></svg>`.replace(
+        /<path.*(?=<\/svg>)/,
+        (paths) => `<g stroke="#bcd8ff" stroke-opacity=".4" stroke-width="14">${paths}</g><g stroke="#fff" stroke-width="4">${paths}</g>`,
+      )
+      marks.append(bolt)
+      bolt.animate([{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: 650, fill: 'forwards' })
+        .finished.catch(() => {}).then(() => bolt.remove())
+
+      // One soft flash at a time, at most one a second, so quick tapping never strobes.
+      const now = performance.now()
+      if (calm.matches || now - lastFlash < 1000) return
+      lastFlash = now
+      const flash = document.createElement('i')
+      flash.className = styles.flash
+      marks.append(flash)
+      flash.animate([{ opacity: 0.45 }, { opacity: 0 }], { duration: 500, easing: 'ease-out', fill: 'forwards' })
+        .finished.catch(() => {}).then(() => flash.remove())
     }
 
     const sizeMark = () => {
       if (!growth) return
-      const elapsed = Math.min(1, (performance.now() - growth.startedAt) / 2600)
+      const elapsed = Math.min(1, (performance.now() - growth.startedAt) / GROW_TIME)
       const scale = growth.minimum + (1 - growth.minimum) * (1 - (1 - elapsed) ** 1.5)
       growth.element.firstElementChild.style.transform = `scale(${scale * growth.fit})`
-      if (elapsed < 1) growth.frame = window.requestAnimationFrame(sizeMark)
+      if (elapsed < 1) {
+        growth.frame = window.requestAnimationFrame(sizeMark)
+      } else if (growth.element.classList.contains(styles.cloud)) {
+        growth.rainsUntil = performance.now() + GREY_TIME + RAIN_TIME
+        pour(growth.element)
+      }
     }
 
     const createStar = () => '<svg viewBox="-50 -50 100 100"><circle r="50" fill="url(#home-glow)"/><path d="M0-46C3-10 10-3 46 0 10 3 3 10 0 46-3 10-10 3-46 0-10-3-3-10 0-46z" fill="#fff"/><circle r="9" fill="#fff"/></svg>'
@@ -467,6 +551,12 @@ const IndexPage = ({ data }) => {
       marks.setPointerCapture(event.pointerId)
       const isFun = side === 'fun'
       const mark = document.createElement('i')
+      if (!isFun) {
+        const { clientX: x, clientY: y, timeStamp: time } = event
+        const isDouble = lastPress && time - lastPress.time < DOUBLE_TAP_TIME && Math.hypot(x - lastPress.x, y - lastPress.y) < DOUBLE_TAP_REACH
+        if (isDouble) strike(x, y)
+        lastPress = isDouble ? null : { x, y, time }
+      }
       const captionTop = caption.getBoundingClientRect().top
       mark.className = isFun ? styles.star : styles.cloud
       mark.innerHTML = isFun ? createStar() : createCloud()
@@ -480,7 +570,9 @@ const IndexPage = ({ data }) => {
         minimum: isFun ? 0.1 : 0.2,
         fit: Math.min(1, page.clientWidth / (isFun ? 500 : 760)),
         frame: 0,
+        rainsUntil: 0,
       }
+      checkWeather()
       sizeMark()
     }
 
@@ -536,7 +628,7 @@ const IndexPage = ({ data }) => {
     }
     const programs = {}
     const vertexShader = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
-    const funShader = `precision highp float;uniform vec2 r,m;uniform float t;
+    const funShader = `precision highp float;uniform vec2 r,m;uniform float t,w;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
@@ -554,6 +646,7 @@ c=mix(c,vec3(1.,.84,.66),clamp(rim*band*(.25+.75*side),0.,.92));
 for(int i=0;i<2;i++){float g=i==0?26.:11.;vec2 z=(p+(m-.5)*(i==0?.012:.03)*vec2(1,-1))*g+float(i)*9.;vec2 id=floor(z),f=fract(z)-.5;float a=h(id+3.1);
 if(a>.87){vec2 o=(vec2(h(id+1.7),h(id+8.3))-.5)*.7;float l=length(f-o)/g*r.y;float w=(i==0?1.1:2.1)*r.y/800.*(.6+h(id+5.));
 c+=(1.-smoothstep(w*.5,w*1.6,l)+.25*exp(-l/w*.7))*(.6+.4*sin(t*(.6+a*1.5)+a*40.))*vec3(1.,.96,.92)*(1.-smoothstep(.6,.64,y)*(1.-smoothstep(.36,.4,abs(u.x-.5)*min(1.,r.x/r.y*.62))));}}
+c=mix(c,dot(c,vec3(.3,.59,.11))*vec3(.56,.64,.74),w);
 gl_FragColor=vec4(c,1.);}`
     const workShader = [
       ['vec3(.82,.21,.25)', 'vec3(.13,.38,.68)'],
@@ -587,6 +680,7 @@ gl_FragColor=vec4(c,1.);}`
             resolution: gl.getUniformLocation(program, 'r'),
             mouse: gl.getUniformLocation(program, 'm'),
             time: gl.getUniformLocation(program, 't'),
+            storm: gl.getUniformLocation(program, 'w'),
           }
         }
       })
@@ -606,7 +700,7 @@ gl_FragColor=vec4(c,1.);}`
       const width = Math.round(page.clientWidth * 0.8)
       const height = Math.round(page.clientHeight * 0.8)
       if (!width || !height) return
-      const key = `${side}-${width}-${height}`
+      const key = `${side}-${width}-${height}-${rainy}`
       if (calm.matches && drawn === key) return
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width
@@ -617,9 +711,11 @@ gl_FragColor=vec4(c,1.);}`
       gl.useProgram(current.program)
       smoothedX += (pointerX - smoothedX) * 0.08
       smoothedY += (pointerY - smoothedY) * 0.08
+      storm = calm.matches ? Number(rainy) : storm + (rainy - storm) * 0.06
       gl.uniform2f(current.resolution, width, height)
       gl.uniform2f(current.mouse, calm.matches ? 0.5 : smoothedX, calm.matches ? 0.5 : smoothedY)
       gl.uniform1f(current.time, calm.matches ? 20 : 20 + time)
+      gl.uniform1f(current.storm, storm)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
@@ -702,6 +798,7 @@ gl_FragColor=vec4(c,1.);}`
         </defs>
       </svg>
       <canvas className={styles.sky} aria-hidden="true" ref={canvasRef} />
+      <div className={styles.rain} aria-hidden="true" />
       <div className={styles.marks} aria-hidden="true" ref={marksRef} />
 
       <div className={styles.frame}>
