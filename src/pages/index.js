@@ -123,7 +123,7 @@ const TRICKS = {
 const RING_START = -90
 
 // How long a cloud or star stays in the sky before it fades, and how long the fade takes, in milliseconds.
-const MARK_LIFETIME = 6000
+const MARK_LIFETIME = 3000
 const MARK_FADE = 2000
 const FLIP_LABELS = { work: 'Clock out', fun: 'Clock in' }
 const COPY_LABEL = 'Copy'
