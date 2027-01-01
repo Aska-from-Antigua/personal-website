@@ -519,7 +519,8 @@ const IndexPage = ({ data }) => {
       const bolt = document.createElement('i')
       bolt.className = styles.bolt
       bolt.innerHTML = `<svg>${tapered(trunk, 4.5)}${branches.map((branch) => tapered(branch, 2)).join('')}</svg>`
-      marks.append(bolt)
+      // Behind the clouds, so it comes out from under them.
+      marks.prepend(bolt)
       bolt.animate([{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: 650, fill: 'forwards' })
         .finished.catch(() => {}).then(() => bolt.remove())
 
@@ -568,8 +569,13 @@ const IndexPage = ({ data }) => {
       if (!isFun) {
         const { clientX: x, clientY: y, timeStamp: time } = event
         const isDouble = lastPress && time - lastPress.time < DOUBLE_TAP_TIME && Math.hypot(x - lastPress.x, y - lastPress.y) < DOUBLE_TAP_REACH
-        if (isDouble) strike(x, y)
-        lastPress = isDouble ? null : { x, y, time }
+        if (isDouble) {
+          // The bolt comes from the cloud the first press made, so the second press adds none.
+          strike(lastPress.x, lastPress.y)
+          lastPress = null
+          return
+        }
+        lastPress = { x, y, time }
       }
       const captionTop = caption.getBoundingClientRect().top
       mark.className = isFun ? styles.star : styles.cloud
