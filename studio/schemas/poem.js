@@ -18,10 +18,11 @@ export const poem = defineType({
     defineField({ name: 'note', title: 'Behind the poem', type: 'text', rows: 5, description: 'Optional. Closed under the poem until someone clicks it.' }),
     defineField({
       name: 'shape',
-      title: 'Shape',
+      title: 'Layout',
       type: 'string',
-      description: 'Leave empty for a normal poem. T-shirt centers every line and keeps the spaces between words.',
-      options: { list: [{ title: 'T-shirt', value: 'shirt' }] },
+      description: 'Leave empty for a normal poem. "Keep the shape" is for poems whose lines draw something: lines never wrap, your spaces stay, every line is centered, and the text gets smaller on small screens to fit.',
+      // The value is from when the T-shirt was the only shape. Changing it would mean changing the published poems.
+      options: { list: [{ title: 'Keep the shape', value: 'shirt' }] },
     }),
     defineField({
       name: 'photos',
