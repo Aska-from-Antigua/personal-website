@@ -9,6 +9,7 @@ const Seo = ({ title, description, side = 'work', pathname }) => {
         siteMetadata {
           siteUrl
           imageUrl
+          hasAnalytics
         }
       }
       contentProfile {
@@ -22,7 +23,7 @@ const Seo = ({ title, description, side = 'work', pathname }) => {
   `)
 
   const { name: siteTitle, tagline } = data.contentProfile
-  const { siteUrl, imageUrl } = data.site.siteMetadata
+  const { siteUrl, imageUrl, hasAnalytics } = data.site.siteMetadata
 
   const metaDescription = description || data.contentPage?.seoDescription
   const metaImage = `${imageUrl}/${side === 'fun' ? 'og-image-fun' : 'og-image-work'}.jpg`
@@ -61,7 +62,7 @@ const Seo = ({ title, description, side = 'work', pathname }) => {
       <link rel="preload" href="/fonts/rubik.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
       {/* Simple Analytics - 100% privacy-first analytics */}
-      <script defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+      {hasAnalytics && <script defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>}
     </>
   )
 }
