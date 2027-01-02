@@ -158,7 +158,7 @@ The fixed addresses of the photos and resume are at the top of `src/data/content
 ## Deployment
 
 Automatically deployed to Netlify on push to `main`, and whenever content is published in Sanity.
-Sitemap via `gatsby-plugin-sitemap`. Analytics via Simple Analytics, left out of Netlify previews.
+Sitemap via `gatsby-plugin-sitemap`. Analytics via Simple Analytics, only on the live site.
 
 ## License
 
