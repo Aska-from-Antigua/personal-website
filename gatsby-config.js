@@ -1,12 +1,14 @@
 // Netlify previews show their own link preview images. The live site always uses its real address.
 const siteUrl = 'https://jerryaska.com'
 const { CONTEXT, DEPLOY_PRIME_URL } = process.env
-const imageUrl = CONTEXT !== 'production' && DEPLOY_PRIME_URL ? DEPLOY_PRIME_URL : siteUrl
+const isProd = CONTEXT === 'production'
+const imageUrl = !isProd && DEPLOY_PRIME_URL ? DEPLOY_PRIME_URL : siteUrl
 
 module.exports = {
   siteMetadata: {
     siteUrl,
     imageUrl,
+    isProd,
   },
   plugins: [
     {
